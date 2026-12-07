@@ -1,0 +1,508 @@
+{
+ "utc": "2026-12-07T18:23:28+00:00",
+ "python": "3.11.13",
+ "numpy": "2.4.6",
+ "scipy": "1.16.0",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "probes": {
+  "SlantPathMwir.py": "4d6ee579d686c0047468124e7f87f5c798295c08ed5abf754069d697e5e3814c",
+  "Era5RdaSubset.py": "d6ca29595008a79296429bba7ec2937cafdcbb8201123e2d12ec8c188ddefa00",
+  "MieSpheres.py": "b7476c20ba925064eb4f354c1826316ab91ec8aed6a2fbcfca7128321908d361"
+ },
+ "scripts": {
+  "climatology.py": "02933b09b53c72e84e9f16474a01c46be8efc53b8dfd32052b909e63ed1bafb2",
+  "clouds_contrails.py": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d",
+  "common.py": "afb801da72ebac76192817bcc116e9c896711032866e4209802d8c4bbda34c2b",
+  "compare_summary.py": "8dd841f7b9f667e76b0073ee2fd0ce45ddeeb4da82cbfe0d09b43a2b25a87861",
+  "compute_paths.py": "2567ebdc31ce6064bdf34ecdd7a9ff1b2e7ec3108bd2b4c36d673595860e72d5",
+  "fetch_climatology3d.py": "792a68e14524efbe123b7a51d6db05843d8bd30589553140ba97a0aabab4a321",
+  "figures.py": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954",
+  "frames_from_navair.py": "f4ff197b688d37d7c211fda1930bd0b0f62e111d0675ab3ad0b55feb78e71112",
+  "gimbal_blob.py": "546bcbec15d2c41c72f5bb59b43d01aa5f07b9f931e82c263f589ae058d50099",
+  "glare.py": "cf5c94c1767721089ea21597ea045e47c6b2a3ce80e97c1e58ddc549467d2910",
+  "ib6830_core.py": "2653df96c5a69436720a0f26a44f1426fbb125a1f3ef911b894d99ce74259fa4",
+  "ib6830_lobe_marks.py": "80afe5dacae1cfcc4d9aa91a94a684f83a81e32f32507b47f9121f55ef9ba49f",
+  "ib6830_lobes.py": "5662fab4da55dc3201f97bcf3eb25dedbfd8c5e41458d0fbc65672efab9973dd",
+  "inputs.py": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30",
+  "marik_figure.py": "daaaab90fa114e698529d523777426d2d39a0618f375cdf84b1922629ce1cd93",
+  "plume.py": "d71ae918c7c0d9454e3bf7ea6a0503baa6bbd439bda95432f366d6afb9dc045d",
+  "provenance.py": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120",
+  "soundings.py": "925f0f6a9def33739fa033e5044df325734b9fffa9b6cb89dd1ad8c8953bee75",
+  "summary.py": "c3fcca230b6a6cfacab5e04d0f6079c1ca6e1b70afdfcd1c6b595a1f239a4757",
+  "tables.py": "bc5ee7c9dceba6658994c8c246cbdfb5479202036e9f6aa99226176f2c258212"
+ },
+ "inputs": {
+  "data/geometry/Measurements.json": "9b6e601bd4a350acc164a8dca1a23d2d061d65ca1a7c37eacb5252a38e5641a5"
+ },
+ "video": "Chilean Navy 13-51-55 from HD 1080p.mp4",
+ "video_sha256": "7260e74fd43e35bc44c49dda8005079a882e44ca1789422b5b5e4a457d935c93",
+ "clip_code": 2,
+ "box": [
+  14,
+  22
+ ],
+ "frames": [
+  {
+   "frame": 1408,
+   "polarity": "black-hot",
+   "focal_mm": 675,
+   "visual_assessment": "Banked/oblique silhouette with two touching lobes. No four-source separation.",
+   "trail_seed": null,
+   "split": "one clipped part, split at the lowest column of its middle half (x 1053)",
+   "clipped_right_edge_x": 1069,
+   "right_mark_beyond_clipped_edge_px": -19.0,
+   "marks": {
+    "left": {
+     "xy": [
+      1028,
+      543
+     ],
+     "code": 2.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 196.54490267974091,
+     "hand_core_clipped_fraction": 0.7034482758620689
+    },
+    "right": {
+     "xy": [
+      1050,
+      556
+     ],
+     "code": 0.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 195.02863831563204,
+     "hand_core_clipped_fraction": 0.979253112033195
+    }
+   },
+   "clipped_lobes": {
+    "left": {
+     "clipped_px": 612,
+     "centroid_xy": [
+      1037.0522875816994,
+      553.1356209150326
+     ]
+    },
+    "right": {
+     "clipped_px": 182,
+     "centroid_xy": [
+      1059.1483516483518,
+      557.8846153846154
+     ]
+    }
+   }
+  },
+  {
+   "frame": 10450,
+   "polarity": "black-hot",
+   "focal_mm": 675,
+   "visual_assessment": "Clean near-tail-on two-lobe envelope; preferred 675 reference.",
+   "trail_seed": null,
+   "split": "one clipped part, split at the lowest column of its middle half (x 1007)",
+   "clipped_right_edge_x": 1027,
+   "right_mark_beyond_clipped_edge_px": -10.0,
+   "marks": {
+    "left": {
+     "xy": [
+      999,
+      566
+     ],
+     "code": 1.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 221.9693303361825,
+     "hand_core_clipped_fraction": 0.6966292134831461
+    },
+    "right": {
+     "xy": [
+      1017,
+      566
+     ],
+     "code": 0.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 222.3643051520761,
+     "hand_core_clipped_fraction": 1.0
+    }
+   },
+   "clipped_lobes": {
+    "left": {
+     "clipped_px": 120,
+     "centroid_xy": [
+      1001.9333333333333,
+      567.625
+     ]
+    },
+    "right": {
+     "clipped_px": 263,
+     "centroid_xy": [
+      1015.8783269961978,
+      566.7908745247148
+     ]
+    }
+   }
+  },
+  {
+   "frame": 10850,
+   "polarity": "white-hot",
+   "focal_mm": 1012,
+   "visual_assessment": "White-hot reversal; crosshair and tracker obscure upper lobes. Widths diagnostic only.",
+   "trail_seed": null,
+   "split": "one clipped part, split at the lowest column of its middle half (x 960)",
+   "clipped_right_edge_x": 976,
+   "right_mark_beyond_clipped_edge_px": -22.0,
+   "marks": {
+    "left": {
+     "xy": [
+      935,
+      582
+     ],
+     "code": 0.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 161.94593095592646,
+     "hand_core_clipped_fraction": 0.9243243243243243
+    },
+    "right": {
+     "xy": [
+      954,
+      582
+     ],
+     "code": 1.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 161.44281314734735,
+     "hand_core_clipped_fraction": 0.39603960396039606
+    }
+   },
+   "clipped_lobes": {
+    "left": {
+     "clipped_px": 678,
+     "centroid_xy": [
+      937.5604719764012,
+      581.5648967551623
+     ]
+    },
+    "right": {
+     "clipped_px": 43,
+     "centroid_xy": [
+      963.4186046511628,
+      580.2325581395348
+     ]
+    }
+   }
+  },
+  {
+   "frame": 11000,
+   "polarity": "black-hot",
+   "focal_mm": 1012,
+   "visual_assessment": "Clearest clean rear two-lobe reference at 1012 readout.",
+   "trail_seed": null,
+   "split": "one clipped part, split at the lowest column of its middle half (x 925)",
+   "clipped_right_edge_x": 949,
+   "right_mark_beyond_clipped_edge_px": -13.0,
+   "marks": {
+    "left": {
+     "xy": [
+      913,
+      619
+     ],
+     "code": 0.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 210.16594557302741,
+     "hand_core_clipped_fraction": 0.9953051643192489
+    },
+    "right": {
+     "xy": [
+      936,
+      619
+     ],
+     "code": 0.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 209.80629170276472,
+     "hand_core_clipped_fraction": 1.0
+    }
+   },
+   "clipped_lobes": {
+    "left": {
+     "clipped_px": 369,
+     "centroid_xy": [
+      914.7181571815718,
+      617.9051490514905
+     ]
+    },
+    "right": {
+     "clipped_px": 346,
+     "centroid_xy": [
+      935.5086705202312,
+      618.6965317919075
+     ]
+    }
+   }
+  },
+  {
+   "frame": 14200,
+   "polarity": "black-hot",
+   "focal_mm": 675,
+   "visual_assessment": "Clean late near-tail-on silhouette; weak opposite-sign halo.",
+   "trail_seed": null,
+   "split": "one clipped part, split at the lowest column of its middle half (x 1111)",
+   "clipped_right_edge_x": 1120,
+   "right_mark_beyond_clipped_edge_px": -6.0,
+   "marks": {
+    "left": {
+     "xy": [
+      1099,
+      489
+     ],
+     "code": 1.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 209.77146578260803,
+     "hand_core_clipped_fraction": 0.927536231884058
+    },
+    "right": {
+     "xy": [
+      1114,
+      489
+     ],
+     "code": 0.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 207.53499407227838,
+     "hand_core_clipped_fraction": 1.0
+    }
+   },
+   "clipped_lobes": {
+    "left": {
+     "clipped_px": 154,
+     "centroid_xy": [
+      1102.8636363636363,
+      489.16883116883116
+     ]
+    },
+    "right": {
+     "clipped_px": 74,
+     "centroid_xy": [
+      1114.8648648648648,
+      488.68918918918916
+     ]
+    }
+   }
+  },
+  {
+   "frame": 15400,
+   "polarity": "black-hot",
+   "focal_mm": 675,
+   "visual_assessment": "First long attached trail; right lobe merges into trail.",
+   "trail_seed": [
+    1300,
+    449
+   ],
+   "split": "one clipped part, split at the lowest column of its middle half (x 976)",
+   "clipped_right_edge_x": 988,
+   "right_mark_beyond_clipped_edge_px": 3.0,
+   "marks": {
+    "left": {
+     "xy": [
+      977,
+      519
+     ],
+     "code": 0.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 180.75107058261995,
+     "hand_core_clipped_fraction": 0.6811594202898551
+    },
+    "right": {
+     "xy": [
+      991,
+      516
+     ],
+     "code": 50.0,
+     "clipped_at_mark": false,
+     "distance_to_clipped_px": 3.1622776601683795,
+     "hand_peak_contrast_DN": 168.92638567733314,
+     "hand_core_clipped_fraction": 0.03125
+    }
+   },
+   "clipped_lobes": {
+    "left": {
+     "clipped_px": 95,
+     "centroid_xy": [
+      969.0631578947368,
+      516.2
+     ]
+    },
+    "right": {
+     "clipped_px": 89,
+     "centroid_xy": [
+      980.8314606741573,
+      515.6966292134831
+     ]
+    }
+   }
+  },
+  {
+   "frame": 15800,
+   "polarity": "black-hot",
+   "focal_mm": 675,
+   "visual_assessment": "Detached first trail; head crosses symbology. Head widths diagnostic only.",
+   "trail_seed": [
+    1575,
+    397
+   ],
+   "split": "two clipped parts",
+   "clipped_right_edge_x": 976,
+   "right_mark_beyond_clipped_edge_px": -5.0,
+   "marks": {
+    "left": {
+     "xy": [
+      958,
+      548
+     ],
+     "code": 1.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 180.06820268092548,
+     "hand_core_clipped_fraction": 0.4927536231884058
+    },
+    "right": {
+     "xy": [
+      971,
+      548
+     ],
+     "code": 2.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 179.0155888411588,
+     "hand_core_clipped_fraction": 0.5964912280701754
+    }
+   },
+   "clipped_lobes": {
+    "left": {
+     "clipped_px": 29,
+     "centroid_xy": [
+      959.4827586206897,
+      546.9655172413793
+     ]
+    },
+    "right": {
+     "clipped_px": 40,
+     "centroid_xy": [
+      970.1,
+      547.025
+     ]
+    }
+   }
+  },
+  {
+   "frame": 17350,
+   "polarity": "black-hot",
+   "focal_mm": 675,
+   "visual_assessment": "Second trail attached; shallow lobes, one core intensity maximum.",
+   "trail_seed": [
+    1140,
+    490
+   ],
+   "split": "one clipped part, split at the lowest column of its middle half (x 932)",
+   "clipped_right_edge_x": 944,
+   "right_mark_beyond_clipped_edge_px": 3.0,
+   "marks": {
+    "left": {
+     "xy": [
+      932,
+      505
+     ],
+     "code": 8.0,
+     "clipped_at_mark": false,
+     "distance_to_clipped_px": 1.0,
+     "hand_peak_contrast_DN": 184.22086654551978,
+     "hand_core_clipped_fraction": 0.5384615384615384
+    },
+    "right": {
+     "xy": [
+      947,
+      505
+     ],
+     "code": 105.0,
+     "clipped_at_mark": false,
+     "distance_to_clipped_px": 3.1622776601683795,
+     "hand_peak_contrast_DN": 96.21615370660732,
+     "hand_core_clipped_fraction": 0.0
+    }
+   },
+   "clipped_lobes": {
+    "left": {
+     "clipped_px": 43,
+     "centroid_xy": [
+      928.5348837209302,
+      507.69767441860466
+     ]
+    },
+    "right": {
+     "clipped_px": 59,
+     "centroid_xy": [
+      937.1186440677966,
+      508.3898305084746
+     ]
+    }
+   }
+  },
+  {
+   "frame": 17600,
+   "polarity": "black-hot",
+   "focal_mm": 1012,
+   "visual_assessment": "Second trail continues to right inset edge; length is lower bound.",
+   "trail_seed": [
+    1438,
+    476
+   ],
+   "split": "one clipped part, split at the lowest column of its middle half (x 987)",
+   "clipped_right_edge_x": 1004,
+   "right_mark_beyond_clipped_edge_px": -9.0,
+   "marks": {
+    "left": {
+     "xy": [
+      978,
+      518
+     ],
+     "code": 2.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 1.0,
+     "hand_peak_contrast_DN": 177.9070595648824,
+     "hand_core_clipped_fraction": 0.7246376811594203
+    },
+    "right": {
+     "xy": [
+      995,
+      518
+     ],
+     "code": 2.0,
+     "clipped_at_mark": true,
+     "distance_to_clipped_px": 0.0,
+     "hand_peak_contrast_DN": 178.20086512626264,
+     "hand_core_clipped_fraction": 0.8378378378378378
+    }
+   },
+   "clipped_lobes": {
+    "left": {
+     "clipped_px": 104,
+     "centroid_xy": [
+      980.7211538461538,
+      520.0192307692307
+     ]
+    },
+    "right": {
+     "clipped_px": 95,
+     "centroid_xy": [
+      995.0105263157894,
+      519.0631578947368
+     ]
+    }
+   }
+  }
+ ]
+}

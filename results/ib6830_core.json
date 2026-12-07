@@ -1,0 +1,80 @@
+{
+ "utc": "2026-12-07T18:25:02+00:00",
+ "python": "3.11.13",
+ "numpy": "2.4.6",
+ "scipy": "1.16.0",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "probes": {
+  "SlantPathMwir.py": "4d6ee579d686c0047468124e7f87f5c798295c08ed5abf754069d697e5e3814c",
+  "Era5RdaSubset.py": "d6ca29595008a79296429bba7ec2937cafdcbb8201123e2d12ec8c188ddefa00",
+  "MieSpheres.py": "b7476c20ba925064eb4f354c1826316ab91ec8aed6a2fbcfca7128321908d361"
+ },
+ "scripts": {
+  "climatology.py": "02933b09b53c72e84e9f16474a01c46be8efc53b8dfd32052b909e63ed1bafb2",
+  "clouds_contrails.py": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d",
+  "common.py": "afb801da72ebac76192817bcc116e9c896711032866e4209802d8c4bbda34c2b",
+  "compare_summary.py": "8dd841f7b9f667e76b0073ee2fd0ce45ddeeb4da82cbfe0d09b43a2b25a87861",
+  "compute_paths.py": "2567ebdc31ce6064bdf34ecdd7a9ff1b2e7ec3108bd2b4c36d673595860e72d5",
+  "fetch_climatology3d.py": "792a68e14524efbe123b7a51d6db05843d8bd30589553140ba97a0aabab4a321",
+  "figures.py": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954",
+  "frames_from_navair.py": "f4ff197b688d37d7c211fda1930bd0b0f62e111d0675ab3ad0b55feb78e71112",
+  "gimbal_blob.py": "546bcbec15d2c41c72f5bb59b43d01aa5f07b9f931e82c263f589ae058d50099",
+  "glare.py": "cf5c94c1767721089ea21597ea045e47c6b2a3ce80e97c1e58ddc549467d2910",
+  "ib6830_core.py": "2653df96c5a69436720a0f26a44f1426fbb125a1f3ef911b894d99ce74259fa4",
+  "ib6830_lobe_marks.py": "80afe5dacae1cfcc4d9aa91a94a684f83a81e32f32507b47f9121f55ef9ba49f",
+  "ib6830_lobes.py": "5662fab4da55dc3201f97bcf3eb25dedbfd8c5e41458d0fbc65672efab9973dd",
+  "inputs.py": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30",
+  "marik_figure.py": "daaaab90fa114e698529d523777426d2d39a0618f375cdf84b1922629ce1cd93",
+  "plume.py": "d71ae918c7c0d9454e3bf7ea6a0503baa6bbd439bda95432f366d6afb9dc045d",
+  "provenance.py": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120",
+  "soundings.py": "925f0f6a9def33739fa033e5044df325734b9fffa9b6cb89dd1ad8c8953bee75",
+  "summary.py": "c3fcca230b6a6cfacab5e04d0f6079c1ca6e1b70afdfcd1c6b595a1f239a4757",
+  "tables.py": "bc5ee7c9dceba6658994c8c246cbdfb5479202036e9f6aa99226176f2c258212"
+ },
+ "inputs": {
+  "data/geometry/ObservedHUDIntervals.json": "f102baba6c4fba5ec9283d665a1aea8f3922a845068e86e13d5c7e3245590ed4"
+ },
+ "video": "Chilean Navy 13-51-55 from HD 1080p.mp4",
+ "video_sha256": "7260e74fd43e35bc44c49dda8005079a882e44ca1789422b5b5e4a457d935c93",
+ "step": 2,
+ "n_wanted": 4558,
+ "n_found": 4320,
+ "constants": {
+  "CLIP": 2,
+  "JOIN": 2,
+  "SEARCH": 120,
+  "HEAD_PX": 45,
+  "EDGE": 6,
+  "CROSSHAIR": [
+   [
+    917,
+    532,
+    950,
+    548
+   ],
+   [
+    969,
+    532,
+    1000,
+    548
+   ],
+   [
+    951,
+    497,
+    968,
+    528
+   ],
+   [
+    951,
+    552,
+    969,
+    581
+   ]
+  ],
+  "MRAD_PER_PX": {
+   "675": 0.014787131542779998,
+   "1012": 0.00986295829187401,
+   "135": 0.0739356577139
+  }
+ }
+}

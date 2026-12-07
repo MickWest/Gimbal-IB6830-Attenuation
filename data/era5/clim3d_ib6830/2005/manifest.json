@@ -1,0 +1,242 @@
+[
+ {
+  "file": "raw/z_20051101_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005110100_2005110123.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19161,
+  "sha256": "e769e3a29c3d5b4ea81bee86790d25099d30b641ce95c22b128f05207c146c6c",
+  "fetched_utc": "2026-12-07T08:07:48+00:00"
+ },
+ {
+  "file": "raw/t_20051101_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005110100_2005110123.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19396,
+  "sha256": "fd09a844f61f6da12b7d4d5b86be2b0bb45d3b31c15ab08c08006ed9d8b141b6",
+  "fetched_utc": "2026-12-07T08:12:51+00:00"
+ },
+ {
+  "file": "raw/q_20051101_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005110100_2005110123.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23671,
+  "sha256": "2ed64d05d1b907263fc3156dddb7c937eb5660723ae19513adf0203ee9603f9f",
+  "fetched_utc": "2026-12-07T08:12:53+00:00"
+ },
+ {
+  "file": "raw/z_20051104_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005110400_2005110423.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19257,
+  "sha256": "b3bb0ebb18e00e4ec93858124f2d6d97faf1f25f5bbadb59e6cc02f9998dbd5a",
+  "fetched_utc": "2026-12-07T08:16:30+00:00"
+ },
+ {
+  "file": "raw/t_20051104_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005110400_2005110423.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19386,
+  "sha256": "1356c1f359843acd5fadb119698e580a26927defafc311c15479ad5e809b5f16",
+  "fetched_utc": "2026-12-07T08:35:52+00:00"
+ },
+ {
+  "file": "raw/q_20051104_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005110400_2005110423.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23786,
+  "sha256": "f80e23c8c36fa4f9f4df3e0c05b5ad7f21ad7ad69686f79e5a013c4099117048",
+  "fetched_utc": "2026-12-07T08:35:54+00:00"
+ },
+ {
+  "file": "raw/z_20051107_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005110700_2005110723.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19482,
+  "sha256": "9638a394c5a35c5e148470bc499f35b850520a1385a73211182312ccefe71b86",
+  "fetched_utc": "2026-12-07T08:35:55+00:00"
+ },
+ {
+  "file": "raw/t_20051107_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005110700_2005110723.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19365,
+  "sha256": "97412893ed4dfd556e7a89b67c5477606fcd2a5480819c19e4b87a55c4ab20b3",
+  "fetched_utc": "2026-12-07T08:35:57+00:00"
+ },
+ {
+  "file": "raw/q_20051107_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005110700_2005110723.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23719,
+  "sha256": "25ae0f7819e6fadb0631d1f1418fafc8d136d613b8f428c7788861d52995e552",
+  "fetched_utc": "2026-12-07T08:35:59+00:00"
+ },
+ {
+  "file": "raw/z_20051110_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005111000_2005111023.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19522,
+  "sha256": "7681e3bab3c8888f832e2af48b4c79c2116e5d21746f12f10441ef3c0181e57c",
+  "fetched_utc": "2026-12-07T08:36:02+00:00"
+ },
+ {
+  "file": "raw/t_20051110_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005111000_2005111023.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19414,
+  "sha256": "2e290f88ebb3ec648cdd010fd9b2dd006dc40026472e958381aac9cdda4d4165",
+  "fetched_utc": "2026-12-07T08:36:05+00:00"
+ },
+ {
+  "file": "raw/q_20051110_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005111000_2005111023.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23639,
+  "sha256": "75a775b97bde192a65e37e0cdf636f1a96bd07f09b1b405b1c0a5f75ef9e7779",
+  "fetched_utc": "2026-12-07T08:36:08+00:00"
+ },
+ {
+  "file": "raw/z_20051113_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005111300_2005111323.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19327,
+  "sha256": "959f9a59dd7688f85fc28a20479cff505e26de3231df5f37872160a7c12452fa",
+  "fetched_utc": "2026-12-07T08:36:10+00:00"
+ },
+ {
+  "file": "raw/t_20051113_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005111300_2005111323.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19411,
+  "sha256": "0be917cb16e0bb4e675e1b3a3460517859fc0d9e3cee2774fac9dadeb75cd727",
+  "fetched_utc": "2026-12-07T08:36:13+00:00"
+ },
+ {
+  "file": "raw/q_20051113_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005111300_2005111323.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23589,
+  "sha256": "61d7faec48fb5662d1636f654b69cd69c8eb7c8518f22dfd5b024713a17d1343",
+  "fetched_utc": "2026-12-07T08:36:16+00:00"
+ },
+ {
+  "file": "raw/z_20051116_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005111600_2005111623.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19428,
+  "sha256": "8854c73ee9d25ddcbb675180ea3300a485286efb9362ffd40321aa69e816d599",
+  "fetched_utc": "2026-12-07T08:36:25+00:00"
+ },
+ {
+  "file": "raw/t_20051116_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005111600_2005111623.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19416,
+  "sha256": "98553d0b186608c28bb2a8ad78e9c497f9fcce66f282d73233eca7178a1f3a51",
+  "fetched_utc": "2026-12-07T08:36:27+00:00"
+ },
+ {
+  "file": "raw/q_20051116_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005111600_2005111623.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23701,
+  "sha256": "8b45e1d6af30d62074145acbed29b86ec5e30f7ce5bd809e9ed171fc6ffdf66a",
+  "fetched_utc": "2026-12-07T08:36:37+00:00"
+ },
+ {
+  "file": "raw/z_20051119_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005111900_2005111923.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19519,
+  "sha256": "b37676da863dd35709b4f869735ab949b609ad8749b30aa326309be3817e58ef",
+  "fetched_utc": "2026-12-07T08:36:40+00:00"
+ },
+ {
+  "file": "raw/t_20051119_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005111900_2005111923.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19399,
+  "sha256": "99409eff48fcc60025389f4b73ca662ede903fbdc95f1b02e1d3871e0679d039",
+  "fetched_utc": "2026-12-07T08:36:42+00:00"
+ },
+ {
+  "file": "raw/q_20051119_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005111900_2005111923.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23770,
+  "sha256": "0e5e8c33b55db5d3f6d73fd8c073d39c53db3f522d43b7266d2af4e4ed960b82",
+  "fetched_utc": "2026-12-07T08:36:44+00:00"
+ },
+ {
+  "file": "raw/z_20051122_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005112200_2005112223.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19519,
+  "sha256": "ceee1a93faaf1afc822a5ec8b060c0925328efadc1a4895e25cbc88d24292db2",
+  "fetched_utc": "2026-12-07T08:36:47+00:00"
+ },
+ {
+  "file": "raw/t_20051122_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005112200_2005112223.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19383,
+  "sha256": "5adf81b7da44d2d71fe971849151fdbc102e30f9140007a92fb1ec565fb5d355",
+  "fetched_utc": "2026-12-07T08:36:50+00:00"
+ },
+ {
+  "file": "raw/q_20051122_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005112200_2005112223.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23674,
+  "sha256": "a68db780c9e693f6bdd1c1bc6d386a3e0001681ecd591b5bd67e7f2e90db6826",
+  "fetched_utc": "2026-12-07T08:36:52+00:00"
+ },
+ {
+  "file": "raw/z_20051125_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005112500_2005112523.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19300,
+  "sha256": "344a2d2c8cbde448fc65ccc3d28e52e64ecf0c3a1a21b16ed0f57d6b51f44e5a",
+  "fetched_utc": "2026-12-07T08:36:54+00:00"
+ },
+ {
+  "file": "raw/t_20051125_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005112500_2005112523.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19347,
+  "sha256": "caf6cbbca3e5bcbe0910fd6a45e104e142fff05f831ac27706a2e37e02d52e31",
+  "fetched_utc": "2026-12-07T08:36:56+00:00"
+ },
+ {
+  "file": "raw/q_20051125_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005112500_2005112523.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23709,
+  "sha256": "8df4511a7eae508d2122e0d61677220dba3acc2dcd70aa0e62c6df2a5393f784",
+  "fetched_utc": "2026-12-07T08:36:59+00:00"
+ },
+ {
+  "file": "raw/z_20051128_17.ascii",
+  "variable": "z",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_129_z.ll025sc.2005112800_2005112823.nc.ascii?Z[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19126,
+  "sha256": "22f143e29fa833b1b728de5f16ce193019d1e0f789f1bf7e2025b021452cee5b",
+  "fetched_utc": "2026-12-07T08:37:01+00:00"
+ },
+ {
+  "file": "raw/t_20051128_17.ascii",
+  "variable": "t",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_130_t.ll025sc.2005112800_2005112823.nc.ascii?T[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 19408,
+  "sha256": "a54d29759c7c8992c94e73100740a35ddc706916d5900db69c311717eff7c187",
+  "fetched_utc": "2026-12-07T08:37:03+00:00"
+ },
+ {
+  "file": "raw/q_20051128_17.ascii",
+  "variable": "q",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/200511/e5.oper.an.pl.128_133_q.ll025sc.2005112800_2005112823.nc.ascii?Q[17:1:17][16:1:36][489:1:497][1151:1:1158],time[17:1:17],latitude[489:1:497],longitude[1151:1:1158],level[16:1:36]",
+  "bytes": 23614,
+  "sha256": "6fea8a6efec52b28729c8f93dfa237b865b40aa65d095e655070d311e2c4404e",
+  "fetched_utc": "2026-12-07T08:37:07+00:00"
+ }
+]

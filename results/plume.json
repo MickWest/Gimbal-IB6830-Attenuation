@@ -1,0 +1,611 @@
+{
+ "model": {
+  "T_K": 650.0,
+  "p_hpa": 334.0,
+  "x_co2": 0.04,
+  "x_h2o": 0.04,
+  "thick_m": [
+   2.0,
+   5.0,
+   20.0
+  ],
+  "s_min": {
+   "H2O": 1e-30,
+   "CO2": 1e-30
+  }
+ },
+ "rows": {
+  "MX15_2m_IB6830_f10450": {
+   "band": "MX15",
+   "thick_m": 2.0,
+   "line": "IB6830_f10450",
+   "plume": 0.00101481512964039,
+   "gray750": 0.18574214949113116,
+   "mixed": 0.09337848231038577,
+   "plume_band_emissivity": 0.15438657801556133
+  },
+  "MX15_2m_IB6830_f11000": {
+   "band": "MX15",
+   "thick_m": 2.0,
+   "line": "IB6830_f11000",
+   "plume": 0.0009871613205514086,
+   "gray750": 0.1830504757646225,
+   "mixed": 0.09201881854258695,
+   "plume_band_emissivity": 0.15438657801556133
+  },
+  "MX15_2m_IB6830_f14200": {
+   "band": "MX15",
+   "thick_m": 2.0,
+   "line": "IB6830_f14200",
+   "plume": 0.0008483867512821865,
+   "gray750": 0.16901785532561675,
+   "mixed": 0.08493312103844947,
+   "plume_band_emissivity": 0.15438657801556133
+  },
+  "MX15_2m_IB6830_f17350": {
+   "band": "MX15",
+   "thick_m": 2.0,
+   "line": "IB6830_f17350",
+   "plume": 0.0007090099353171291,
+   "gray750": 0.15414692098559307,
+   "mixed": 0.0774279654604551,
+   "plume_band_emissivity": 0.15438657801556133
+  },
+  "MX15_2m_G_E20_J200_near": {
+   "band": "MX15",
+   "thick_m": 2.0,
+   "line": "G_E20_J200_near",
+   "plume": 0.027635836771542494,
+   "gray750": 0.6921140217158022,
+   "mixed": 0.3598749292436723,
+   "plume_band_emissivity": 0.15438657801556133
+  },
+  "MX15_2m_G_E20_J200_far": {
+   "band": "MX15",
+   "thick_m": 2.0,
+   "line": "G_E20_J200_far",
+   "plume": 0.006338434190538934,
+   "gray750": 0.44468629242290764,
+   "mixed": 0.22551236330672328,
+   "plume_band_emissivity": 0.15438657801556133
+  },
+  "MX15_2m_G_E21_J200_near": {
+   "band": "MX15",
+   "thick_m": 2.0,
+   "line": "G_E21_J200_near",
+   "plume": 0.02696526377562228,
+   "gray750": 0.6884261789462092,
+   "mixed": 0.3576957213609157,
+   "plume_band_emissivity": 0.15438657801556133
+  },
+  "MX15_2m_G_E21_J200_far": {
+   "band": "MX15",
+   "thick_m": 2.0,
+   "line": "G_E21_J200_far",
+   "plume": 0.006649402122595908,
+   "gray750": 0.45646309864697593,
+   "mixed": 0.23155625038478592,
+   "plume_band_emissivity": 0.15438657801556133
+  },
+  "ATFLIR_2m_IB6830_f10450": {
+   "band": "ATFLIR",
+   "thick_m": 2.0,
+   "line": "IB6830_f10450",
+   "plume": 0.0008454960574016626,
+   "gray750": 0.15661350234443733,
+   "mixed": 0.0787294992009195,
+   "plume_band_emissivity": 0.20509818244304068
+  },
+  "ATFLIR_2m_IB6830_f11000": {
+   "band": "ATFLIR",
+   "thick_m": 2.0,
+   "line": "IB6830_f11000",
+   "plume": 0.0008214270019220324,
+   "gray750": 0.15408177969959314,
+   "mixed": 0.07745160335075758,
+   "plume_band_emissivity": 0.20509818244304068
+  },
+  "ATFLIR_2m_IB6830_f14200": {
+   "band": "ATFLIR",
+   "thick_m": 2.0,
+   "line": "IB6830_f14200",
+   "plume": 0.0007011093396140782,
+   "gray750": 0.14103334416361765,
+   "mixed": 0.07086722675161586,
+   "plume_band_emissivity": 0.20509818244304068
+  },
+  "ATFLIR_2m_IB6830_f17350": {
+   "band": "ATFLIR",
+   "thick_m": 2.0,
+   "line": "IB6830_f17350",
+   "plume": 0.000581210933803552,
+   "gray750": 0.12754060183344237,
+   "mixed": 0.06406090638362297,
+   "plume_band_emissivity": 0.20509818244304068
+  },
+  "ATFLIR_2m_G_E20_J200_near": {
+   "band": "ATFLIR",
+   "thick_m": 2.0,
+   "line": "G_E20_J200_near",
+   "plume": 0.024620048994417807,
+   "gray750": 0.6314229278379597,
+   "mixed": 0.3280214884161888,
+   "plume_band_emissivity": 0.20509818244304068
+  },
+  "ATFLIR_2m_G_E20_J200_far": {
+   "band": "ATFLIR",
+   "thick_m": 2.0,
+   "line": "G_E20_J200_far",
+   "plume": 0.005320719115837984,
+   "gray750": 0.4013378347727022,
+   "mixed": 0.20332927694427008,
+   "plume_band_emissivity": 0.20509818244304068
+  },
+  "ATFLIR_2m_G_E21_J200_near": {
+   "band": "ATFLIR",
+   "thick_m": 2.0,
+   "line": "G_E21_J200_near",
+   "plume": 0.024123198532391962,
+   "gray750": 0.6297136323379111,
+   "mixed": 0.32691841543515154,
+   "plume_band_emissivity": 0.20509818244304068
+  },
+  "ATFLIR_2m_G_E21_J200_far": {
+   "band": "ATFLIR",
+   "thick_m": 2.0,
+   "line": "G_E21_J200_far",
+   "plume": 0.005523729151189978,
+   "gray750": 0.40891152605567904,
+   "mixed": 0.2072176276034345,
+   "plume_band_emissivity": 0.20509818244304068
+  },
+  "MX15_5m_IB6830_f10450": {
+   "band": "MX15",
+   "thick_m": 5.0,
+   "line": "IB6830_f10450",
+   "plume": 0.0021115210933202204,
+   "gray750": 0.18574214949113116,
+   "mixed": 0.09392683529222569,
+   "plume_band_emissivity": 0.18277386738532772
+  },
+  "MX15_5m_IB6830_f11000": {
+   "band": "MX15",
+   "thick_m": 5.0,
+   "line": "IB6830_f11000",
+   "plume": 0.002054271317854524,
+   "gray750": 0.1830504757646225,
+   "mixed": 0.0925523735412385,
+   "plume_band_emissivity": 0.18277386738532772
+  },
+  "MX15_5m_IB6830_f14200": {
+   "band": "MX15",
+   "thick_m": 5.0,
+   "line": "IB6830_f14200",
+   "plume": 0.00176688471498123,
+   "gray750": 0.16901785532561675,
+   "mixed": 0.085392370020299,
+   "plume_band_emissivity": 0.18277386738532772
+  },
+  "MX15_5m_IB6830_f17350": {
+   "band": "MX15",
+   "thick_m": 5.0,
+   "line": "IB6830_f17350",
+   "plume": 0.0014781699605541483,
+   "gray750": 0.15414692098559307,
+   "mixed": 0.0778125454730736,
+   "plume_band_emissivity": 0.18277386738532772
+  },
+  "MX15_5m_G_E20_J200_near": {
+   "band": "MX15",
+   "thick_m": 5.0,
+   "line": "G_E20_J200_near",
+   "plume": 0.05132240642150665,
+   "gray750": 0.6921140217158022,
+   "mixed": 0.3717182140686544,
+   "plume_band_emissivity": 0.18277386738532772
+  },
+  "MX15_5m_G_E20_J200_far": {
+   "band": "MX15",
+   "thick_m": 5.0,
+   "line": "G_E20_J200_far",
+   "plume": 0.012961203576366195,
+   "gray750": 0.44468629242290764,
+   "mixed": 0.22882374799963692,
+   "plume_band_emissivity": 0.18277386738532772
+  },
+  "MX15_5m_G_E21_J200_near": {
+   "band": "MX15",
+   "thick_m": 5.0,
+   "line": "G_E21_J200_near",
+   "plume": 0.0501629883259956,
+   "gray750": 0.6884261789462092,
+   "mixed": 0.3692945836361024,
+   "plume_band_emissivity": 0.18277386738532772
+  },
+  "MX15_5m_G_E21_J200_far": {
+   "band": "MX15",
+   "thick_m": 5.0,
+   "line": "G_E21_J200_far",
+   "plume": 0.013589777013796787,
+   "gray750": 0.45646309864697593,
+   "mixed": 0.23502643783038635,
+   "plume_band_emissivity": 0.18277386738532772
+  },
+  "ATFLIR_5m_IB6830_f10450": {
+   "band": "ATFLIR",
+   "thick_m": 5.0,
+   "line": "IB6830_f10450",
+   "plume": 0.0017689036306264222,
+   "gray750": 0.15661350234443733,
+   "mixed": 0.07919120298753188,
+   "plume_band_emissivity": 0.24114906776338005
+  },
+  "ATFLIR_5m_IB6830_f11000": {
+   "band": "ATFLIR",
+   "thick_m": 5.0,
+   "line": "IB6830_f11000",
+   "plume": 0.0017187764691461258,
+   "gray750": 0.15408177969959314,
+   "mixed": 0.07790027808436963,
+   "plume_band_emissivity": 0.24114906776338005
+  },
+  "ATFLIR_5m_IB6830_f14200": {
+   "band": "ATFLIR",
+   "thick_m": 5.0,
+   "line": "IB6830_f14200",
+   "plume": 0.0014681407260902543,
+   "gray750": 0.14103334416361765,
+   "mixed": 0.07125074244485395,
+   "plume_band_emissivity": 0.24114906776338005
+  },
+  "ATFLIR_5m_IB6830_f17350": {
+   "band": "ATFLIR",
+   "thick_m": 5.0,
+   "line": "IB6830_f17350",
+   "plume": 0.0012183574005186688,
+   "gray750": 0.12754060183344237,
+   "mixed": 0.06437947961698053,
+   "plume_band_emissivity": 0.24114906776338005
+  },
+  "ATFLIR_5m_G_E20_J200_near": {
+   "band": "ATFLIR",
+   "thick_m": 5.0,
+   "line": "G_E20_J200_near",
+   "plume": 0.04557898994345962,
+   "gray750": 0.6314229278379597,
+   "mixed": 0.3385009588907097,
+   "plume_band_emissivity": 0.24114906776338005
+  },
+  "ATFLIR_5m_G_E20_J200_far": {
+   "band": "ATFLIR",
+   "thick_m": 5.0,
+   "line": "G_E20_J200_far",
+   "plume": 0.010954885668695827,
+   "gray750": 0.4013378347727022,
+   "mixed": 0.20614636022069902,
+   "plume_band_emissivity": 0.24114906776338005
+  },
+  "ATFLIR_5m_G_E21_J200_near": {
+   "band": "ATFLIR",
+   "thick_m": 5.0,
+   "line": "G_E21_J200_near",
+   "plume": 0.044744364429928296,
+   "gray750": 0.6297136323379111,
+   "mixed": 0.33722899838391973,
+   "plume_band_emissivity": 0.24114906776338005
+  },
+  "ATFLIR_5m_G_E21_J200_far": {
+   "band": "ATFLIR",
+   "thick_m": 5.0,
+   "line": "G_E21_J200_far",
+   "plume": 0.011367817878344694,
+   "gray750": 0.40891152605567904,
+   "mixed": 0.21013967196701186,
+   "plume_band_emissivity": 0.24114906776338005
+  },
+  "MX15_20m_IB6830_f10450": {
+   "band": "MX15",
+   "thick_m": 20.0,
+   "line": "IB6830_f10450",
+   "plume": 0.006321219186638756,
+   "gray750": 0.18574214949113116,
+   "mixed": 0.09603168433888495,
+   "plume_band_emissivity": 0.23088064600977587
+  },
+  "MX15_20m_IB6830_f11000": {
+   "band": "MX15",
+   "thick_m": 20.0,
+   "line": "IB6830_f11000",
+   "plume": 0.006152793926066752,
+   "gray750": 0.1830504757646225,
+   "mixed": 0.09460163484534462,
+   "plume_band_emissivity": 0.23088064600977587
+  },
+  "MX15_20m_IB6830_f14200": {
+   "band": "MX15",
+   "thick_m": 20.0,
+   "line": "IB6830_f14200",
+   "plume": 0.005306318636748517,
+   "gray750": 0.16901785532561675,
+   "mixed": 0.08716208698118263,
+   "plume_band_emissivity": 0.23088064600977587
+  },
+  "MX15_20m_IB6830_f17350": {
+   "band": "MX15",
+   "thick_m": 20.0,
+   "line": "IB6830_f17350",
+   "plume": 0.004454871264381394,
+   "gray750": 0.15414692098559307,
+   "mixed": 0.07930089612498724,
+   "plume_band_emissivity": 0.23088064600977587
+  },
+  "MX15_20m_G_E20_J200_near": {
+   "band": "MX15",
+   "thick_m": 20.0,
+   "line": "G_E20_J200_near",
+   "plume": 0.11972879280038201,
+   "gray750": 0.6921140217158022,
+   "mixed": 0.4059214072580921,
+   "plume_band_emissivity": 0.23088064600977587
+  },
+  "MX15_20m_G_E20_J200_far": {
+   "band": "MX15",
+   "thick_m": 20.0,
+   "line": "G_E20_J200_far",
+   "plume": 0.03664762756287658,
+   "gray750": 0.44468629242290764,
+   "mixed": 0.24066695999289212,
+   "plume_band_emissivity": 0.23088064600977587
+  },
+  "MX15_20m_G_E21_J200_near": {
+   "band": "MX15",
+   "thick_m": 20.0,
+   "line": "G_E21_J200_near",
+   "plume": 0.11740483355612728,
+   "gray750": 0.6884261789462092,
+   "mixed": 0.40291550625116823,
+   "plume_band_emissivity": 0.23088064600977587
+  },
+  "MX15_20m_G_E21_J200_far": {
+   "band": "MX15",
+   "thick_m": 20.0,
+   "line": "G_E21_J200_far",
+   "plume": 0.038357380477404265,
+   "gray750": 0.45646309864697593,
+   "mixed": 0.2474102395621901,
+   "plume_band_emissivity": 0.23088064600977587
+  },
+  "ATFLIR_20m_IB6830_f10450": {
+   "band": "ATFLIR",
+   "thick_m": 20.0,
+   "line": "IB6830_f10450",
+   "plume": 0.00538359999815965,
+   "gray750": 0.15661350234443733,
+   "mixed": 0.08099855117129849,
+   "plume_band_emissivity": 0.29835502729910174
+  },
+  "ATFLIR_20m_IB6830_f11000": {
+   "band": "ATFLIR",
+   "thick_m": 20.0,
+   "line": "IB6830_f11000",
+   "plume": 0.005233394469654695,
+   "gray750": 0.15408177969959314,
+   "mixed": 0.07965758708462392,
+   "plume_band_emissivity": 0.29835502729910174
+  },
+  "ATFLIR_20m_IB6830_f14200": {
+   "band": "ATFLIR",
+   "thick_m": 20.0,
+   "line": "IB6830_f14200",
+   "plume": 0.004481683701130189,
+   "gray750": 0.14103334416361765,
+   "mixed": 0.07275751393237392,
+   "plume_band_emissivity": 0.29835502729910174
+  },
+  "ATFLIR_20m_IB6830_f17350": {
+   "band": "ATFLIR",
+   "thick_m": 20.0,
+   "line": "IB6830_f17350",
+   "plume": 0.003732043890100712,
+   "gray750": 0.12754060183344237,
+   "mixed": 0.06563632286177154,
+   "plume_band_emissivity": 0.29835502729910174
+  },
+  "ATFLIR_20m_G_E20_J200_near": {
+   "band": "ATFLIR",
+   "thick_m": 20.0,
+   "line": "G_E20_J200_near",
+   "plume": 0.1063678424264797,
+   "gray750": 0.6314229278379597,
+   "mixed": 0.3688953851322197,
+   "plume_band_emissivity": 0.29835502729910174
+  },
+  "ATFLIR_20m_G_E20_J200_far": {
+   "band": "ATFLIR",
+   "thick_m": 20.0,
+   "line": "G_E20_J200_far",
+   "plume": 0.03161892355530324,
+   "gray750": 0.4013378347727022,
+   "mixed": 0.2164783791640027,
+   "plume_band_emissivity": 0.29835502729910174
+  },
+  "ATFLIR_20m_G_E21_J200_near": {
+   "band": "ATFLIR",
+   "thick_m": 20.0,
+   "line": "G_E21_J200_near",
+   "plume": 0.10477585279212571,
+   "gray750": 0.6297136323379111,
+   "mixed": 0.36724474256501843,
+   "plume_band_emissivity": 0.29835502729910174
+  },
+  "ATFLIR_20m_G_E21_J200_far": {
+   "band": "ATFLIR",
+   "thick_m": 20.0,
+   "line": "G_E21_J200_far",
+   "plume": 0.03276212811825836,
+   "gray750": 0.40891152605567904,
+   "mixed": 0.2208368270869687,
+   "plume_band_emissivity": 0.29835502729910174
+  }
+ },
+ "ratios_far_over_IB": {
+  "MX15_2m_GE20far/f11000": {
+   "plume": 6.420869678117464,
+   "gray": 2.4293096784665695,
+   "mixed": 2.4507200470342334
+  },
+  "MX15_2m_GE20far/f17350": {
+   "plume": 8.939838322158138,
+   "gray": 2.8848211146849247,
+   "mixed": 2.9125440913451293
+  },
+  "MX15_2m_GE21far/f11000": {
+   "plume": 6.735881951778342,
+   "gray": 2.4936460653285826,
+   "mixed": 2.5164010367903176
+  },
+  "MX15_2m_GE21far/f17350": {
+   "plume": 9.378432926502974,
+   "gray": 2.9612209944150494,
+   "mixed": 2.990602284429764
+  },
+  "MX15_5m_GE20far/f11000": {
+   "plume": 6.309392271466286,
+   "gray": 2.4293096784665695,
+   "mixed": 2.4723703914268613
+  },
+  "MX15_5m_GE20far/f17350": {
+   "plume": 8.76841224097613,
+   "gray": 2.8848211146849247,
+   "mixed": 2.9407050830745476
+  },
+  "MX15_5m_GE21far/f11000": {
+   "plume": 6.615375922198008,
+   "gray": 2.4936460653285826,
+   "mixed": 2.5393885519928427
+  },
+  "MX15_5m_GE21far/f17350": {
+   "plume": 9.193649834895943,
+   "gray": 2.9612209944150494,
+   "mixed": 3.0204183194561516
+  },
+  "MX15_20m_GE20far/f11000": {
+   "plume": 5.956257921725004,
+   "gray": 2.4293096784665695,
+   "mixed": 2.544004238260111
+  },
+  "MX15_20m_GE20far/f17350": {
+   "plume": 8.226416744270496,
+   "gray": 2.8848211146849247,
+   "mixed": 3.0348580123681526
+  },
+  "MX15_20m_GE21far/f11000": {
+   "plume": 6.234140284611269,
+   "gray": 2.4936460653285826,
+   "mixed": 2.6152850314548792
+  },
+  "MX15_20m_GE21far/f17350": {
+   "plume": 8.610210756052137,
+   "gray": 2.9612209944150494,
+   "mixed": 3.119892102760647
+  },
+  "ATFLIR_2m_GE20far/f11000": {
+   "plume": 6.4774095609082645,
+   "gray": 2.6047066405591495,
+   "mixed": 2.625242966545782
+  },
+  "ATFLIR_2m_GE20far/f17350": {
+   "plume": 9.154540643305198,
+   "gray": 3.146745655919177,
+   "mixed": 3.173999376884414
+  },
+  "ATFLIR_2m_GE21far/f11000": {
+   "plume": 6.724552684858386,
+   "gray": 2.6538603516451906,
+   "mixed": 2.6754465839138453
+  },
+  "ATFLIR_2m_GE21far/f17350": {
+   "plume": 9.503828696135619,
+   "gray": 3.2061282460442215,
+   "mixed": 3.2346970922098794
+  },
+  "ATFLIR_5m_GE20far/f11000": {
+   "plume": 6.373653506053714,
+   "gray": 2.6047066405591495,
+   "mixed": 2.646285293069595
+  },
+  "ATFLIR_5m_GE20far/f17350": {
+   "plume": 8.991520603094138,
+   "gray": 3.146745655919177,
+   "mixed": 3.20205073801694
+  },
+  "ATFLIR_5m_GE21far/f11000": {
+   "plume": 6.613901273614791,
+   "gray": 2.6538603516451906,
+   "mixed": 2.697547135061839
+  },
+  "ATFLIR_5m_GE21far/f17350": {
+   "plume": 9.330445954122562,
+   "gray": 3.2061282460442215,
+   "mixed": 3.2640784488662766
+  },
+  "ATFLIR_20m_GE20far/f11000": {
+   "plume": 6.041761946026112,
+   "gray": 2.6047066405591495,
+   "mixed": 2.7176115557458167
+  },
+  "ATFLIR_20m_GE20far/f17350": {
+   "plume": 8.472280735811491,
+   "gray": 3.146745655919177,
+   "mixed": 3.298149099849801
+  },
+  "ATFLIR_20m_GE21far/f11000": {
+   "plume": 6.260206125914304,
+   "gray": 2.6538603516451906,
+   "mixed": 2.7723263429052096
+  },
+  "ATFLIR_20m_GE21far/f17350": {
+   "plume": 8.778602043014626,
+   "gray": 3.2061282460442215,
+   "mixed": 3.364552087295407
+  }
+ },
+ "run": {
+  "utc": "2026-12-07T18:28:00+00:00",
+  "python": "3.11.13",
+  "numpy": "2.4.6",
+  "scipy": "1.16.0",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "probes": {
+   "SlantPathMwir.py": "4d6ee579d686c0047468124e7f87f5c798295c08ed5abf754069d697e5e3814c",
+   "Era5RdaSubset.py": "d6ca29595008a79296429bba7ec2937cafdcbb8201123e2d12ec8c188ddefa00",
+   "MieSpheres.py": "b7476c20ba925064eb4f354c1826316ab91ec8aed6a2fbcfca7128321908d361"
+  },
+  "scripts": {
+   "climatology.py": "02933b09b53c72e84e9f16474a01c46be8efc53b8dfd32052b909e63ed1bafb2",
+   "clouds_contrails.py": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d",
+   "common.py": "afb801da72ebac76192817bcc116e9c896711032866e4209802d8c4bbda34c2b",
+   "compare_summary.py": "8dd841f7b9f667e76b0073ee2fd0ce45ddeeb4da82cbfe0d09b43a2b25a87861",
+   "compute_paths.py": "2567ebdc31ce6064bdf34ecdd7a9ff1b2e7ec3108bd2b4c36d673595860e72d5",
+   "fetch_climatology3d.py": "792a68e14524efbe123b7a51d6db05843d8bd30589553140ba97a0aabab4a321",
+   "figures.py": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954",
+   "frames_from_navair.py": "f4ff197b688d37d7c211fda1930bd0b0f62e111d0675ab3ad0b55feb78e71112",
+   "gimbal_blob.py": "546bcbec15d2c41c72f5bb59b43d01aa5f07b9f931e82c263f589ae058d50099",
+   "glare.py": "cf5c94c1767721089ea21597ea045e47c6b2a3ce80e97c1e58ddc549467d2910",
+   "ib6830_core.py": "2653df96c5a69436720a0f26a44f1426fbb125a1f3ef911b894d99ce74259fa4",
+   "ib6830_lobe_marks.py": "80afe5dacae1cfcc4d9aa91a94a684f83a81e32f32507b47f9121f55ef9ba49f",
+   "ib6830_lobes.py": "5662fab4da55dc3201f97bcf3eb25dedbfd8c5e41458d0fbc65672efab9973dd",
+   "inputs.py": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30",
+   "marik_figure.py": "daaaab90fa114e698529d523777426d2d39a0618f375cdf84b1922629ce1cd93",
+   "plume.py": "d71ae918c7c0d9454e3bf7ea6a0503baa6bbd439bda95432f366d6afb9dc045d",
+   "provenance.py": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120",
+   "soundings.py": "925f0f6a9def33739fa033e5044df325734b9fffa9b6cb89dd1ad8c8953bee75",
+   "summary.py": "c3fcca230b6a6cfacab5e04d0f6079c1ca6e1b70afdfcd1c6b595a1f239a4757",
+   "tables.py": "bc5ee7c9dceba6658994c8c246cbdfb5479202036e9f6aa99226176f2c258212"
+  },
+  "inputs": {
+   "data/hitran/H2O.par": "0c54ea9a2ef8fec599233b265bd1e12e1d215fa06127e2e1768ce583f3578daa",
+   "data/hitran/CO2.par": "74e3ce5d8369c1dde83317a48c023170c0eca5bd9f7944808efbcea1f6077e18"
+  }
+ }
+}

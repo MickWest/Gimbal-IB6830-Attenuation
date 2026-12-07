@@ -1,0 +1,5 @@
+H2O rc=18 lines=   27328 bad_len=       0 first= 1950.017289 last= 3399.975454 url=https://hitran.org/lbl/api?iso_ids_list=1,2,3,4,5,6&numin=1950&numax=3400&head=False&fixwidth=0&request_params=par_line
+CO2 rc=18 lines=  124077 bad_len=       0 first= 1950.015349 last= 3399.999856 url=https://hitran.org/lbl/api?iso_ids_list=7,8,9,10,11,12,13,14&numin=1950&numax=3400&head=False&fixwidth=0&request_params=par_line
+N2O rc=18 lines=  168113 bad_len=       0 first= 1950.040000 last= 3399.996610 url=https://hitran.org/lbl/api?iso_ids_list=21,22,23,24,25&numin=1950&numax=3400&head=False&fixwidth=0&request_params=par_line
+CO rc=18 lines=     676 bad_len=       0 first= 1950.127183 last= 2303.166433 url=https://hitran.org/lbl/api?iso_ids_list=26,27,28&numin=1950&numax=3400&head=False&fixwidth=0&request_params=par_line
+CH4 rc=18 lines=  100598 bad_len=       0 first= 1950.616345 last= 3399.903577 url=https://hitran.org/lbl/api?iso_ids_list=32,33,34&numin=1950&numax=3400&head=False&fixwidth=0&request_params=par_line

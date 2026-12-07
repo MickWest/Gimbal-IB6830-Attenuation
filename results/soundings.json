@@ -1,0 +1,278 @@
+{
+ "run": {
+  "utc": "2026-12-07T18:22:13+00:00",
+  "python": "3.11.13",
+  "numpy": "2.4.6",
+  "scipy": "1.16.0",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "probes": {
+   "SlantPathMwir.py": "4d6ee579d686c0047468124e7f87f5c798295c08ed5abf754069d697e5e3814c",
+   "Era5RdaSubset.py": "d6ca29595008a79296429bba7ec2937cafdcbb8201123e2d12ec8c188ddefa00",
+   "MieSpheres.py": "b7476c20ba925064eb4f354c1826316ab91ec8aed6a2fbcfca7128321908d361"
+  },
+  "scripts": {
+   "climatology.py": "02933b09b53c72e84e9f16474a01c46be8efc53b8dfd32052b909e63ed1bafb2",
+   "clouds_contrails.py": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d",
+   "common.py": "afb801da72ebac76192817bcc116e9c896711032866e4209802d8c4bbda34c2b",
+   "compare_summary.py": "8dd841f7b9f667e76b0073ee2fd0ce45ddeeb4da82cbfe0d09b43a2b25a87861",
+   "compute_paths.py": "2567ebdc31ce6064bdf34ecdd7a9ff1b2e7ec3108bd2b4c36d673595860e72d5",
+   "fetch_climatology3d.py": "792a68e14524efbe123b7a51d6db05843d8bd30589553140ba97a0aabab4a321",
+   "figures.py": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954",
+   "frames_from_navair.py": "f4ff197b688d37d7c211fda1930bd0b0f62e111d0675ab3ad0b55feb78e71112",
+   "gimbal_blob.py": "546bcbec15d2c41c72f5bb59b43d01aa5f07b9f931e82c263f589ae058d50099",
+   "glare.py": "cf5c94c1767721089ea21597ea045e47c6b2a3ce80e97c1e58ddc549467d2910",
+   "ib6830_core.py": "2653df96c5a69436720a0f26a44f1426fbb125a1f3ef911b894d99ce74259fa4",
+   "ib6830_lobe_marks.py": "80afe5dacae1cfcc4d9aa91a94a684f83a81e32f32507b47f9121f55ef9ba49f",
+   "ib6830_lobes.py": "5662fab4da55dc3201f97bcf3eb25dedbfd8c5e41458d0fbc65672efab9973dd",
+   "inputs.py": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30",
+   "marik_figure.py": "daaaab90fa114e698529d523777426d2d39a0618f375cdf84b1922629ce1cd93",
+   "plume.py": "d71ae918c7c0d9454e3bf7ea6a0503baa6bbd439bda95432f366d6afb9dc045d",
+   "provenance.py": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120",
+   "soundings.py": "925f0f6a9def33739fa033e5044df325734b9fffa9b6cb89dd1ad8c8953bee75",
+   "summary.py": "c3fcca230b6a6cfacab5e04d0f6079c1ca6e1b70afdfcd1c6b595a1f239a4757",
+   "tables.py": "bc5ee7c9dceba6658994c8c246cbdfb5479202036e9f6aa99226176f2c258212"
+  },
+  "inputs": {
+   "data/igra/extracted_USM00072206_2015-01-21_00Z.csv": "c960fe54b91d110a991023a186ad45f8b0bfcbbbb87c885515ee42ebe213b669",
+   "data/igra/extracted_USM00072206_2015-01-22_00Z.csv": "f63553ca264a0829b82dc51a2ffe926b8263a416915226f797160cecbdd6ba25",
+   "data/igra/extracted_USM00072206_2015-01-25_00Z.csv": "e66f3289ab42bf1f08307e625dcd0fe205a70bd8a9dfb372df1a5d85dcf1d40b",
+   "data/igra/extracted_CIM00085586_2014-11-11_12Z.csv": "d7da1e89380c3cfec2072883a9c59795d405ef58675038dc7dd7dbbc8ebea2ef",
+   "data/igra/raw/USM00072206-data.txt.zip": "203eeb6df955885b8c2191264827bd227c3a35b27e4a7daaccfef180bbb98d62",
+   "data/igra/raw/CIM00085586-data.txt.zip": "dbc38eb0793b6559267b1fc1638c533972e7477e931110e3e910f8382efd4ad3"
+  }
+ },
+ "soundings": [
+  {
+   "sounding": "USM00072206_2015-01-21_00Z.csv",
+   "header": "#USM00072206 2015 01 21 00 2329  207 ncdc-nws ncdc-nws  304839  -817011",
+   "lat": 30.4839,
+   "lon": -81.7011,
+   "release_hhmm": "2329",
+   "levels": 207,
+   "check_against_earlier_csv": null,
+   "top_humidity_hpa": 8.36,
+   "top_humidity_m": 32037.29689254923,
+   "sonde": {
+    "above_0m": 20.186072167415293,
+    "above_1382m": 8.693666660139453,
+    "above_5800m": 0.4320107610804572,
+    "above_7600m": 0.13368647739029646
+   },
+   "era5_same_place_time": {
+    "above_0m": 19.397606574375228,
+    "above_1382m": 9.074391184097939,
+    "above_5800m": 0.4216732657525536,
+    "above_7600m": 0.12649903149827396
+   },
+   "paths": {
+    "sonde_near": {
+     "camera_m": 7791.045905675682,
+     "water_mm": 1.6181085332924785,
+     "tau_MX15_750K": 0.6864576102562628
+    },
+    "sonde_far": {
+     "camera_m": 7791.045905675682,
+     "water_mm": 8.77451968756694,
+     "tau_MX15_750K": 0.4693431600095377
+    },
+    "era5_station_near": {
+     "camera_m": 7777.8751872366265,
+     "water_mm": 1.3864848987430927,
+     "tau_MX15_750K": 0.6899287417225158
+    },
+    "era5_station_far": {
+     "camera_m": 7777.8751872366265,
+     "water_mm": 8.631176880468637,
+     "tau_MX15_750K": 0.4708393912573229
+    },
+    "era5_J200_near": {
+     "camera_m": 7783.211097054618,
+     "water_mm": 1.9510310071521313,
+     "tau_MX15_750K": 0.6817312873354041
+    },
+    "era5_J200_far": {
+     "camera_m": 7783.211097054618,
+     "water_mm": 20.416096910416464,
+     "tau_MX15_750K": 0.42542424205856316
+    }
+   }
+  },
+  {
+   "sounding": "USM00072206_2015-01-22_00Z.csv",
+   "header": "#USM00072206 2015 01 22 00 2313  190 ncdc-nws ncdc-nws  304839  -817011",
+   "lat": 30.4839,
+   "lon": -81.7011,
+   "release_hhmm": "2313",
+   "levels": 190,
+   "check_against_earlier_csv": null,
+   "top_humidity_hpa": 8.1,
+   "top_humidity_m": 32246.390797884207,
+   "sonde": {
+    "above_0m": 15.94095885724801,
+    "above_1382m": 4.0072404160977655,
+    "above_5800m": 0.5535587603511815,
+    "above_7600m": 0.15293489092187104
+   },
+   "era5_same_place_time": {
+    "above_0m": 16.01792317917853,
+    "above_1382m": 4.252318774276643,
+    "above_5800m": 0.6757758847750815,
+    "above_7600m": 0.20212420061349887
+   },
+   "paths": {
+    "sonde_near": {
+     "camera_m": 7874.951439856676,
+     "water_mm": 1.6308990615121868,
+     "tau_MX15_750K": 0.6863076907306606
+    },
+    "sonde_far": {
+     "camera_m": 7874.951439856676,
+     "water_mm": 12.323239659683031,
+     "tau_MX15_750K": 0.4542295061899679
+    },
+    "era5_station_near": {
+     "camera_m": 7860.587416845325,
+     "water_mm": 1.6459426727873085,
+     "tau_MX15_750K": 0.6861225435027443
+    },
+    "era5_station_far": {
+     "camera_m": 7860.587416845325,
+     "water_mm": 13.881900566039043,
+     "tau_MX15_750K": 0.44779479572656966
+    },
+    "era5_J200_near": {
+     "camera_m": 7860.59713043878,
+     "water_mm": 1.4453977614564841,
+     "tau_MX15_750K": 0.689154387826288
+    },
+    "era5_J200_far": {
+     "camera_m": 7860.59713043878,
+     "water_mm": 11.123119256934626,
+     "tau_MX15_750K": 0.4592304910418602
+    }
+   }
+  },
+  {
+   "sounding": "USM00072206_2015-01-25_00Z.csv",
+   "header": "#USM00072206 2015 01 25 00 2323  196 ncdc-nws ncdc-nws  304839  -817011",
+   "lat": 30.4839,
+   "lon": -81.7011,
+   "release_hhmm": "2323",
+   "levels": 196,
+   "check_against_earlier_csv": {
+    "file": "USM00072206_2015-01-25_00Z.csv",
+    "rows": 96,
+    "rows_with_pressure": 96,
+    "wind_only_rows_left_out": 100,
+    "equal": true
+   },
+   "top_humidity_hpa": 7.11,
+   "top_humidity_m": 33076.8405291249,
+   "sonde": {
+    "above_0m": 7.228962457889063,
+    "above_1382m": 1.1879258130957284,
+    "above_5800m": 0.3046736557776824,
+    "above_7600m": 0.20342363896605392
+   },
+   "era5_same_place_time": {
+    "above_0m": 6.412045818208341,
+    "above_1382m": 1.3387847125085337,
+    "above_5800m": 0.35940058932589636,
+    "above_7600m": 0.24576207959821875
+   },
+   "paths": {
+    "sonde_near": {
+     "camera_m": 7801.655976064746,
+     "water_mm": 1.6636617756773682,
+     "tau_MX15_750K": 0.6860608389020284
+    },
+    "sonde_far": {
+     "camera_m": 7801.655976064746,
+     "water_mm": 3.9683808503265725,
+     "tau_MX15_750K": 0.5035216330081732
+    },
+    "era5_station_near": {
+     "camera_m": 7786.444102482074,
+     "water_mm": 1.1169779030076983,
+     "tau_MX15_750K": 0.6948096742028392
+    },
+    "era5_station_far": {
+     "camera_m": 7786.444102482074,
+     "water_mm": 4.013278192907657,
+     "tau_MX15_750K": 0.5023506658577034
+    },
+    "era5_J200_near": {
+     "camera_m": 7815.77454706697,
+     "water_mm": 1.267518837658572,
+     "tau_MX15_750K": 0.6921993094321797
+    },
+    "era5_J200_far": {
+     "camera_m": 7815.77454706697,
+     "water_mm": 5.4520659252626436,
+     "tau_MX15_750K": 0.49186144777968716
+    }
+   }
+  },
+  {
+   "sounding": "CIM00085586_2014-11-11_12Z.csv",
+   "header": "#CIM00085586 2014 11 11 12 1130   64 ncdc-gts          -336550  -716142",
+   "lat": -33.655,
+   "lon": -71.6142,
+   "release_hhmm": "1130",
+   "levels": 64,
+   "check_against_earlier_csv": {
+    "file": "CIM00085586_2014-11-11_12Z.csv",
+    "rows": 64,
+    "rows_with_pressure": 64,
+    "wind_only_rows_left_out": 0,
+    "equal": true
+   },
+   "top_humidity_hpa": 50.0,
+   "top_humidity_m": 20686.954073741123,
+   "sonde": {
+    "above_0m": 13.230841032344307,
+    "above_1382m": 4.023151405598531,
+    "above_5800m": 0.2264800175123248,
+    "above_7600m": 0.1910342534702873
+   },
+   "era5_station_15Z": {
+    "above_0m": 14.083994153661186,
+    "above_1382m": 4.3814983341606775,
+    "above_5800m": 0.24578961582159048,
+    "above_7600m": 0.16222572420422193
+   },
+   "era5_same_place_time": {
+    "above_0m": 16.132668162261787,
+    "above_1382m": 5.300342777747469,
+    "above_5800m": 0.2927947809039892,
+    "above_7600m": 0.21262092193592766
+   },
+   "paths": {
+    "sonde_f11000": {
+     "water_mm": 85.72629392759492,
+     "tau_MX15_750K": 0.16996905002154306
+    },
+    "era5_station_12Z_f11000": {
+     "water_mm": 112.80562254933301,
+     "tau_MX15_750K": 0.15596567396244793
+    },
+    "era5_station_15Z_f11000": {
+     "water_mm": 92.43158461902864,
+     "tau_MX15_750K": 0.16908560557256086
+    },
+    "sonde_f14200": {
+     "water_mm": 93.62579923855955,
+     "tau_MX15_750K": 0.15738061419691485
+    },
+    "era5_station_12Z_f14200": {
+     "water_mm": 122.7677336498861,
+     "tau_MX15_750K": 0.14418929058954952
+    },
+    "era5_station_15Z_f14200": {
+     "water_mm": 100.1916422193847,
+     "tau_MX15_750K": 0.1569245385112472
+    }
+   }
+  }
+ ]
+}

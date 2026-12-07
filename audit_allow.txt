@@ -1,0 +1,11 @@
+72206  # IGRA station number, Jacksonville
+85586  # IGRA station number, Santo Domingo
+1382   # IB6830 camera height, held, from the case geometry (input)
+375.9  # ISA pressure at 25,010 ft (input)
+2.01   # Gimbal elevation, from the case (input)
+1031   # frames in the Navy release
+600    # A340-600 (a name)
+750    # source temperature, K (input)
+3.7    # ATFLIR band edge, um (input)
+15800  # frame number named in the earlier measurement
+25010  # Gimbal HUD altitude, ft (input)

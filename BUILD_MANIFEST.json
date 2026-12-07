@@ -1,0 +1,1271 @@
+{
+ "built_from": "the private case record of the attenuation work",
+ "draft": false,
+ "files": [
+  {
+   "path": "LICENSE",
+   "source": "work/attenuation/public_src/LICENSE",
+   "source_sha256": "553de5189b7288230c2eeca1bb7ac25b0bae6ff5066b99ff81fbb118b5d01206",
+   "sha256": "553de5189b7288230c2eeca1bb7ac25b0bae6ff5066b99ff81fbb118b5d01206"
+  },
+  {
+   "path": "requirements.txt",
+   "source": "work/attenuation/public_src/requirements.txt",
+   "source_sha256": "ed35fc336783dfbcb886a911097d20de66ecd1d4da325573d31deb3d7d90b695",
+   "sha256": "ed35fc336783dfbcb886a911097d20de66ecd1d4da325573d31deb3d7d90b695"
+  },
+  {
+   "path": "CHANGES.md",
+   "source": "work/attenuation/public_src/CHANGES.md",
+   "source_sha256": "44296f73853eeed812a43530da2abfbd2043b7403f9dff7d641d0e6efdad4302",
+   "sha256": "44296f73853eeed812a43530da2abfbd2043b7403f9dff7d641d0e6efdad4302"
+  },
+  {
+   "path": ".gitignore",
+   "source": "work/attenuation/public_src/gitignore",
+   "source_sha256": "b51e962779fe08bf7ae4c0be7b541d4543ee91e992d7cf2b1ec7d6c29a9f8ae8",
+   "sha256": "b51e962779fe08bf7ae4c0be7b541d4543ee91e992d7cf2b1ec7d6c29a9f8ae8"
+  },
+  {
+   "path": "LICENSE-Sitrec.md",
+   "source": "tools: LICENSE",
+   "source_sha256": "a7325ba97ed2b64242fbecadc89768dfbb1341d581dba060a58580a81e12b843",
+   "sha256": "a7325ba97ed2b64242fbecadc89768dfbb1341d581dba060a58580a81e12b843"
+  },
+  {
+   "path": "replicate.sh",
+   "source": "work/attenuation/replicate.sh",
+   "source_sha256": "06cbe132d19c648fe0d5be13518eda85bd52a0d0fd8044c21d37c2fc3f0ded7c",
+   "sha256": "06cbe132d19c648fe0d5be13518eda85bd52a0d0fd8044c21d37c2fc3f0ded7c"
+  },
+  {
+   "path": "PROVENANCE.md",
+   "source": "work/attenuation/PROVENANCE.md",
+   "source_sha256": "70238686f8390da6e65366cd642301ada1148ccd68152aaeb76931a4974949ea",
+   "sha256": "70238686f8390da6e65366cd642301ada1148ccd68152aaeb76931a4974949ea"
+  },
+  {
+   "path": "inputs_manifest.json",
+   "source": "work/attenuation/inputs_manifest.json",
+   "source_sha256": "036d0e25e9371ec4619e1bf220e4738d108b544d57f5fc18837e99b246bdae72",
+   "sha256": "036d0e25e9371ec4619e1bf220e4738d108b544d57f5fc18837e99b246bdae72"
+  },
+  {
+   "path": "audit_allow.txt",
+   "source": "work/attenuation/audit_allow.txt",
+   "source_sha256": "d29bae58e5b86991bbd4024ff5009e0c32c561ae802d34d06b76bfee48d1f65c",
+   "sha256": "d29bae58e5b86991bbd4024ff5009e0c32c561ae802d34d06b76bfee48d1f65c"
+  },
+  {
+   "path": "scripts/common.py",
+   "source": "work/attenuation/scripts/common.py",
+   "source_sha256": "afb801da72ebac76192817bcc116e9c896711032866e4209802d8c4bbda34c2b",
+   "sha256": "afb801da72ebac76192817bcc116e9c896711032866e4209802d8c4bbda34c2b"
+  },
+  {
+   "path": "scripts/inputs.py",
+   "source": "work/attenuation/scripts/inputs.py",
+   "source_sha256": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30",
+   "sha256": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30"
+  },
+  {
+   "path": "scripts/provenance.py",
+   "source": "work/attenuation/scripts/provenance.py",
+   "source_sha256": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120",
+   "sha256": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120"
+  },
+  {
+   "path": "scripts/compute_paths.py",
+   "source": "work/attenuation/scripts/compute_paths.py",
+   "source_sha256": "2567ebdc31ce6064bdf34ecdd7a9ff1b2e7ec3108bd2b4c36d673595860e72d5",
+   "sha256": "2567ebdc31ce6064bdf34ecdd7a9ff1b2e7ec3108bd2b4c36d673595860e72d5"
+  },
+  {
+   "path": "scripts/soundings.py",
+   "source": "work/attenuation/scripts/soundings.py",
+   "source_sha256": "925f0f6a9def33739fa033e5044df325734b9fffa9b6cb89dd1ad8c8953bee75",
+   "sha256": "925f0f6a9def33739fa033e5044df325734b9fffa9b6cb89dd1ad8c8953bee75"
+  },
+  {
+   "path": "scripts/clouds_contrails.py",
+   "source": "work/attenuation/scripts/clouds_contrails.py",
+   "source_sha256": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d",
+   "sha256": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d"
+  },
+  {
+   "path": "scripts/frames_from_navair.py",
+   "source": "work/attenuation/scripts/frames_from_navair.py",
+   "source_sha256": "f4ff197b688d37d7c211fda1930bd0b0f62e111d0675ab3ad0b55feb78e71112",
+   "sha256": "f4ff197b688d37d7c211fda1930bd0b0f62e111d0675ab3ad0b55feb78e71112"
+  },
+  {
+   "path": "scripts/gimbal_blob.py",
+   "source": "work/attenuation/scripts/gimbal_blob.py",
+   "source_sha256": "546bcbec15d2c41c72f5bb59b43d01aa5f07b9f931e82c263f589ae058d50099",
+   "sha256": "546bcbec15d2c41c72f5bb59b43d01aa5f07b9f931e82c263f589ae058d50099"
+  },
+  {
+   "path": "scripts/marik_figure.py",
+   "source": "work/attenuation/scripts/marik_figure.py",
+   "source_sha256": "daaaab90fa114e698529d523777426d2d39a0618f375cdf84b1922629ce1cd93",
+   "sha256": "daaaab90fa114e698529d523777426d2d39a0618f375cdf84b1922629ce1cd93"
+  },
+  {
+   "path": "scripts/glare.py",
+   "source": "work/attenuation/scripts/glare.py",
+   "source_sha256": "cf5c94c1767721089ea21597ea045e47c6b2a3ce80e97c1e58ddc549467d2910",
+   "sha256": "cf5c94c1767721089ea21597ea045e47c6b2a3ce80e97c1e58ddc549467d2910"
+  },
+  {
+   "path": "scripts/plume.py",
+   "source": "work/attenuation/scripts/plume.py",
+   "source_sha256": "d71ae918c7c0d9454e3bf7ea6a0503baa6bbd439bda95432f366d6afb9dc045d",
+   "sha256": "d71ae918c7c0d9454e3bf7ea6a0503baa6bbd439bda95432f366d6afb9dc045d"
+  },
+  {
+   "path": "scripts/fetch_climatology3d.py",
+   "source": "work/attenuation/scripts/fetch_climatology3d.py",
+   "source_sha256": "792a68e14524efbe123b7a51d6db05843d8bd30589553140ba97a0aabab4a321",
+   "sha256": "792a68e14524efbe123b7a51d6db05843d8bd30589553140ba97a0aabab4a321"
+  },
+  {
+   "path": "scripts/climatology.py",
+   "source": "work/attenuation/scripts/climatology.py",
+   "source_sha256": "02933b09b53c72e84e9f16474a01c46be8efc53b8dfd32052b909e63ed1bafb2",
+   "sha256": "02933b09b53c72e84e9f16474a01c46be8efc53b8dfd32052b909e63ed1bafb2"
+  },
+  {
+   "path": "scripts/summary.py",
+   "source": "work/attenuation/scripts/summary.py",
+   "source_sha256": "c3fcca230b6a6cfacab5e04d0f6079c1ca6e1b70afdfcd1c6b595a1f239a4757",
+   "sha256": "c3fcca230b6a6cfacab5e04d0f6079c1ca6e1b70afdfcd1c6b595a1f239a4757"
+  },
+  {
+   "path": "scripts/tables.py",
+   "source": "work/attenuation/scripts/tables.py",
+   "source_sha256": "bc5ee7c9dceba6658994c8c246cbdfb5479202036e9f6aa99226176f2c258212",
+   "sha256": "bc5ee7c9dceba6658994c8c246cbdfb5479202036e9f6aa99226176f2c258212"
+  },
+  {
+   "path": "scripts/figures.py",
+   "source": "work/attenuation/scripts/figures.py",
+   "source_sha256": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954",
+   "sha256": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954"
+  },
+  {
+   "path": "scripts/compare_summary.py",
+   "source": "work/attenuation/scripts/compare_summary.py",
+   "source_sha256": "8dd841f7b9f667e76b0073ee2fd0ce45ddeeb4da82cbfe0d09b43a2b25a87861",
+   "sha256": "8dd841f7b9f667e76b0073ee2fd0ce45ddeeb4da82cbfe0d09b43a2b25a87861"
+  },
+  {
+   "path": "scripts/ib6830_lobes.py",
+   "source": "work/attenuation/scripts/ib6830_lobes.py",
+   "source_sha256": "5662fab4da55dc3201f97bcf3eb25dedbfd8c5e41458d0fbc65672efab9973dd",
+   "sha256": "5662fab4da55dc3201f97bcf3eb25dedbfd8c5e41458d0fbc65672efab9973dd"
+  },
+  {
+   "path": "scripts/ib6830_core.py",
+   "source": "work/attenuation/scripts/ib6830_core.py",
+   "source_sha256": "2653df96c5a69436720a0f26a44f1426fbb125a1f3ef911b894d99ce74259fa4",
+   "sha256": "2653df96c5a69436720a0f26a44f1426fbb125a1f3ef911b894d99ce74259fa4"
+  },
+  {
+   "path": "scripts/ib6830_lobe_marks.py",
+   "source": "work/attenuation/scripts/ib6830_lobe_marks.py",
+   "source_sha256": "80afe5dacae1cfcc4d9aa91a94a684f83a81e32f32507b47f9121f55ef9ba49f",
+   "sha256": "80afe5dacae1cfcc4d9aa91a94a684f83a81e32f32507b47f9121f55ef9ba49f"
+  },
+  {
+   "path": "tools/SlantPathMwir.py",
+   "source": "tools: SlantPathMwir.py",
+   "source_sha256": "4d6ee579d686c0047468124e7f87f5c798295c08ed5abf754069d697e5e3814c",
+   "sha256": "4d6ee579d686c0047468124e7f87f5c798295c08ed5abf754069d697e5e3814c"
+  },
+  {
+   "path": "tools/Era5RdaSubset.py",
+   "source": "tools: Era5RdaSubset.py",
+   "source_sha256": "d6ca29595008a79296429bba7ec2937cafdcbb8201123e2d12ec8c188ddefa00",
+   "sha256": "d6ca29595008a79296429bba7ec2937cafdcbb8201123e2d12ec8c188ddefa00"
+  },
+  {
+   "path": "tools/MieSpheres.py",
+   "source": "tools: MieSpheres.py",
+   "source_sha256": "b7476c20ba925064eb4f354c1826316ab91ec8aed6a2fbcfca7128321908d361",
+   "sha256": "b7476c20ba925064eb4f354c1826316ab91ec8aed6a2fbcfca7128321908d361"
+  },
+  {
+   "path": "tools/ReportNumberAudit.py",
+   "source": "tools: ReportNumberAudit.py",
+   "source_sha256": "5883f3ce74ffc83c469814d47d5921c780b61991a89f3e6030b7ca0de41a6d30",
+   "sha256": "5883f3ce74ffc83c469814d47d5921c780b61991a89f3e6030b7ca0de41a6d30"
+  },
+  {
+   "path": "docs/Details.md",
+   "source": "work/attenuation/NOTES.md",
+   "source_sha256": "9ef078c24a9f747666b0b5089193d1283edb95271b4addfb30356d3dad6cd324",
+   "sha256": "86bccb63fd7246a3674fedcab01a56d72a23c4956b21b06ef51618dbae91a298"
+  },
+  {
+   "path": "docs/review/Responses_r1.md",
+   "source": "work/attenuation/review/Responses_r1.md",
+   "source_sha256": "8a61e8d12aec3207497bac40559aa3e486566a1b3461e1b58d6b721637c27506",
+   "sha256": "8a61e8d12aec3207497bac40559aa3e486566a1b3461e1b58d6b721637c27506"
+  },
+  {
+   "path": "docs/review/Responses_r2.md",
+   "source": "work/attenuation/review/Responses_r2.md",
+   "source_sha256": "861d13911cac14cfbadefb740f8cf32aef1c7c764a5cb5f5facdd7238f125d26",
+   "sha256": "861d13911cac14cfbadefb740f8cf32aef1c7c764a5cb5f5facdd7238f125d26"
+  },
+  {
+   "path": "docs/review/ReviewBrief_r1.md",
+   "source": "work/attenuation/review/ReviewBrief_r1.md",
+   "source_sha256": "1bf0f059a741dc46b5ec8c175c583ed4ad846a8fd202fabcd8d090c24962631b",
+   "sha256": "23b80cde83dbbeff51aa57388b07603e3397481cfab9f5dbbc854e583cb978e8"
+  },
+  {
+   "path": "docs/review/ReviewBrief_r2.md",
+   "source": "work/attenuation/review/ReviewBrief_r2.md",
+   "source_sha256": "00ebb476ffd77286046e0386802cd4a912854de44a6f3bafb5ee3689640785de",
+   "sha256": "ae0fb3014f81739bdafe2e8a47c7b26869ab58997cd3208b38fc4fe313cda67f"
+  },
+  {
+   "path": "docs/review/critique_AgentMarik_r1.md",
+   "source": "work/attenuation/review/critique_AgentMarik_r1.md",
+   "source_sha256": "6fac0d6d4e737d2b402fcdaf52cfbe8c375268f714b78cf0dc58e360aa20e50d",
+   "sha256": "6fac0d6d4e737d2b402fcdaf52cfbe8c375268f714b78cf0dc58e360aa20e50d"
+  },
+  {
+   "path": "docs/review/critique_AgentMarik_r2.md",
+   "source": "work/attenuation/review/critique_AgentMarik_r2.md",
+   "source_sha256": "d42673f85ef3626ed2c79960d720b60bdba1b560ab6c067902d42b1b0aaeee7c",
+   "sha256": "d42673f85ef3626ed2c79960d720b60bdba1b560ab6c067902d42b1b0aaeee7c"
+  },
+  {
+   "path": "docs/review/critique_AgentZaine_r1.md",
+   "source": "work/attenuation/review/critique_AgentZaine_r1.md",
+   "source_sha256": "66d46edfe3519eafb78615c2b383cea9671acb34d3ea0c9c4bfd31f13e9e3048",
+   "sha256": "66d46edfe3519eafb78615c2b383cea9671acb34d3ea0c9c4bfd31f13e9e3048"
+  },
+  {
+   "path": "docs/review/critique_AgentZaine_r2.md",
+   "source": "work/attenuation/review/critique_AgentZaine_r2.md",
+   "source_sha256": "c83d95ea638d128d2f6ca10348e371a62231794d79d40ea4bd1985d8eefbc5b7",
+   "sha256": "c83d95ea638d128d2f6ca10348e371a62231794d79d40ea4bd1985d8eefbc5b7"
+  },
+  {
+   "path": "docs/review/critique_Meteorologist_r1.md",
+   "source": "work/attenuation/review/critique_Meteorologist_r1.md",
+   "source_sha256": "92f1f078122222fde7ab75e266d478e3af67ab77c7a051ae98f65998313b0f00",
+   "sha256": "92f1f078122222fde7ab75e266d478e3af67ab77c7a051ae98f65998313b0f00"
+  },
+  {
+   "path": "docs/review/critique_Meteorologist_r2.md",
+   "source": "work/attenuation/review/critique_Meteorologist_r2.md",
+   "source_sha256": "87f4f83278d3775a713bf129d6dd3779200eda6c4f82e8d588050722de670ffc",
+   "sha256": "87f4f83278d3775a713bf129d6dd3779200eda6c4f82e8d588050722de670ffc"
+  },
+  {
+   "path": "docs/review/checks/README.md",
+   "source": "work/attenuation/review/checks/README.md",
+   "source_sha256": "a72d9b56a3205e4d20b0537516492509fc1a867113c5635dcc21a8cdc23c4e8e",
+   "sha256": "a72d9b56a3205e4d20b0537516492509fc1a867113c5635dcc21a8cdc23c4e8e"
+  },
+  {
+   "path": "docs/review/checks/axis_profile.py",
+   "source": "work/attenuation/review/checks/axis_profile.py",
+   "source_sha256": "8c948221b251d09ad93735fd126418d23f47a0742043bdd497317047a5a4b565",
+   "sha256": "bbdc192f2758c47f7d34b524e0645e2bdc1e95a805e29444ccc84dc4728b2d99"
+  },
+  {
+   "path": "docs/review/checks/blob_levels.py",
+   "source": "work/attenuation/review/checks/blob_levels.py",
+   "source_sha256": "a2ff2c6e59295a1b5c835665b2acae41eb3ebb252fc92375e097aba383365f1d",
+   "sha256": "52ec559e138234c6ea2723f0db53e9b7448e4121235173b6ca942864710c540f"
+  },
+  {
+   "path": "docs/review/checks/cia.py",
+   "source": "work/attenuation/review/checks/cia.py",
+   "source_sha256": "71fcc0f7f01092cc7d4870ba167dfabc8f7810ae43219f52ece5fde86f47f5a8",
+   "sha256": "5fb58070ae1d21ea56c8f90b37bac02ac351c8da089425a1eaa2a1e572b41859"
+  },
+  {
+   "path": "docs/review/checks/gblob_levels.py",
+   "source": "work/attenuation/review/checks/gblob_levels.py",
+   "source_sha256": "545d732c94abb2d42ef57ce7f3c0a9de29ffc03bca0b98ae1a6b3bd287659d9f",
+   "sha256": "289f3f325a93d5d5a60114b59be0629a4e21daec247932c131b2a447ba58dc5f"
+  },
+  {
+   "path": "docs/review/checks/ibcloud.py",
+   "source": "work/attenuation/review/checks/ibcloud.py",
+   "source_sha256": "6eb6f3006f95f376accd1692703f3813b890813a92f6b09b4402513f835b24b1",
+   "sha256": "8f4b8b26dad70e647c730919a06378a45ff184cc8e3c1c94d5d2e2868ff5bbf2"
+  },
+  {
+   "path": "docs/review/checks/indep.py",
+   "source": "work/attenuation/review/checks/indep.py",
+   "source_sha256": "609df9e0d9cf1100a87e3b70605e8d0261238b519e3f18287ed577fe447ca048",
+   "sha256": "bd74e57ca5b6ff7db37168b2b2661d0edf2a93a3714ab5f4835d28790eed2886"
+  },
+  {
+   "path": "docs/review/checks/marik_block.py",
+   "source": "work/attenuation/review/checks/marik_block.py",
+   "source_sha256": "c68c413dcd7618252474ee8016a7b97d3e516176dda4bc8492b13658d9d6d880",
+   "sha256": "d8f5455e9bed73e081d68ce65832dd1d6b5bad7320707ce9bd07060bc112c092"
+  },
+  {
+   "path": "docs/review/checks/marik_block2.py",
+   "source": "work/attenuation/review/checks/marik_block2.py",
+   "source_sha256": "02ce91a8a1eb236dd5cde1af672f7405843d744f7f3e6de1685377a09e4ccd1b",
+   "sha256": "5faa86212ff34ecb70a430af2794d83abb09194eb7d0e0e6845d15b4802737bd"
+  },
+  {
+   "path": "docs/review/checks/marik_fig.py",
+   "source": "work/attenuation/review/checks/marik_fig.py",
+   "source_sha256": "841de0f71ad1316893eedb3636b64d5dbcb7b8ddd5f2de1147333ecd5836feeb",
+   "sha256": "f25b5ea0a61728933bcb157d9093e307472e4fd0cadddd1428b1413aa97872bc"
+  },
+  {
+   "path": "docs/review/checks/marik_fig2.py",
+   "source": "work/attenuation/review/checks/marik_fig2.py",
+   "source_sha256": "9148b08d02561aae6db86267379d9457a7ad14bd1b754115eb7f17b6dc98fe46",
+   "sha256": "9399948ade13b572d89ceb61b3781563d74829c075c49360f5c552b545bbffd2"
+  },
+  {
+   "path": "docs/review/checks/mie.py",
+   "source": "work/attenuation/review/checks/mie.py",
+   "source_sha256": "53f3fb2ce1cb4dea7a81b50382dcdb8223517d730d5e917aeb6bf8ded2f69b90",
+   "sha256": "53f3fb2ce1cb4dea7a81b50382dcdb8223517d730d5e917aeb6bf8ded2f69b90"
+  },
+  {
+   "path": "docs/review/checks/n2fix.py",
+   "source": "work/attenuation/review/checks/n2fix.py",
+   "source_sha256": "2ef3802ebd3e45e69cea0a73aac1eea86c9b648bd57331abc6eeb82af1502381",
+   "sha256": "6c9c14dac8c7e8cb8a728dd83fbdd1250b35969370864319fbdb8f9cf1951c15"
+  },
+  {
+   "path": "docs/review/checks/plume.py",
+   "source": "work/attenuation/review/checks/plume.py",
+   "source_sha256": "110b3cf0d0cf35b7291bf0788a79a3c664b71ba12d52aea381773f4e06a061c5",
+   "sha256": "a1b3784e4b302b118b51000283e7b64ff9d3068676bb82436df1a1ac628f2c03"
+  },
+  {
+   "path": "docs/review/checks/probe_hom.py",
+   "source": "work/attenuation/review/checks/probe_hom.py",
+   "source_sha256": "4a6dfbcb36ab1bf206c3d030dc2a7d4acba88a6c68612cf56dd19a76b25123ef",
+   "sha256": "164c3c0d57e04837c569df310f6059945b3ce63d54a3a2ad6ba95110ab50ec04"
+  },
+  {
+   "path": "docs/review/checks/r2/AgentMarik/young_trail.py",
+   "source": "work/attenuation/review/checks/r2/AgentMarik/young_trail.py",
+   "source_sha256": "a4e24b3a26b6b4a7e2a388cecda07f81cfb128938b1ad69bd160ad9dd11fc5ae",
+   "sha256": "dfe73d7d7c604954f9b4f9b2e4f342bb8b7e520e1209fef160954cf6ee8db255"
+  },
+  {
+   "path": "docs/review/checks/r2/AgentZaine/trail2.py",
+   "source": "work/attenuation/review/checks/r2/AgentZaine/trail2.py",
+   "source_sha256": "a37c7c85f0fe0e299eb359b4a2647ba1efdf35d7ef6b2150d326eb3094a4256c",
+   "sha256": "d4ff0586c15eb55d03ab73ad27b2a87222122d78eb6c5b8e858e2d1168c3afa3"
+  },
+  {
+   "path": "docs/review/checks/r2/AgentZaine/trail3.py",
+   "source": "work/attenuation/review/checks/r2/AgentZaine/trail3.py",
+   "source_sha256": "7baf98f15f6c62fa84fba519ee3de97c7597fc0196de081e0a6099c10524e42d",
+   "sha256": "7baf98f15f6c62fa84fba519ee3de97c7597fc0196de081e0a6099c10524e42d"
+  },
+  {
+   "path": "docs/review/checks/r2/AgentZaine/trail4.py",
+   "source": "work/attenuation/review/checks/r2/AgentZaine/trail4.py",
+   "source_sha256": "5e4f45d1ec4b0607331369692b63a2de77bbece8f8d425cfae3781c8ef55ce8f",
+   "sha256": "e7d85e9e4169f2ecf8311b32c96767c829e7335e104fc40eabd07c1b44b8edf9"
+  },
+  {
+   "path": "docs/review/checks/r2/AgentZaine/where.py",
+   "source": "work/attenuation/review/checks/r2/AgentZaine/where.py",
+   "source_sha256": "7ba13a322aa1091049a19877364fe3eb680c1140156d181cb9d509e286ce63ef",
+   "sha256": "35a0f4103024c96755f4646b82a1a3e6b6cf2ece720f03b5cc43c5986391dbd2"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/cloudprof.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/cloudprof.py",
+   "source_sha256": "25f0985db68a42dd5539d9efdd3808e3003e9eba1f55e8258a93f0132b028c2c",
+   "sha256": "cc2b3ee1e12ee2ff985402c84d4fc269ed29d512aed5837476014480f9e2a88c"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/dT_need.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/dT_need.py",
+   "source_sha256": "b144d6bb73e881ad0a5a23083cdf954bbef1dd7c42d6d003bea9d9c20669aaf1",
+   "sha256": "3f35b4051582334a9d035328bf374a8b6fab5f5a96b660ce1e56e2dc13b60782"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/gas_tau.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/gas_tau.py",
+   "source_sha256": "19e162e716420245ceb22d639e0d48db0c683b1210c556819839e37a881cbd72",
+   "sha256": "25bd000bf157acc5abe9a71ef5eb5d7f29361edb5cc3616039c6dc0cad1ac7b0"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/halve_own.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/halve_own.py",
+   "source_sha256": "3d81ba8c5c55dcc5c9a50f308a14aee3f3229543f4567cddaf3d151634983e09",
+   "sha256": "2c59a034aa126836f7bfd7637f4b630918ea99a56805788232dc947e10f9cf9f"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/indep.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/indep.py",
+   "source_sha256": "609df9e0d9cf1100a87e3b70605e8d0261238b519e3f18287ed577fe447ca048",
+   "sha256": "bd74e57ca5b6ff7db37168b2b2661d0edf2a93a3714ab5f4835d28790eed2886"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/indep_out.txt",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/indep_out.txt",
+   "source_sha256": "0f41046bee79d2d1177b84c862b0195e24bf686bde0d248a7207a739b0071639",
+   "sha256": "0f41046bee79d2d1177b84c862b0195e24bf686bde0d248a7207a739b0071639"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/n2own.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/n2own.py",
+   "source_sha256": "d7839d082b71ba325586a980bf21a465dedb99353d7647df3c7d5180978058a7",
+   "sha256": "8fa9c4ed33e58f4e7d1e754929538eec6ac24736a4143f7ada5a1fd8dfab92ba"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/pa_sac.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/pa_sac.py",
+   "source_sha256": "e758248776162f18917142d25c27c2776d7209fffed0f8cc27185ec1053df12d",
+   "sha256": "da0d7ded2c691c598ee88cfe9588c31066ae7ec7b76d5e83016762c571e2ef2c"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/pa_tr.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/pa_tr.py",
+   "source_sha256": "d7803e9e2c9a653a3e027ad0f5a08a47d829ef50d7d06483bb15d9d342c9c1f9",
+   "sha256": "584d245e1e059ff09c6661f123ddcc27182270a899e7850e619450473ab0716e"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/persist.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/persist.py",
+   "source_sha256": "6f030d55791f66cb1b9984caad499abd90cfb0c243a1daf013b1d31bfbb27543",
+   "sha256": "c98870b83ba33ff8bc798ff09dcfcdf5f5a776674480eeafaac3e53d4e010e7c"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/persist2.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/persist2.py",
+   "source_sha256": "44e2a95394c1ce6c6b2b96487751bc474fa8b24ffee18360f19c5e738a3e19c7",
+   "sha256": "befd7cefb89d743087b64a2602646153a80267ee0ebebec95a4f666454b64cb9"
+  },
+  {
+   "path": "docs/review/checks/r2/Meteorologist/trail_cont.py",
+   "source": "work/attenuation/review/checks/r2/Meteorologist/trail_cont.py",
+   "source_sha256": "4008c5f017a522b0f62af17930cd4c4835e0dd6296312187020ee4410bddb5cb",
+   "sha256": "f0c6a352858bd395ec8370516839ae391d480d8f8c9e996a01ac77133612b360"
+  },
+  {
+   "path": "docs/review/checks/r2/author/clipped_core.py",
+   "source": "work/attenuation/review/checks/r2/author/clipped_core.py",
+   "source_sha256": "c6e5377bc52809badbfbcd2cf5a749d39685b021598576272c8bdeacf0668b6c",
+   "sha256": "115192dc3c05b32509f8f0954d24a1bd7fcc817f76ff34a59fe579b6326a9511"
+  },
+  {
+   "path": "docs/review/checks/r2/author/two_lobe_trail.py",
+   "source": "work/attenuation/review/checks/r2/author/two_lobe_trail.py",
+   "source_sha256": "c48359b3e63c04e4ad2e377c96b6fe65c7f5324780d23e47c42cf355b8a6e9de",
+   "sha256": "1c3da3035f11467e8d08f4a2dc432cfe7c62258c77bc34f63427e4d01a681887"
+  },
+  {
+   "path": "docs/review/checks/radar_segments.py",
+   "source": "work/attenuation/review/checks/radar_segments.py",
+   "source_sha256": "3b9f73a25fedcf17db71be87537d9108d6516d817a0c0707b420f84d7519436b",
+   "sha256": "39c9e952279f610456a1fafbf29461747e11f8a2f58051616afe0725937ef252"
+  },
+  {
+   "path": "docs/review/checks/sac.py",
+   "source": "work/attenuation/review/checks/sac.py",
+   "source_sha256": "57d02cb76366720f4b1960bd781fb676df743a863383d7c35fdcc65d73826313",
+   "sha256": "620d312a6fb7ad1ace39bb2aee62bd3456d1cf352b3981bf12d629ed78308dfe"
+  },
+  {
+   "path": "docs/review/checks/trail_wind.py",
+   "source": "work/attenuation/review/checks/trail_wind.py",
+   "source_sha256": "f6cf387d507e85d55f56cfcf9efb6bdde91829d9aefe45e4154c50a3f2af7a4b",
+   "sha256": "9bb856ab8e45c96da13a5f3bb82c43bcff3ae576b87f73dd33df030440328319"
+  },
+  {
+   "path": "docs/posts/capture/posts.md",
+   "source": "source/attenuation/x-mvonren-20261206/capture/posts.md",
+   "source_sha256": "17fb6c9319ec6f21f31c140f5b23df9231fc1ed5a54336d4f9f8cc3b08592629",
+   "sha256": "17fb6c9319ec6f21f31c140f5b23df9231fc1ed5a54336d4f9f8cc3b08592629"
+  },
+  {
+   "path": "docs/posts/capture/manifest.json",
+   "source": "source/attenuation/x-mvonren-20261206/capture/manifest.json",
+   "source_sha256": "2ffbc94a90403daa7191e3c460daec8cd86dbfaede2f9f9645671d426076ee96",
+   "sha256": "2ffbc94a90403daa7191e3c460daec8cd86dbfaede2f9f9645671d426076ee96"
+  },
+  {
+   "path": "docs/posts/capture_visibility/posts.md",
+   "source": "source/attenuation/x-mvonren-20261206/capture_visibility/posts.md",
+   "source_sha256": "7d3c12fcfb313f4a41d32a067e20d0bd80a66e00210a8de01f5ca2b198561eec",
+   "sha256": "7d3c12fcfb313f4a41d32a067e20d0bd80a66e00210a8de01f5ca2b198561eec"
+  },
+  {
+   "path": "docs/posts/capture_visibility/manifest.json",
+   "source": "source/attenuation/x-mvonren-20261206/capture_visibility/manifest.json",
+   "source_sha256": "a6b898628e87f4220802d59897df20052b788f555e940e2219aac3938c6246a6",
+   "sha256": "a6b898628e87f4220802d59897df20052b788f555e940e2219aac3938c6246a6"
+  },
+  {
+   "path": "results/climatology.json",
+   "source": "work/attenuation/results/climatology.json",
+   "source_sha256": "da1dfaafeeed6c2b4008e0b301043f2d1d6282a962c422122e474360c7ee3896",
+   "sha256": "da1dfaafeeed6c2b4008e0b301043f2d1d6282a962c422122e474360c7ee3896"
+  },
+  {
+   "path": "results/clouds_contrails.json",
+   "source": "work/attenuation/results/clouds_contrails.json",
+   "source_sha256": "315c28b53da71b1579b8da7f6724271a0a9ca623d2139fe51bcf4c21f4b0fe87",
+   "sha256": "315c28b53da71b1579b8da7f6724271a0a9ca623d2139fe51bcf4c21f4b0fe87"
+  },
+  {
+   "path": "results/gimbal_blob.csv",
+   "source": "work/attenuation/results/gimbal_blob.csv",
+   "source_sha256": "8d62410d6f0efc062a79cd614b3931889d9ee16baa8e24c3a12e53e5ca9afa9c",
+   "sha256": "8d62410d6f0efc062a79cd614b3931889d9ee16baa8e24c3a12e53e5ca9afa9c"
+  },
+  {
+   "path": "results/gimbal_blob.json",
+   "source": "work/attenuation/results/gimbal_blob.json",
+   "source_sha256": "85ae79c822615f7d3797a6b16f6c731c08fa18a0189c99082f185868b03adb91",
+   "sha256": "85ae79c822615f7d3797a6b16f6c731c08fa18a0189c99082f185868b03adb91"
+  },
+  {
+   "path": "results/glare.json",
+   "source": "work/attenuation/results/glare.json",
+   "source_sha256": "d573958d1e2199177cbec24b58ef658e53e20e96f9ddda658d44a7a63bc8138d",
+   "sha256": "d573958d1e2199177cbec24b58ef658e53e20e96f9ddda658d44a7a63bc8138d"
+  },
+  {
+   "path": "results/ib6830_core.csv",
+   "source": "work/attenuation/results/ib6830_core.csv",
+   "source_sha256": "e19b7d7c91b4efa6d6a191b9f851d01bda196105908d9026a3647d4f8213a053",
+   "sha256": "e19b7d7c91b4efa6d6a191b9f851d01bda196105908d9026a3647d4f8213a053"
+  },
+  {
+   "path": "results/ib6830_core.json",
+   "source": "work/attenuation/results/ib6830_core.json",
+   "source_sha256": "d66220d448a20c74c7df220ab6c6cfdb4d64a028c050b7ea65a9ac2560edcab7",
+   "sha256": "d66220d448a20c74c7df220ab6c6cfdb4d64a028c050b7ea65a9ac2560edcab7"
+  },
+  {
+   "path": "results/ib6830_lobe_marks.json",
+   "source": "work/attenuation/results/ib6830_lobe_marks.json",
+   "source_sha256": "8df88a0930bd5c7a231fe1ffe0ad434362f6590307d30732ee6f7ec288cf6792",
+   "sha256": "8df88a0930bd5c7a231fe1ffe0ad434362f6590307d30732ee6f7ec288cf6792"
+  },
+  {
+   "path": "results/ib6830_lobes.csv",
+   "source": "work/attenuation/results/ib6830_lobes.csv",
+   "source_sha256": "1de58bfcdfa95e65d4e523b3e33c631e49580d59e448bd86f865c52c3a67d1de",
+   "sha256": "1de58bfcdfa95e65d4e523b3e33c631e49580d59e448bd86f865c52c3a67d1de"
+  },
+  {
+   "path": "results/ib6830_lobes.json",
+   "source": "work/attenuation/results/ib6830_lobes.json",
+   "source_sha256": "ba7ee34cacf68637552b4096c11032aa0d4d2241f2eb9af23c149f7b53cd6770",
+   "sha256": "ba7ee34cacf68637552b4096c11032aa0d4d2241f2eb9af23c149f7b53cd6770"
+  },
+  {
+   "path": "results/marik_figure.json",
+   "source": "work/attenuation/results/marik_figure.json",
+   "source_sha256": "7e7fbbc9b0a9f468041b1c60884def6c88f6777b445b67fc23ae9122322ddb5c",
+   "sha256": "7e7fbbc9b0a9f468041b1c60884def6c88f6777b445b67fc23ae9122322ddb5c"
+  },
+  {
+   "path": "results/path_profiles.npz",
+   "source": "work/attenuation/results/path_profiles.npz",
+   "source_sha256": "636ebc09bd6b2734de58cf528a0c24571d6f6c623c16166e6634a779543a0a5d",
+   "sha256": "636ebc09bd6b2734de58cf528a0c24571d6f6c623c16166e6634a779543a0a5d"
+  },
+  {
+   "path": "results/paths.csv",
+   "source": "work/attenuation/results/paths.csv",
+   "source_sha256": "3adf8d819816793dd1e0606209fa83084c7003fb9896676d8d8cf83f3fc17fe8",
+   "sha256": "3adf8d819816793dd1e0606209fa83084c7003fb9896676d8d8cf83f3fc17fe8"
+  },
+  {
+   "path": "results/paths.json",
+   "source": "work/attenuation/results/paths.json",
+   "source_sha256": "8fe1b1025f295737c7a10a38822cfa668f519565e91cd33fb4eceaed867e8c85",
+   "sha256": "8fe1b1025f295737c7a10a38822cfa668f519565e91cd33fb4eceaed867e8c85"
+  },
+  {
+   "path": "results/plume.json",
+   "source": "work/attenuation/results/plume.json",
+   "source_sha256": "743c2c623279423146c03f31334b01a9021acadb903a1b9152f1336e536e91c4",
+   "sha256": "743c2c623279423146c03f31334b01a9021acadb903a1b9152f1336e536e91c4"
+  },
+  {
+   "path": "results/soundings.json",
+   "source": "work/attenuation/results/soundings.json",
+   "source_sha256": "0903683736bf1f6d0893f5f9b9cdb8153e4644f54c0767bc46a0767140ba22bb",
+   "sha256": "0903683736bf1f6d0893f5f9b9cdb8153e4644f54c0767bc46a0767140ba22bb"
+  },
+  {
+   "path": "results/spectra.npz",
+   "source": "work/attenuation/results/spectra.npz",
+   "source_sha256": "1af908e90345487d6c968065339bd2d23a467e3eafd2316cf5d6a3e9a5be316a",
+   "sha256": "1af908e90345487d6c968065339bd2d23a467e3eafd2316cf5d6a3e9a5be316a"
+  },
+  {
+   "path": "results/summary.json",
+   "source": "work/attenuation/results/summary.json",
+   "source_sha256": "dc3c6c9cd2c47668407994d0ca289da02adc8d241f7d32b4dd0624e9e2215a77",
+   "sha256": "dc3c6c9cd2c47668407994d0ca289da02adc8d241f7d32b4dd0624e9e2215a77"
+  },
+  {
+   "path": "figures/Fig1_Paths.png",
+   "source": "work/attenuation/figures/Fig1_Paths.png",
+   "source_sha256": "8416aa54a7fce7c32962037e82247ce687ae0757403a53a6c2fba1e991328cde",
+   "sha256": "8416aa54a7fce7c32962037e82247ce687ae0757403a53a6c2fba1e991328cde"
+  },
+  {
+   "path": "figures/Fig2_TransmissionRange.png",
+   "source": "work/attenuation/figures/Fig2_TransmissionRange.png",
+   "source_sha256": "f9564178d26d9196afc865af9d459e1dca76de0a27d4d48c5b47201778460e9c",
+   "sha256": "f9564178d26d9196afc865af9d459e1dca76de0a27d4d48c5b47201778460e9c"
+  },
+  {
+   "path": "figures/Fig3_Spectra.png",
+   "source": "work/attenuation/figures/Fig3_Spectra.png",
+   "source_sha256": "87ed9cd97000300ba635ac6f2b8649b1d66e123c3c894f151745b194d8973a32",
+   "sha256": "87ed9cd97000300ba635ac6f2b8649b1d66e123c3c894f151745b194d8973a32"
+  },
+  {
+   "path": "figures/Fig4_Irradiance.png",
+   "source": "work/attenuation/figures/Fig4_Irradiance.png",
+   "source_sha256": "0cbe15bec26167b0483dcff0ad8f895e6fe4e05691118fb7b744033d9e8fbb96",
+   "sha256": "0cbe15bec26167b0483dcff0ad8f895e6fe4e05691118fb7b744033d9e8fbb96"
+  },
+  {
+   "path": "figures/Fig5_Glare.png",
+   "source": "work/attenuation/figures/Fig5_Glare.png",
+   "source_sha256": "26ac34bcaa6feba1a94f97129cc7f15edbe8aad7fcd8e88159ba15fac1ab21a7",
+   "sha256": "26ac34bcaa6feba1a94f97129cc7f15edbe8aad7fcd8e88159ba15fac1ab21a7"
+  },
+  {
+   "path": "figures/Fig6_Climatology.png",
+   "source": "work/attenuation/figures/Fig6_Climatology.png",
+   "source_sha256": "559ed8c1068b1dbdbec4d23d3e9ad25cf617e4dcd91dcc00fd3774099faefc45",
+   "sha256": "559ed8c1068b1dbdbec4d23d3e9ad25cf617e4dcd91dcc00fd3774099faefc45"
+  },
+  {
+   "path": "figures/Fig7_Trail.png",
+   "source": "work/attenuation/figures/Fig7_Trail.png",
+   "source_sha256": "41323a88e6abfa5bf0b13ecef850df7780e16256117a1095442123661dda4195",
+   "sha256": "41323a88e6abfa5bf0b13ecef850df7780e16256117a1095442123661dda4195"
+  },
+  {
+   "path": "figures/Fig8_GlareTimeline.png",
+   "source": "work/attenuation/figures/Fig8_GlareTimeline.png",
+   "source_sha256": "8f03e4416fb9d5a2f05fc2b8f7204f7886aa1a6d3d6e33be0fc5f6865c73c0b5",
+   "sha256": "8f03e4416fb9d5a2f05fc2b8f7204f7886aa1a6d3d6e33be0fc5f6865c73c0b5"
+  },
+  {
+   "path": "figures/Fig9_LobeMarks.png",
+   "source": "work/attenuation/figures/Fig9_LobeMarks.png",
+   "source_sha256": "374931afba10cbf5084013dbf797932bd58a66889e4eebbe53e2834348812fd3",
+   "sha256": "374931afba10cbf5084013dbf797932bd58a66889e4eebbe53e2834348812fd3"
+  },
+  {
+   "path": "data/hitran/fetch_lines.txt",
+   "source": "work/attenuation/data/hitran/fetch_lines.txt",
+   "source_sha256": "b8d389403203e8ddf7f855607e6d7d08c021323efc850f843e4fdb86b813e13b",
+   "sha256": "b8d389403203e8ddf7f855607e6d7d08c021323efc850f843e4fdb86b813e13b"
+  },
+  {
+   "path": "data/hitran/fetch_q.txt",
+   "source": "work/attenuation/data/hitran/fetch_q.txt",
+   "source_sha256": "518fe319404602b1aa3ec070d0eebf9929db629487ed6e1eddb49ecd539832fe",
+   "sha256": "518fe319404602b1aa3ec070d0eebf9929db629487ed6e1eddb49ecd539832fe"
+  },
+  {
+   "path": "data/hitran/cia/N2-air_2018.headers.txt",
+   "source": "work/attenuation/data/hitran/cia/N2-air_2018.headers.txt",
+   "source_sha256": "4f022a027ea04a0d0d37119d1c54d3ba06ca28d7093fdd7719b3b9574a2a2100",
+   "sha256": "4f022a027ea04a0d0d37119d1c54d3ba06ca28d7093fdd7719b3b9574a2a2100"
+  },
+  {
+   "path": "data/hitran/cia/N2-H2O_2018.headers.txt",
+   "source": "work/attenuation/data/hitran/cia/N2-H2O_2018.headers.txt",
+   "source_sha256": "85425b406381038b5c909aff117ba74bcaba07ab633d3ae09935dcdd77d7cde8",
+   "sha256": "85425b406381038b5c909aff117ba74bcaba07ab633d3ae09935dcdd77d7cde8"
+  },
+  {
+   "path": "data/hitran/cia/N2-N2_2021.headers.txt",
+   "source": "work/attenuation/data/hitran/cia/N2-N2_2021.headers.txt",
+   "source_sha256": "59b8a701b024f5be834cdb5e3ea12a72ea46d755db809e402ef056db4f0c5e42",
+   "sha256": "59b8a701b024f5be834cdb5e3ea12a72ea46d755db809e402ef056db4f0c5e42"
+  },
+  {
+   "path": "data/ice/Warren-2008.yml",
+   "source": "work/attenuation/data/ice/Warren-2008.yml",
+   "source_sha256": "a8577eaa1fabb9245957397344ce23efb20dd4c57cd7f442710d2d2373e0bbd6",
+   "sha256": "a8577eaa1fabb9245957397344ce23efb20dd4c57cd7f442710d2d2373e0bbd6"
+  },
+  {
+   "path": "data/ice/Warren-2008.headers.txt",
+   "source": "work/attenuation/data/ice/Warren-2008.headers.txt",
+   "source_sha256": "ed23899dfb63b0212d9bd4e7c7a8b26a605114ebe9063c36abeda43f7a206ada",
+   "sha256": "ed23899dfb63b0212d9bd4e7c7a8b26a605114ebe9063c36abeda43f7a206ada"
+  },
+  {
+   "path": "data/ice/Warren-2008.source.txt",
+   "source": "work/attenuation/data/ice/Warren-2008.source.txt",
+   "source_sha256": "1772abadae2d9a22d500b83285abba3818e53dffb027d411ce2666e52c052855",
+   "sha256": "1772abadae2d9a22d500b83285abba3818e53dffb027d411ce2666e52c052855"
+  },
+  {
+   "path": "data/ice/Hale.yml",
+   "source": "work/attenuation/data/ice/Hale.yml",
+   "source_sha256": "df1af6b4352c3378cf81b149ac2280de30d80e2941d147786d5e7cd5044a8847",
+   "sha256": "df1af6b4352c3378cf81b149ac2280de30d80e2941d147786d5e7cd5044a8847"
+  },
+  {
+   "path": "data/ice/Hale.headers.txt",
+   "source": "work/attenuation/data/ice/Hale.headers.txt",
+   "source_sha256": "486afd83bbff3d2b31147b8596c6f78f9b6c86b0114b9564f34c8a1bc374d046",
+   "sha256": "486afd83bbff3d2b31147b8596c6f78f9b6c86b0114b9564f34c8a1bc374d046"
+  },
+  {
+   "path": "data/ice/Hale.source.txt",
+   "source": "work/attenuation/data/ice/Hale.source.txt",
+   "source_sha256": "ab70f392a23aeb37ab9e34690e9e2a6e446767a3cc7b7435208e135bcb3c166e",
+   "sha256": "ab70f392a23aeb37ab9e34690e9e2a6e446767a3cc7b7435208e135bcb3c166e"
+  },
+  {
+   "path": "data/igra/raw/USM00072206-headers.txt",
+   "source": "work/attenuation/data/igra/raw/USM00072206-headers.txt",
+   "source_sha256": "29df6c0bb64a08d5858e214db9a287713988002c0ff016cdf09e583a29bda2df",
+   "sha256": "29df6c0bb64a08d5858e214db9a287713988002c0ff016cdf09e583a29bda2df"
+  },
+  {
+   "path": "data/igra/raw/CIM00085586-headers.txt",
+   "source": "work/attenuation/data/igra/raw/CIM00085586-headers.txt",
+   "source_sha256": "4cf7832d4ec9ccc050d72791a6513a6a4941173884d237956b665cdc68353997",
+   "sha256": "4cf7832d4ec9ccc050d72791a6513a6a4941173884d237956b665cdc68353997"
+  },
+  {
+   "path": "data/igra/extracted_CIM00085586_2014-11-11_12Z.csv",
+   "source": "work/attenuation/data/igra/extracted_CIM00085586_2014-11-11_12Z.csv",
+   "source_sha256": "d7da1e89380c3cfec2072883a9c59795d405ef58675038dc7dd7dbbc8ebea2ef",
+   "sha256": "d7da1e89380c3cfec2072883a9c59795d405ef58675038dc7dd7dbbc8ebea2ef"
+  },
+  {
+   "path": "data/igra/extracted_USM00072206_2015-01-21_00Z.csv",
+   "source": "work/attenuation/data/igra/extracted_USM00072206_2015-01-21_00Z.csv",
+   "source_sha256": "c960fe54b91d110a991023a186ad45f8b0bfcbbbb87c885515ee42ebe213b669",
+   "sha256": "c960fe54b91d110a991023a186ad45f8b0bfcbbbb87c885515ee42ebe213b669"
+  },
+  {
+   "path": "data/igra/extracted_USM00072206_2015-01-22_00Z.csv",
+   "source": "work/attenuation/data/igra/extracted_USM00072206_2015-01-22_00Z.csv",
+   "source_sha256": "f63553ca264a0829b82dc51a2ffe926b8263a416915226f797160cecbdd6ba25",
+   "sha256": "f63553ca264a0829b82dc51a2ffe926b8263a416915226f797160cecbdd6ba25"
+  },
+  {
+   "path": "data/igra/extracted_USM00072206_2015-01-25_00Z.csv",
+   "source": "work/attenuation/data/igra/extracted_USM00072206_2015-01-25_00Z.csv",
+   "source_sha256": "e66f3289ab42bf1f08307e625dcd0fe205a70bd8a9dfb372df1a5d85dcf1d40b",
+   "sha256": "e66f3289ab42bf1f08307e625dcd0fe205a70bd8a9dfb372df1a5d85dcf1d40b"
+  },
+  {
+   "path": "data/igra/CIM00085586_2014-11-11_12Z.csv",
+   "source": "work/attenuation/data/igra/CIM00085586_2014-11-11_12Z.csv",
+   "source_sha256": "b5b126d115c51eed812a86ddccd04a480bd051ebed2c944f15f91947df40ff48",
+   "sha256": "b5b126d115c51eed812a86ddccd04a480bd051ebed2c944f15f91947df40ff48"
+  },
+  {
+   "path": "data/igra/USM00072206_2015-01-25_00Z.csv",
+   "source": "work/attenuation/data/igra/USM00072206_2015-01-25_00Z.csv",
+   "source_sha256": "f2173167f35084c0f9db50ae88363adf8ecc730ca3b122b7582c6b969168bd96",
+   "sha256": "f2173167f35084c0f9db50ae88363adf8ecc730ca3b122b7582c6b969168bd96"
+  },
+  {
+   "path": "data/geometry/Chile Chopper Track from video GPSTime.kml",
+   "source": "work/attenuation/data/geometry/Chile Chopper Track from video GPSTime.kml",
+   "source_sha256": "394b8a76cde92b4fcf7bb2c447d00b6f1bf862e937845985d69906c0d2146502",
+   "sha256": "394b8a76cde92b4fcf7bb2c447d00b6f1bf862e937845985d69906c0d2146502"
+  },
+  {
+   "path": "data/geometry/IB6830 - Incorporating Radar Positions.kml",
+   "source": "work/attenuation/data/geometry/IB6830 - Incorporating Radar Positions.kml",
+   "source_sha256": "c5c6712bada2028f990577e61ddb2c251e9c382aa83a022b3f2338394bed3ee0",
+   "sha256": "c5c6712bada2028f990577e61ddb2c251e9c382aa83a022b3f2338394bed3ee0"
+  },
+  {
+   "path": "data/geometry/GimbalData.csv",
+   "source": "work/attenuation/data/geometry/GimbalData.csv",
+   "source_sha256": "236243e345c9db64d53bccbf3b175ca4e88e9e8e436b24af5f9f63286c03b10d",
+   "sha256": "236243e345c9db64d53bccbf3b175ca4e88e9e8e436b24af5f9f63286c03b10d"
+  },
+  {
+   "path": "data/geometry/FramePTS.csv",
+   "source": "work/attenuation/data/geometry/FramePTS.csv",
+   "source_sha256": "8ad3d5da811a9920241c7d71ce6edc28ba55ff932d76adccdf77938ffef5bf85",
+   "sha256": "8ad3d5da811a9920241c7d71ce6edc28ba55ff932d76adccdf77938ffef5bf85"
+  },
+  {
+   "path": "data/geometry/BlobMeasurements.csv",
+   "source": "work/attenuation/data/geometry/BlobMeasurements.csv",
+   "source_sha256": "27cc7cff706bbe9dee34a38ac80d96efc283b2d6ee88c5ecffe0423c4fdfcf92",
+   "sha256": "27cc7cff706bbe9dee34a38ac80d96efc283b2d6ee88c5ecffe0423c4fdfcf92"
+  },
+  {
+   "path": "data/geometry/Measurements.json",
+   "source": "work/attenuation/data/geometry/Measurements.json",
+   "source_sha256": "9b6e601bd4a350acc164a8dca1a23d2d061d65ca1a7c37eacb5252a38e5641a5",
+   "sha256": "9b6e601bd4a350acc164a8dca1a23d2d061d65ca1a7c37eacb5252a38e5641a5"
+  },
+  {
+   "path": "data/geometry/ObservedHUDIntervals.json",
+   "source": "work/attenuation/data/geometry/ObservedHUDIntervals.json",
+   "source_sha256": "f102baba6c4fba5ec9283d665a1aea8f3922a845068e86e13d5c7e3245590ed4",
+   "sha256": "f102baba6c4fba5ec9283d665a1aea8f3922a845068e86e13d5c7e3245590ed4"
+  },
+  {
+   "path": "data/frames_navair428/frames_manifest.json",
+   "source": "work/attenuation/data/frames_navair428/frames_manifest.json",
+   "source_sha256": "e89cde4167836ee5852718e8d7351c64ec43ec6925f021d0d4ed319470ffd9c8",
+   "sha256": "e89cde4167836ee5852718e8d7351c64ec43ec6925f021d0d4ed319470ffd9c8"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2000/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2000/manifest.json",
+   "source_sha256": "9c980b9207c2b05f1030bdf08b14433b2ee8180e839aeff9c751760375b45fbd",
+   "sha256": "9c980b9207c2b05f1030bdf08b14433b2ee8180e839aeff9c751760375b45fbd"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2001/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2001/manifest.json",
+   "source_sha256": "39c6dcb00b121a261cca104853cf852db85e5672e458832f672185796449f226",
+   "sha256": "39c6dcb00b121a261cca104853cf852db85e5672e458832f672185796449f226"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2002/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2002/manifest.json",
+   "source_sha256": "60fdf35125073050cb128b764abfbf6acc654f9425c97fc6ba42a4b5ce54aa8c",
+   "sha256": "60fdf35125073050cb128b764abfbf6acc654f9425c97fc6ba42a4b5ce54aa8c"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2003/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2003/manifest.json",
+   "source_sha256": "fc27e49d2117ceba8b2941e89a0e28493449a6569b72fd32c6aa8369d23b98f6",
+   "sha256": "fc27e49d2117ceba8b2941e89a0e28493449a6569b72fd32c6aa8369d23b98f6"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2004/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2004/manifest.json",
+   "source_sha256": "dc2407e0d62ac641252b0180f7189c0edf9ac3322a93ce399c29d6e5a922be23",
+   "sha256": "dc2407e0d62ac641252b0180f7189c0edf9ac3322a93ce399c29d6e5a922be23"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2005/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2005/manifest.json",
+   "source_sha256": "1e2be41f473708b6decb889cdfa33f4400d2f3c53c11b74a24d5cbaa4727b5c8",
+   "sha256": "1e2be41f473708b6decb889cdfa33f4400d2f3c53c11b74a24d5cbaa4727b5c8"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2006/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2006/manifest.json",
+   "source_sha256": "bee4b6847df61f7c11e82f9c1dc7b6a16996efb89e494bd59dbe6b41ae63c7b9",
+   "sha256": "bee4b6847df61f7c11e82f9c1dc7b6a16996efb89e494bd59dbe6b41ae63c7b9"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2007/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2007/manifest.json",
+   "source_sha256": "e9142757fb9759a60e5c6ae3b5b75fbc19f63662a0ac4ba1e715bb1144e6f250",
+   "sha256": "e9142757fb9759a60e5c6ae3b5b75fbc19f63662a0ac4ba1e715bb1144e6f250"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2008/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2008/manifest.json",
+   "source_sha256": "3f6fbb940cc8d62f1cdbbce4527b8e66240820ad77f77086438488e39acb6f72",
+   "sha256": "3f6fbb940cc8d62f1cdbbce4527b8e66240820ad77f77086438488e39acb6f72"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2009/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2009/manifest.json",
+   "source_sha256": "2fdbb6cf54ccf199da1bc63abe90db5ee092fabae68c2e4c5e54dc1e551a5893",
+   "sha256": "2fdbb6cf54ccf199da1bc63abe90db5ee092fabae68c2e4c5e54dc1e551a5893"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2010/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2010/manifest.json",
+   "source_sha256": "d8ae60a72ca56996a90415cdbd937b5c0a2224b143188cd8738d27864a9be9f2",
+   "sha256": "d8ae60a72ca56996a90415cdbd937b5c0a2224b143188cd8738d27864a9be9f2"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2011/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2011/manifest.json",
+   "source_sha256": "bf38ec7105ae5e474442f2ce9a99a7e18b2b97945576c5b4f7f420768047fff4",
+   "sha256": "bf38ec7105ae5e474442f2ce9a99a7e18b2b97945576c5b4f7f420768047fff4"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2012/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2012/manifest.json",
+   "source_sha256": "8dbe4daf2a5da25db6a0997025a599ceb030bebe4f86bb3a439266a499742e2c",
+   "sha256": "8dbe4daf2a5da25db6a0997025a599ceb030bebe4f86bb3a439266a499742e2c"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2013/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2013/manifest.json",
+   "source_sha256": "87a6ff7db9a91a97cfa7bab624b543c35860d367d09e8fcc3bc6594cee5d56be",
+   "sha256": "87a6ff7db9a91a97cfa7bab624b543c35860d367d09e8fcc3bc6594cee5d56be"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2014/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2014/manifest.json",
+   "source_sha256": "58843d51d862236f58bd01cff954d1dc41e682149a5c541a1cde92d1e1503b33",
+   "sha256": "58843d51d862236f58bd01cff954d1dc41e682149a5c541a1cde92d1e1503b33"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2015/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2015/manifest.json",
+   "source_sha256": "f937e83ed89cd574b552c6b7fd5704f1ba0c78a1194cbbbcbf72bafc0a3ed4bd",
+   "sha256": "f937e83ed89cd574b552c6b7fd5704f1ba0c78a1194cbbbcbf72bafc0a3ed4bd"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2016/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2016/manifest.json",
+   "source_sha256": "0c83674a542d56fbd1cbfed3b057382e1eae1cd0069c5bc794ea190b6d4f3292",
+   "sha256": "0c83674a542d56fbd1cbfed3b057382e1eae1cd0069c5bc794ea190b6d4f3292"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2017/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2017/manifest.json",
+   "source_sha256": "3cc8496e33e70028931cb54015825e7a195b8523af824185051b8cfa0c8e7aa3",
+   "sha256": "3cc8496e33e70028931cb54015825e7a195b8523af824185051b8cfa0c8e7aa3"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2018/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2018/manifest.json",
+   "source_sha256": "6519c053d77c5cc31e8d589cd42adfd4e417a50c814c96cf7e46b6263d633b87",
+   "sha256": "6519c053d77c5cc31e8d589cd42adfd4e417a50c814c96cf7e46b6263d633b87"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2019/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2019/manifest.json",
+   "source_sha256": "aabcd23597fd08d590029d14b6810cf0ec05a81c415990776c3672fcc67ec84d",
+   "sha256": "aabcd23597fd08d590029d14b6810cf0ec05a81c415990776c3672fcc67ec84d"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2020/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2020/manifest.json",
+   "source_sha256": "74fb1ff74e863ee73dd80feb52c4eff385736ca7d1318f4e58fdb687fc15a1df",
+   "sha256": "74fb1ff74e863ee73dd80feb52c4eff385736ca7d1318f4e58fdb687fc15a1df"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2021/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2021/manifest.json",
+   "source_sha256": "6adf9f304303580421ab6dc3ea3b751fa8492e048c24926673386efacab5a6aa",
+   "sha256": "6adf9f304303580421ab6dc3ea3b751fa8492e048c24926673386efacab5a6aa"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2022/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2022/manifest.json",
+   "source_sha256": "76c440e86338592b387b448e255815f7654e5094e1ea1799d12c40d033abad9a",
+   "sha256": "76c440e86338592b387b448e255815f7654e5094e1ea1799d12c40d033abad9a"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2023/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2023/manifest.json",
+   "source_sha256": "bd163609015cd506ad64276077ffc81b89d017b44eae070a749feb6bb804e7af",
+   "sha256": "bd163609015cd506ad64276077ffc81b89d017b44eae070a749feb6bb804e7af"
+  },
+  {
+   "path": "data/era5/clim3d_gimbal/2024/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_gimbal/2024/manifest.json",
+   "source_sha256": "a0f8458df8212f97208e5c49a27720d76e14410fe57a9b8353a3f1c49609b9b0",
+   "sha256": "a0f8458df8212f97208e5c49a27720d76e14410fe57a9b8353a3f1c49609b9b0"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2000/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2000/manifest.json",
+   "source_sha256": "311f9282341cc55510de0de5e2e5ef6e942caafcaead74bda5d9104f01000693",
+   "sha256": "311f9282341cc55510de0de5e2e5ef6e942caafcaead74bda5d9104f01000693"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2001/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2001/manifest.json",
+   "source_sha256": "c72f29907285132e82094860229d09bb28d27dfdd7793378bcbf5d4a1af10b35",
+   "sha256": "c72f29907285132e82094860229d09bb28d27dfdd7793378bcbf5d4a1af10b35"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2002/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2002/manifest.json",
+   "source_sha256": "b15e2a5072136467f96f0527ff35bfbb1aa1b6435cf9113b5ff4557f6f105c74",
+   "sha256": "b15e2a5072136467f96f0527ff35bfbb1aa1b6435cf9113b5ff4557f6f105c74"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2003/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2003/manifest.json",
+   "source_sha256": "a9d4437c1fd8ed52fc012cb3cb2564f3c019cf233692c1204b13f46f04210709",
+   "sha256": "a9d4437c1fd8ed52fc012cb3cb2564f3c019cf233692c1204b13f46f04210709"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2004/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2004/manifest.json",
+   "source_sha256": "3ae3f832d4a36ae5d0e82517620e9e8a211386e30e95277b6765e7cf07e5b62e",
+   "sha256": "3ae3f832d4a36ae5d0e82517620e9e8a211386e30e95277b6765e7cf07e5b62e"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2005/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2005/manifest.json",
+   "source_sha256": "bd6dcff09b704c8aa82ec683068a4cdb1ba3132561e31b6e4b2a0c77f3f1694b",
+   "sha256": "bd6dcff09b704c8aa82ec683068a4cdb1ba3132561e31b6e4b2a0c77f3f1694b"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2006/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2006/manifest.json",
+   "source_sha256": "6c2cee3dd623bfebe8ae8aaf5be4b88a82d070b5a3cc0e6e816c9987f508b875",
+   "sha256": "6c2cee3dd623bfebe8ae8aaf5be4b88a82d070b5a3cc0e6e816c9987f508b875"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2007/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2007/manifest.json",
+   "source_sha256": "d0e12112dba1cb6ba5016ca1bd354af7c2b8f46ddca07c172f1b3803f552a434",
+   "sha256": "d0e12112dba1cb6ba5016ca1bd354af7c2b8f46ddca07c172f1b3803f552a434"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2008/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2008/manifest.json",
+   "source_sha256": "2ea2bd2297ba5e3cd86cb9b18d2f723dfe4f7a35c244fce817b2e4fa08413747",
+   "sha256": "2ea2bd2297ba5e3cd86cb9b18d2f723dfe4f7a35c244fce817b2e4fa08413747"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2009/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2009/manifest.json",
+   "source_sha256": "dd81f595b638f51a551df1020c3a0ab9a53e4bd81afe8c6a6c17f2d660668393",
+   "sha256": "dd81f595b638f51a551df1020c3a0ab9a53e4bd81afe8c6a6c17f2d660668393"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2010/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2010/manifest.json",
+   "source_sha256": "9106185b125f750892af4079f197dd7dc04a258c611e013d02cff29ba9f1c44d",
+   "sha256": "9106185b125f750892af4079f197dd7dc04a258c611e013d02cff29ba9f1c44d"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2011/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2011/manifest.json",
+   "source_sha256": "8bdec7257fb444ed059dbd5c2f85d5cf68eab6bd17d48e0661b5572ab13fcda1",
+   "sha256": "8bdec7257fb444ed059dbd5c2f85d5cf68eab6bd17d48e0661b5572ab13fcda1"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2012/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2012/manifest.json",
+   "source_sha256": "570b541c5653513ea65300af787ffd766c8c55d9c02921d73305592f778bb88a",
+   "sha256": "570b541c5653513ea65300af787ffd766c8c55d9c02921d73305592f778bb88a"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2013/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2013/manifest.json",
+   "source_sha256": "409194bf53c1b4750dd3bbb818df4489e96867a4cbc2600ab390c46950faf586",
+   "sha256": "409194bf53c1b4750dd3bbb818df4489e96867a4cbc2600ab390c46950faf586"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2014/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2014/manifest.json",
+   "source_sha256": "0b16b081126f4b21ab943da218e21c90e4518fc5034135455d505a79366d989d",
+   "sha256": "0b16b081126f4b21ab943da218e21c90e4518fc5034135455d505a79366d989d"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2015/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2015/manifest.json",
+   "source_sha256": "c3e243a23720ef69605c4774b01ba39ff78a52ed9c56fa6df35dc0439eaadb2f",
+   "sha256": "c3e243a23720ef69605c4774b01ba39ff78a52ed9c56fa6df35dc0439eaadb2f"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2016/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2016/manifest.json",
+   "source_sha256": "bd54b93f929b490ed733f888b364b0038b44c490495df779a16d19a9c85ab113",
+   "sha256": "bd54b93f929b490ed733f888b364b0038b44c490495df779a16d19a9c85ab113"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2017/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2017/manifest.json",
+   "source_sha256": "fa449fce127e3f72f12e120384f9bc36d4b2d52d440d205ec85c492022ff9431",
+   "sha256": "fa449fce127e3f72f12e120384f9bc36d4b2d52d440d205ec85c492022ff9431"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2018/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2018/manifest.json",
+   "source_sha256": "cb4521f33ff9b2d73e3ea44a2cef4d93cb7a24c7e63a314db9c288b53b64f287",
+   "sha256": "cb4521f33ff9b2d73e3ea44a2cef4d93cb7a24c7e63a314db9c288b53b64f287"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2019/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2019/manifest.json",
+   "source_sha256": "00860d8140894abaa7ff8c36ec3a83ab86e87540b42f824b1e197ff2f140d86a",
+   "sha256": "00860d8140894abaa7ff8c36ec3a83ab86e87540b42f824b1e197ff2f140d86a"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2020/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2020/manifest.json",
+   "source_sha256": "791077cad65435e693dc307225d42c3aaa4681a7cfdc421d66abdbc4036bcefd",
+   "sha256": "791077cad65435e693dc307225d42c3aaa4681a7cfdc421d66abdbc4036bcefd"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2021/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2021/manifest.json",
+   "source_sha256": "83d0a26fedaab84e2f02921bb9954db7c6c5c7139542fddf04df4f320ef4ee84",
+   "sha256": "83d0a26fedaab84e2f02921bb9954db7c6c5c7139542fddf04df4f320ef4ee84"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2022/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2022/manifest.json",
+   "source_sha256": "001db6dc502fbea197e470e70c664c4a872eaaaadb88ec70343bef9e42149f97",
+   "sha256": "001db6dc502fbea197e470e70c664c4a872eaaaadb88ec70343bef9e42149f97"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2023/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2023/manifest.json",
+   "source_sha256": "53ad17a14fc7070ab105908ecee9dd5984e2a2d6ba56dad8971655348f2dc9ab",
+   "sha256": "53ad17a14fc7070ab105908ecee9dd5984e2a2d6ba56dad8971655348f2dc9ab"
+  },
+  {
+   "path": "data/era5/clim3d_ib6830/2024/manifest.json",
+   "source": "work/attenuation/data/era5/clim3d_ib6830/2024/manifest.json",
+   "source_sha256": "ee0c02f2f7e46c782f8e69f987269ea786de80b14ce17cb414b13a8f43f47c1c",
+   "sha256": "ee0c02f2f7e46c782f8e69f987269ea786de80b14ce17cb414b13a8f43f47c1c"
+  },
+  {
+   "path": "data/era5/clim_gimbal_tcwv/manifest.json",
+   "source": "work/attenuation/data/era5/clim_gimbal_tcwv/manifest.json",
+   "source_sha256": "ae12e138c0212df8d3cc9d42b1485737cff5e2e565cecbcc20a0d11556be30c7",
+   "sha256": "ae12e138c0212df8d3cc9d42b1485737cff5e2e565cecbcc20a0d11556be30c7"
+  },
+  {
+   "path": "data/era5/clim_ib6830_tcwv/manifest.json",
+   "source": "work/attenuation/data/era5/clim_ib6830_tcwv/manifest.json",
+   "source_sha256": "9a161f09a7f35cba54f393a53ccb7add2dffa1391c9235b992922f4a154a7ac1",
+   "sha256": "9a161f09a7f35cba54f393a53ccb7add2dffa1391c9235b992922f4a154a7ac1"
+  },
+  {
+   "path": "data/era5/gimbal/manifest.json",
+   "source": "work/attenuation/data/era5/gimbal/manifest.json",
+   "source_sha256": "27564bfbc7745724b076fe959a24ac01daba00d6afc1edf531876ea43a3a985e",
+   "sha256": "27564bfbc7745724b076fe959a24ac01daba00d6afc1edf531876ea43a3a985e"
+  },
+  {
+   "path": "data/era5/global_tcwv_2014-11/band1/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2014-11/band1/manifest.json",
+   "source_sha256": "e230305ae23317e75bce6b4a0d3e295fdeca56e29e9536129a85c7e54de72935",
+   "sha256": "e230305ae23317e75bce6b4a0d3e295fdeca56e29e9536129a85c7e54de72935"
+  },
+  {
+   "path": "data/era5/global_tcwv_2014-11/band2/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2014-11/band2/manifest.json",
+   "source_sha256": "621f13e94afa20084e8b0612453c42496d0b7c5e0256996377df997ac21618b5",
+   "sha256": "621f13e94afa20084e8b0612453c42496d0b7c5e0256996377df997ac21618b5"
+  },
+  {
+   "path": "data/era5/global_tcwv_2014-11/band3/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2014-11/band3/manifest.json",
+   "source_sha256": "46ae4fad27631c6c825d605f716f1b615b7771a1a329c63d33e23a8884c084c3",
+   "sha256": "46ae4fad27631c6c825d605f716f1b615b7771a1a329c63d33e23a8884c084c3"
+  },
+  {
+   "path": "data/era5/global_tcwv_2014-11/band4/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2014-11/band4/manifest.json",
+   "source_sha256": "ef67904a05be0a4ff9f6fe589ee65c6c63a1ff04749ea6c0b9efb947ffd577d0",
+   "sha256": "ef67904a05be0a4ff9f6fe589ee65c6c63a1ff04749ea6c0b9efb947ffd577d0"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01/band1/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01/band1/manifest.json",
+   "source_sha256": "b0e04db8a398f4be04644d9525dfe6dd8c25b36f200e7fcf7519a9dc21de3903",
+   "sha256": "b0e04db8a398f4be04644d9525dfe6dd8c25b36f200e7fcf7519a9dc21de3903"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01/band2/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01/band2/manifest.json",
+   "source_sha256": "ab89b1c7b733db40c302d9e587037489cba6ab79516beca59c94450ef1f9eace",
+   "sha256": "ab89b1c7b733db40c302d9e587037489cba6ab79516beca59c94450ef1f9eace"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01/band3/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01/band3/manifest.json",
+   "source_sha256": "4a2db993712ec6d90c521f8aff9c90aa8b0147497c55d957d4475b69b83afccf",
+   "sha256": "4a2db993712ec6d90c521f8aff9c90aa8b0147497c55d957d4475b69b83afccf"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01/band4/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01/band4/manifest.json",
+   "source_sha256": "6c030fae3d2552250d943d9fcb27199833ef9ca7c81aa8809d756e90ce5b0e22",
+   "sha256": "6c030fae3d2552250d943d9fcb27199833ef9ca7c81aa8809d756e90ce5b0e22"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01_h481/band1/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01_h481/band1/manifest.json",
+   "source_sha256": "7bee1ba879785643463e7ee2b05514943d12ceb52889b840b5979db02d7329d8",
+   "sha256": "7bee1ba879785643463e7ee2b05514943d12ceb52889b840b5979db02d7329d8"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01_h481/band2/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01_h481/band2/manifest.json",
+   "source_sha256": "d221d887669258069f45a377bac3905da4c01fe656bf9f51a47d50d46ca783df",
+   "sha256": "d221d887669258069f45a377bac3905da4c01fe656bf9f51a47d50d46ca783df"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01_h481/band3/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01_h481/band3/manifest.json",
+   "source_sha256": "b1567fdc5b73c8588857ece568781ef9f47f07775f52d31f0be9ed408a805b98",
+   "sha256": "b1567fdc5b73c8588857ece568781ef9f47f07775f52d31f0be9ed408a805b98"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01_h481/band4/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01_h481/band4/manifest.json",
+   "source_sha256": "b2f17d3b7df26a6c15c9c0904fb48919ec1e039755a7e5c7a91da0048d88f124",
+   "sha256": "b2f17d3b7df26a6c15c9c0904fb48919ec1e039755a7e5c7a91da0048d88f124"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01_h505/band1/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01_h505/band1/manifest.json",
+   "source_sha256": "8a97e3ed9c6cfcfc8e05c98c2b899571d6edb4c505f5df899dae747c068b6727",
+   "sha256": "8a97e3ed9c6cfcfc8e05c98c2b899571d6edb4c505f5df899dae747c068b6727"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01_h505/band2/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01_h505/band2/manifest.json",
+   "source_sha256": "e93e8b3681006d743fc4e9312368036e980fff51280db710b92df612b9bee863",
+   "sha256": "e93e8b3681006d743fc4e9312368036e980fff51280db710b92df612b9bee863"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01_h505/band3/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01_h505/band3/manifest.json",
+   "source_sha256": "1ab3f7ea0f693a82e79cf27e9ecaaa9022a86508e7de36f496b3f641d8d803b2",
+   "sha256": "1ab3f7ea0f693a82e79cf27e9ecaaa9022a86508e7de36f496b3f641d8d803b2"
+  },
+  {
+   "path": "data/era5/global_tcwv_2015-01_h505/band4/manifest.json",
+   "source": "work/attenuation/data/era5/global_tcwv_2015-01_h505/band4/manifest.json",
+   "source_sha256": "cbbda65535e74ecf35d892f284963648d8e07209dd4f120d963d1157c239f4f1",
+   "sha256": "cbbda65535e74ecf35d892f284963648d8e07209dd4f120d963d1157c239f4f1"
+  },
+  {
+   "path": "data/era5/ib6830/manifest.json",
+   "source": "work/attenuation/data/era5/ib6830/manifest.json",
+   "source_sha256": "40ca4d544ed9631ac5a0b397e06fca5d33d379d2bf735ca354d1e3808d0eaa5f",
+   "sha256": "40ca4d544ed9631ac5a0b397e06fca5d33d379d2bf735ca354d1e3808d0eaa5f"
+  },
+  {
+   "path": "data/era5/ib6830_12z/manifest.json",
+   "source": "work/attenuation/data/era5/ib6830_12z/manifest.json",
+   "source_sha256": "c93ba71f15e91657c586a62f8d89290e419236c87998adac30d9483bb8739166",
+   "sha256": "c93ba71f15e91657c586a62f8d89290e419236c87998adac30d9483bb8739166"
+  },
+  {
+   "path": "README.md",
+   "source": "public_src/README.template.md + results/summary.json",
+   "sha256": "ad55eb1f124ef058cfec5ac92a198cfc851d5f8d9b85367ccff3ead046770309"
+  }
+ ]
+}

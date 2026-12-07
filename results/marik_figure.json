@@ -1,0 +1,62 @@
+{
+ "image": "1689394719980437504_0.jpg",
+ "image_sha256": "9d7c477c544be4db0bf1b91096568de6bd95e1d514fe50a0dc04486f88d6c819",
+ "icon_box_y0_y1_x0_x1": [
+  531,
+  669,
+  786,
+  1158
+ ],
+ "icon_wing_row": 631,
+ "icon_span_px": 371,
+ "plateau": 164.0,
+ "background": 0.0,
+ "figure_levels": {
+  "L50": {
+   "area_px": 409697,
+   "feret_px": 1042.818053063649,
+   "feret_angle_deg": 6.5,
+   "touches_edge": false,
+   "icon_wingspans": 2.8108303317079484
+  },
+  "L25": {
+   "area_px": 534480,
+   "feret_px": 1197.764131187507,
+   "feret_angle_deg": 3.0,
+   "touches_edge": false,
+   "icon_wingspans": 3.2284747471361377
+  },
+  "L10": {
+   "area_px": 661979,
+   "feret_px": 1339.674827341309,
+   "feret_angle_deg": 2.75,
+   "touches_edge": false,
+   "icon_wingspans": 3.6109833621059546
+  }
+ },
+ "frames_white_hot": {
+  "L50": {
+   "feret_px_median": 21.518284528683193,
+   "feret_px_p10": 20.849433241279208,
+   "feret_px_p90": 22.400934559032695,
+   "jet_wingspans_median": 1.252836559338996
+  },
+  "L10": {
+   "feret_px_median": 24.853720883753127,
+   "feret_px_p10": 23.80350850198276,
+   "feret_px_p90": 26.0,
+   "jet_wingspans_median": 1.4470321794131644
+  }
+ },
+ "jet_px_in_frames": 17.175651818491286,
+ "assumptions": {
+  "fa18_span_m": 13.62,
+  "range_nm": 30.0,
+  "fov_deg": 0.35,
+  "frame_px": 428
+ },
+ "figure_over_frames": {
+  "L50": 2.2435730429122844,
+  "L10": 2.495440953891135
+ }
+}

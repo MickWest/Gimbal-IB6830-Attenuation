@@ -1,0 +1,43 @@
+The MIT License below covers the code, documents, figures, results and measurements made for this repository, with
+the exceptions listed after it. The excepted material is not licensed under the MIT License.
+
+MIT License
+
+Copyright (c) 2026 Mick West
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+EXCEPTIONS (not covered by the MIT License)
+
+1. Quotations of other people's words, wherever they appear, and the archived text of posts in docs/posts/. They
+   belong to their authors and are quoted for criticism, commentary and research, with their sources.
+
+2. The IB6830 video and the Gimbal video are not in this repository. The measurements made from their frames
+   (data/geometry/FramePTS.csv, data/geometry/BlobMeasurements.csv, data/geometry/Measurements.json,
+   results/gimbal_blob.*) are ours and are covered by the MIT License. The IB6830 video was recorded by the Chilean
+   Navy and released by the Chilean CEFAA in 2017; the Gimbal video is a U.S. Navy release.
+
+3. Third-party data held in data/: the optical constants of ice and water in data/ice/ (the refractiveindex.info
+   database, CC0 1.0; data of Warren and Brandt 2008 and of Hale and Querry 1973), and the radiosonde soundings in
+   data/igra/ (extracted from NOAA IGRA v2, a U.S. government work).
+
+4. Inputs that scripts/inputs.py fetches are not in this repository and keep their own terms, listed in
+   PROVENANCE.md: ERA5 (Copernicus Climate Change Service licence), HITRAN (HITRANonline terms), MT_CKD (AER,
+   BSD-3-Clause), IGRA v2 (NOAA). The results contain modified Copernicus Climate Change Service information (2026);
+   neither the European Commission nor ECMWF is responsible for any use of it.
+
+5. The tracks data/geometry/*.kml and the table data/geometry/GimbalData.csv come from the Sitrec repository
+   (https://github.com/MickWest/Sitrec2, commit 71cff6a89bc1475df224756de689090cdd187ded). They are under the Sitrec
+   License (Copyright (c) 2025 Mick West), a copy of which is in LICENSE-Sitrec.md, and not under the MIT License. The
+   copyright holder permits their redistribution, unchanged, as part of this repository.

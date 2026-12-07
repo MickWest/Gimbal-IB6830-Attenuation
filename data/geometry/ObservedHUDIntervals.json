@@ -1,0 +1,462 @@
+[
+  {
+    "frame_start": 0,
+    "frame_end": 924,
+    "time_start_s": 0.0,
+    "time_end_s": 30.831978,
+    "mode": "IR",
+    "focal_mm": 27,
+    "median_template_score": 0.9913270657491267,
+    "focal_template_score": 0.9930375246614142
+  },
+  {
+    "frame_start": 925,
+    "frame_end": 970,
+    "time_start_s": 30.865344,
+    "time_end_s": 32.366867,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9862213790684836,
+    "focal_template_score": 0.9641475768055935
+  },
+  {
+    "frame_start": 971,
+    "frame_end": 1183,
+    "time_start_s": 32.400244,
+    "time_end_s": 39.474133,
+    "mode": "IR",
+    "focal_mm": 27,
+    "median_template_score": 0.9909764353482035,
+    "focal_template_score": 0.9931754341720507
+  },
+  {
+    "frame_start": 1184,
+    "frame_end": 1273,
+    "time_start_s": 39.5075,
+    "time_end_s": 42.477189,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.993203330590817,
+    "focal_template_score": 0.9969139843911117
+  },
+  {
+    "frame_start": 1274,
+    "frame_end": 1613,
+    "time_start_s": 42.510556,
+    "time_end_s": 53.8221,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9476365140813001,
+    "focal_template_score": 0.9541693617170948
+  },
+  {
+    "frame_start": 1614,
+    "frame_end": 2168,
+    "time_start_s": 53.855478,
+    "time_end_s": 72.407744,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9925215676147584,
+    "focal_template_score": 0.9968337086539484
+  },
+  {
+    "frame_start": 2169,
+    "frame_end": 6738,
+    "time_start_s": 72.507833,
+    "time_end_s": 225.230333,
+    "mode": "EOW",
+    "focal_mm": null,
+    "median_template_score": 0.9488582208044052,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 6739,
+    "frame_end": 6758,
+    "time_start_s": 225.330478,
+    "time_end_s": 225.964456,
+    "mode": "EON",
+    "focal_mm": null,
+    "median_template_score": 0.9419934323753684,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 6759,
+    "frame_end": 6903,
+    "time_start_s": 226.097911,
+    "time_end_s": 230.902811,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9915594626317654,
+    "focal_template_score": 0.9967843169504664
+  },
+  {
+    "frame_start": 6904,
+    "frame_end": 6960,
+    "time_start_s": 230.936178,
+    "time_end_s": 232.804756,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9224900712843033,
+    "focal_template_score": 0.7518516178153657
+  },
+  {
+    "frame_start": 6961,
+    "frame_end": 7076,
+    "time_start_s": 232.838111,
+    "time_end_s": 236.675367,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9925908092890339,
+    "focal_template_score": 0.9970255747747669
+  },
+  {
+    "frame_start": 7077,
+    "frame_end": 7175,
+    "time_start_s": 236.708733,
+    "time_end_s": 239.978733,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.908926595086734,
+    "focal_template_score": 0.7139602560505776
+  },
+  {
+    "frame_start": 7176,
+    "frame_end": 8464,
+    "time_start_s": 240.012122,
+    "time_end_s": 283.122744,
+    "mode": "EOW",
+    "focal_mm": null,
+    "median_template_score": 0.9382224368063297,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 8465,
+    "frame_end": 8479,
+    "time_start_s": 283.256233,
+    "time_end_s": 283.723378,
+    "mode": "EON",
+    "focal_mm": null,
+    "median_template_score": 0.9291122731082727,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 8480,
+    "frame_end": 8604,
+    "time_start_s": 283.823456,
+    "time_end_s": 287.961033,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9085975108868025,
+    "focal_template_score": 0.7089618438328418
+  },
+  {
+    "frame_start": 8605,
+    "frame_end": 8651,
+    "time_start_s": 287.994378,
+    "time_end_s": 289.529289,
+    "mode": "IR",
+    "focal_mm": 27,
+    "median_template_score": 0.9911702176607191,
+    "focal_template_score": 0.9929721497195805
+  },
+  {
+    "frame_start": 8652,
+    "frame_end": 8672,
+    "time_start_s": 289.562656,
+    "time_end_s": 290.230011,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9929741437077735,
+    "focal_template_score": 0.9967584200698028
+  },
+  {
+    "frame_start": 8673,
+    "frame_end": 9038,
+    "time_start_s": 290.263378,
+    "time_end_s": 302.442467,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9397098820135097,
+    "focal_template_score": 0.9181718415252329
+  },
+  {
+    "frame_start": 9039,
+    "frame_end": 9643,
+    "time_start_s": 302.475833,
+    "time_end_s": 322.930033,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.991288348958171,
+    "focal_template_score": 0.9966826872308198
+  },
+  {
+    "frame_start": 9644,
+    "frame_end": 10143,
+    "time_start_s": 322.963389,
+    "time_end_s": 339.813944,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9697639434441364,
+    "focal_template_score": 0.9369174796865504
+  },
+  {
+    "frame_start": 10144,
+    "frame_end": 10415,
+    "time_start_s": 339.847289,
+    "time_end_s": 348.889856,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9927119082500826,
+    "focal_template_score": 0.996802418407265
+  },
+  {
+    "frame_start": 10416,
+    "frame_end": 10769,
+    "time_start_s": 348.923222,
+    "time_end_s": 360.768667,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9676340765040597,
+    "focal_template_score": 0.9417065788988586
+  },
+  {
+    "frame_start": 10770,
+    "frame_end": 10840,
+    "time_start_s": 360.802011,
+    "time_end_s": 363.137733,
+    "mode": "IR",
+    "focal_mm": 1012,
+    "median_template_score": 0.9876939326043843,
+    "focal_template_score": 0.9980800238193726
+  },
+  {
+    "frame_start": 10841,
+    "frame_end": 10923,
+    "time_start_s": 363.171089,
+    "time_end_s": 365.907211,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.7346948148699547,
+    "focal_template_score": 0.22757328908876773
+  },
+  {
+    "frame_start": 10924,
+    "frame_end": 11309,
+    "time_start_s": 365.940578,
+    "time_end_s": 378.853756,
+    "mode": "IR",
+    "focal_mm": 1012,
+    "median_template_score": 0.9876379402073981,
+    "focal_template_score": 0.9980737827921705
+  },
+  {
+    "frame_start": 11310,
+    "frame_end": 11749,
+    "time_start_s": 378.887122,
+    "time_end_s": 393.5354,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.972528944459492,
+    "focal_template_score": 0.9287385922606717
+  },
+  {
+    "frame_start": 11750,
+    "frame_end": 12025,
+    "time_start_s": 393.635489,
+    "time_end_s": 402.811511,
+    "mode": "EOW",
+    "focal_mm": null,
+    "median_template_score": 0.9397304015960681,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 12026,
+    "frame_end": 12043,
+    "time_start_s": 402.911656,
+    "time_end_s": 403.478889,
+    "mode": "EON",
+    "focal_mm": null,
+    "median_template_score": 0.958929032859236,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 12044,
+    "frame_end": 13024,
+    "time_start_s": 403.512256,
+    "time_end_s": 436.5126,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9757973493987147,
+    "focal_template_score": 0.923467343882478
+  },
+  {
+    "frame_start": 13025,
+    "frame_end": 13046,
+    "time_start_s": 436.612667,
+    "time_end_s": 437.313411,
+    "mode": "EOW",
+    "focal_mm": null,
+    "median_template_score": 0.9519571105437793,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 13047,
+    "frame_end": 13081,
+    "time_start_s": 437.346744,
+    "time_end_s": 438.548033,
+    "mode": "EON",
+    "focal_mm": null,
+    "median_template_score": 0.9822598155353276,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 13082,
+    "frame_end": 15061,
+    "time_start_s": 438.648078,
+    "time_end_s": 505.249367,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9775619224427721,
+    "focal_template_score": 0.9236152598187405
+  },
+  {
+    "frame_start": 15062,
+    "frame_end": 15159,
+    "time_start_s": 505.349444,
+    "time_end_s": 508.686189,
+    "mode": "EOW",
+    "focal_mm": null,
+    "median_template_score": 0.9476454072656034,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 15160,
+    "frame_end": 15199,
+    "time_start_s": 508.819678,
+    "time_end_s": 510.121011,
+    "mode": "EON",
+    "focal_mm": null,
+    "median_template_score": 0.9830631389337923,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 15200,
+    "frame_end": 15616,
+    "time_start_s": 510.154367,
+    "time_end_s": 524.101922,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.970573824875928,
+    "focal_template_score": 0.9372261113821158
+  },
+  {
+    "frame_start": 15617,
+    "frame_end": 15660,
+    "time_start_s": 524.1353,
+    "time_end_s": 525.570089,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9935539074036468,
+    "focal_template_score": 0.9974037972919252
+  },
+  {
+    "frame_start": 15661,
+    "frame_end": 16270,
+    "time_start_s": 525.603456,
+    "time_end_s": 545.990922,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9698267512009191,
+    "focal_template_score": 0.9559232099882331
+  },
+  {
+    "frame_start": 16271,
+    "frame_end": 16352,
+    "time_start_s": 546.0243,
+    "time_end_s": 548.727044,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9926528440798035,
+    "focal_template_score": 0.9965603277354924
+  },
+  {
+    "frame_start": 16353,
+    "frame_end": 16551,
+    "time_start_s": 548.827133,
+    "time_end_s": 555.4339,
+    "mode": "EOW",
+    "focal_mm": null,
+    "median_template_score": 0.9455236498430645,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 16552,
+    "frame_end": 16578,
+    "time_start_s": 555.534011,
+    "time_end_s": 556.401556,
+    "mode": "EON",
+    "focal_mm": null,
+    "median_template_score": 0.9816593273808301,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 16579,
+    "frame_end": 16609,
+    "time_start_s": 556.501644,
+    "time_end_s": 557.502667,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9905215609041429,
+    "focal_template_score": 0.9961083357126199
+  },
+  {
+    "frame_start": 16610,
+    "frame_end": 16618,
+    "time_start_s": 557.536033,
+    "time_end_s": 558.036544,
+    "mode": "EOW",
+    "focal_mm": null,
+    "median_template_score": 0.9458203019757118,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 16619,
+    "frame_end": 17223,
+    "time_start_s": 558.069911,
+    "time_end_s": 578.290544,
+    "mode": "EON",
+    "focal_mm": null,
+    "median_template_score": 0.9960962952154416,
+    "focal_template_score": null
+  },
+  {
+    "frame_start": 17224,
+    "frame_end": 17285,
+    "time_start_s": 578.390633,
+    "time_end_s": 580.426056,
+    "mode": "IR",
+    "focal_mm": 135,
+    "median_template_score": 0.9924953277018275,
+    "focal_template_score": 0.9968697325394842
+  },
+  {
+    "frame_start": 17286,
+    "frame_end": 17477,
+    "time_start_s": 580.459422,
+    "time_end_s": 586.832589,
+    "mode": "IR",
+    "focal_mm": 675,
+    "median_template_score": 0.9780717476187499,
+    "focal_template_score": 0.916383496808725
+  },
+  {
+    "frame_start": 17478,
+    "frame_end": 17858,
+    "time_start_s": 586.865967,
+    "time_end_s": 599.545544,
+    "mode": "IR",
+    "focal_mm": 1012,
+    "median_template_score": 0.9898954048082973,
+    "focal_template_score": 0.9946658146952052
+  }
+]

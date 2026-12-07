@@ -1,0 +1,3 @@
+# Keep every file byte for byte as built: no line-end conversion. Some inputs and result tables have CRLF line
+# ends, and PROVENANCE.md and BUILD_MANIFEST.json give the SHA-256 of their exact bytes.
+* -text

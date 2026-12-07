@@ -1,0 +1,15 @@
+# Inputs that scripts/inputs.py fetches again (PROVENANCE.md gives the source and the SHA-256 of each).
+data/era5/**/*.ascii
+data/hitran/*.par
+data/hitran/q*.txt
+data/hitran/cia/*.cia
+data/mtckd/*.nc
+data/igra/raw/*.zip
+*.part
+# Made again by replicate.sh.
+data/xs_table_*.npz
+data/frames_navair428/*.png
+results/summary_reference.json
+__pycache__/
+.DS_Store
+.venv/

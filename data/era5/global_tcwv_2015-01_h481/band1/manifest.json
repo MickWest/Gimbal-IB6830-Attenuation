@@ -1,0 +1,10 @@
+[
+ {
+  "file": "raw/tcwv_201501_from481z_every1h_stride4.ascii",
+  "variable": "tcwv",
+  "url": "https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/201501/e5.oper.an.sfc.128_137_tcwv.ll025sc.2015010100_2015013123.nc.ascii?TCWV[481:1:481][0:4:184][0:4:1439],time[481:1:481],latitude[0:4:184],longitude[0:4:1439]",
+  "bytes": 188472,
+  "sha256": "be5ac45688b4a6282caee39836c1a4bb031366b6e689e5bc9ebb499b7b650d05",
+  "fetched_utc": "2026-12-07T07:28:38+00:00"
+ }
+]
