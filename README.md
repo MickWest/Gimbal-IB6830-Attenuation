@@ -69,6 +69,15 @@ package versions and run times do not.
    Gimbal, far target (32 nautical miles, 59 km slant), four sites, 21-03 UTC,
    both evenings (56 lines): 4.0-37.1 mm; eight bearings at
    sites J200 and J300 (48 lines): 10.2-36.7 mm.
+
+   ![Lines of sight on a curved Earth, and the water vapor added up along each line](figures/Fig1_Paths.png)
+
+   *Left: the height of each line of sight against the distance from the camera, on a curved Earth. The IB6830 lines
+   (orange; frames 11000 and 17350) start near the sea and climb through the lower air. The Gimbal line (blue; site
+   J200, bearing 261 degrees, evening of 21 January) starts high and looks down; the near, middle and far targets are
+   points on it. Right: the water vapor along each line, added up from the camera. Most of the IB6830 water is near the
+   start, where the line is low.*
+
 2. **So, in clear sky, every IB6830 line passed less of the signal than every Gimbal line, in each band.** IB6830,
    frames 10450-17600: 0.153-0.186 (MX-15) or 0.127-0.157 (ATFLIR); all twelve
    reference frames, from frame 1200 at 70 km: at most 0.234 or
@@ -81,11 +90,27 @@ package versions and run times do not.
    (bearing 322 degrees). It depends on the size of the cloud elements, which ERA5 does not give: the low end is for
    elements of 1 km at random, the high end for one element along the whole line. The target is visible, so thick cloud on the real line is excluded; thin cirrus is not, and any
    cloud would lower the Gimbal values.
+
+   ![Clear-sky transmission against slant range in the ATFLIR band, Gimbal curves and IB6830 dots](figures/Fig2_TransmissionRange.png)
+
+   *Clear-sky transmission against slant range in one band (ATFLIR, 3.7-5 um), for a 750 K gray source. Curves: a
+   Gimbal line from site J200 at 01 UTC, looking down 2.0 degrees (solid) or level (dotted), on the evenings of 20 and
+   21 January. Dots: the real IB6830 lines of sight, every 150th frame. Dashed verticals: the three Gimbal ranges. Every
+   IB6830 dot is below the Gimbal curves at those ranges. In the MX-15 band (3-5 um) each value is a little higher.*
+
 3. **Water is a large part of the IB6830 loss, but the rest is larger.** Without any water the IB6830 frame 11000 line
    would pass 0.385 (MX-15) in place of 0.183:
    water costs a factor of 2.10 there, and
    1.24 on a Gimbal far line. The rest is CO2, the N2
    band, N2O, CH4 and CO, which scale with the amount of air on a long, low path.
+
+   ![Spectral transmission over 3-5 um for IB6830 frame 11000 and the Gimbal far line, with water vapor alone in gray](figures/Fig3_Spectra.png)
+
+   *Spectral transmission over 3-5 um (means over 1 cm-1). Top: IB6830 frame 11000. Bottom: the Gimbal far line of
+   21 January. Color: all absorbers. Gray: water vapor alone. Water vapor shapes 3-3.9 um and 4.5-5 um. The N2 band
+   (light shade) and CO2 (dark shade) close the middle of the band on both lines; on the long, low IB6830 line the
+   closed part is wider.*
+
 4. **Range sets most of the received signal.** In one band, for one source, the signal per unit source intensity
    (transmission / range squared) on all 56 Gimbal far lines of the hour sweep (the
    evenings of 20 and 21 January, four sites, 21-03 UTC each hour, clear sky) is, in the MX-15 band,
@@ -99,6 +124,15 @@ package versions and run times do not.
    no more signal than IB6830 frames 11000-17600, its source would have to be
    75-110 nautical miles
    away (MX-15 band).
+
+   ![Received signal per unit source intensity against slant range, Gimbal squares and IB6830 dots, with lines of constant transmission](figures/Fig4_Irradiance.png)
+
+   *The received signal per unit source intensity (transmission / range squared) against slant range, both axes
+   logarithmic, ATFLIR band. Gray lines: constant transmission (tau = 1, 0.5 and 0.25). The fall along a gray line is
+   the range part; the distance of a point below the tau = 1 line is the air part. Squares: the Gimbal near, middle and
+   far lines (blue: 21 January; aqua: 20 January). Dots: IB6830 frames 8500-17600. Clear sky; the source intensity, the
+   aperture and the display are not included.*
+
 5. **What that means for the glare depends on the optics, which this work does not know.** If the glare's size grows
    as the received signal to the power 1/n, the size factor for n = 1.5, 2 and 3 is
    4.4-8.6, 3.1-5.0
@@ -106,6 +140,17 @@ package versions and run times do not.
    n = 1.83, and one pixel of measurement error moves it to
    1.4-2.7. These factors are for the same source,
    aspect and camera; the Gimbal source and its aspect are not known, and they can cancel the factor.
+
+   ![a: IB6830 glare size against received signal with lines for n; b: glare length at the target against range for IB6830 and Gimbal](figures/Fig5_Glare.png)
+
+   *a: the IB6830 glare size (area-equivalent diameter at half height) against the received signal per unit intensity,
+   MX-15 band, both axes logarithmic. The dashed line goes through the clean pair of frames 10450 and 14200 and sets n;
+   the dotted lines are n = 1 and n = 3. The labels mark the frames with a trail, the off-axis frame and the oblique
+   frame. b: the long side of the half-height box as a length at the target, against range. Orange: IB6830. Blue: the
+   Gimbal glare if the object is at the near, middle or far range (filled: black-hot; open: white-hot; bars: a field of
+   view of 0.26-0.40 degree). Dotted: three wingspans for scale. The cameras differ, so panel b compares geometry, not
+   optics.*
+
 6. **More water vapor would lower the IB6830 signal by a limited factor.** Twice the vapor on the IB6830 lines leaves
    0.77 (frame 11000) and
    0.75 (frame 17350) of the signal; five times leaves
@@ -130,8 +175,16 @@ package versions and run times do not.
    water, and a long, low path holds a lot of it. Put through the air column of the 21 January evening at site J200, the
    IB6830 frame 11000 line passes 0.98 of what it passed in its
    own air. Over 250 November days (17 UTC) and 250 January days (01 UTC) of 2000-2024 (days 1, 4, ..., 28), the IB6830 frame 11000 line passed at most 0.253 (MX-15), and the Gimbal far line (bearing 261) at least 0.335. The event day of IB6830 is at percentile 63 of its own month, and the Gimbal evenings of 20 and 21 January at percentiles 46 and 53.
+
+   ![Band transmission of the same lines through the air of 250 other days, IB6830 in November and Gimbal in January](figures/Fig6_Climatology.png)
+
+   *The same lines of sight through the air of other days, clear sky, ATFLIR band, 750 K: days 1, 4, ..., 28 of the
+   event month in 2000-2024 (250 days each). Dots: other days. Black diamonds: the event days (the 24 January evening
+   is the date of the paper, a sensitivity case). On no November day does an IB6830 line pass as much as a Gimbal far
+   line on any January day.*
+
 8. **The IB6830 glare core halves at 14:00, and the aircraft's own trail does not explain it.** The clipped core of the
-   glare (the pixels at the clip level; `figures/Fig8_GlareTimeline.png`) is
+   glare (the pixels at the clip level; figure below) is
    0.237 mrad high at 13:59:44-14:00:09 (frames 14000-14739) and
    0.104 mrad at 14:00:49-14:01:01 (frames 15900-16270): in angle
    0.44 times, at the aircraft
@@ -145,6 +198,15 @@ package versions and run times do not.
      the core is smallest;
    - a second trail touches the glare at 14:01:35-14:01:42, and the core does not shrink again
      (0.118 mrad).
+
+   ![IB6830 glare frame by frame: clipped core height, trail contact, sky noise and range against the on-screen clock](figures/Fig8_GlareTimeline.png)
+
+   *The IB6830 glare frame by frame, against the on-screen clock (local time). Top: the height of the clipped core
+   (display code 2 or less), in mrad. Filled markers: the core is clear of the crosshair boxes; open markers: it touches
+   them, and a bar of the crosshair can hide part of it. Second: trail contact, the display code left of the core minus
+   that right of it (a trail attached on the right gives a positive value). Third: sky noise, a weak measure of the
+   camera gain. Bottom: the range. Shaded: the EO and 135 mm intervals, which are not measured. Dotted: the frames of
+   the hand measurements.*
 
    Ice on the line of sight to the engines must lie in front of the glare in the picture. When the trail no longer
    reaches the glare, it cannot keep the glare small. The data do not separate two other causes: ice or a humid layer
@@ -160,7 +222,15 @@ package versions and run times do not.
    from hand marks. In both frames the right mark is 3 px outside
    the clipped glare, and both lobes are clipped (95 and
    89 px at frame 15400; 43 and
-   59 px at frame 17350; `figures/Fig9_LobeMarks.png`).
+   59 px at frame 17350; figure below).
+
+   ![Hand lobe marks of the earlier study against the clipped lobes in nine IB6830 frames](figures/Fig9_LobeMarks.png)
+
+   *The hand lobe marks of the earlier study (red rings) against the clipped lobes in the decoded frames (display code
+   2 or less; blue crosses at their centers), in each reference frame with two lobes. Hot is dark; the white-hot frame
+   10850 is inverted. In seven frames both marks are on clipped pixels. In frames 15400 and 17350 the right mark is
+   outside the clipped glare, where the trail joins it, and the two clipped lobes have a similar size. A clipped area
+   shows only that the signal reached the display limit, not how bright the lobe was.*
 
    Water vapor changes the signal by a few percent only: making the last 30 km of the line saturated with respect to
    water changes the MX-15 transmission by 2.5 % at frame 15400
@@ -172,8 +242,16 @@ package versions and run times do not.
    4.7-5.3 K of cooling at
    frame 15400 and 3.7-4.6 K
    at frame 17350 for a contrail (propulsion efficiency 0.4-0.3). So ERA5 is too warm or too dry at the aircraft there.
-   A young trail can put enough ice on the line to halve the signal (`figures/Fig7_Trail.png`), but only while it
+   A young trail can put enough ice on the line to halve the signal (figure below), but only while it
    is in front of the glare.
+
+   ![Ice that the IB6830 trails can put on each lobe's line, against the ice that halves the signal](figures/Fig7_Trail.png)
+
+   *The ice that the two IB6830 trails can put on the line of sight to each lobe (bars), against the ice that halves
+   the signal (black line, Mie, by effective radius of the crystals). The bars do not belong to the radius axis: they
+   stand at the right, one pair for each age of the ice (0.05, 0.5 and 1 s). Orange: the right-lobe line. Gray: the
+   left-lobe line. A bar that reaches the bottom includes zero. Crystals in a trail seconds old are 0.5-5 um, where the
+   black line is lowest, so a young trail in front of the glare can halve the signal.*
 9. **No contrail can form at the Gimbal far target.** At its height (about
    6.1 km) the air is 12.0-20.7 K too
    warm for a contrail even in saturated air (propulsion efficiency 0.4), over every site, evening and hour tested.
@@ -296,7 +374,7 @@ changed. The changes, with the numbers before and after, are in `docs/review/cod
 | `tools/` | General tools: `SlantPathMwir.py` (line-by-line infrared transmission on curved-Earth paths), `Era5RdaSubset.py` (ERA5 from NCAR RDA, no login), `MieSpheres.py` (Mie extinction), `ReportNumberAudit.py` (typed numbers that no result holds) |
 | `data/` | The inputs, or the scripts that fetch them |
 | `results/` | The results (JSON and CSV); `summary.json` holds every result number of the texts |
-| `figures/` | The figures |
+| `figures/` | The figures (each is also shown in this file, beside the short answer that it supports) |
 | `docs/Details.md` | The method, every table, the limits |
 | `docs/review/` | The briefs, the critiques and the responses of the reviews |
 | `docs/posts/` | The archived text of the posts that the claims table quotes |

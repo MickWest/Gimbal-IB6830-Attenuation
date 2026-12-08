@@ -1,5 +1,10 @@
 # Changes
 
+## Draft 2, figures in the text (not published)
+
+- The nine figures are now shown in `README.md`, each beside the short answer that it supports and with a caption,
+  and in `docs/Details.md` below the table that it belongs to. No figure, result or number changed.
+
 ## Draft 2 (not published)
 
 - Review round 3 by Codex: 22 findings, 20 accepted and 2 partly accepted; see

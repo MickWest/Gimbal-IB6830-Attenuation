@@ -17,8 +17,8 @@
   {
    "path": "CHANGES.md",
    "source": "work/attenuation/public_src/CHANGES.md",
-   "source_sha256": "8b8a6bb44a32ae1b21845dc9b822100f2449d271c5bdbfb48e1db3844f3aaed5",
-   "sha256": "8b8a6bb44a32ae1b21845dc9b822100f2449d271c5bdbfb48e1db3844f3aaed5"
+   "source_sha256": "46e6e92bf3162124f67e4bb747ea1c5c37518e60367b4fca9c8bf2209cdc2d36",
+   "sha256": "46e6e92bf3162124f67e4bb747ea1c5c37518e60367b4fca9c8bf2209cdc2d36"
   },
   {
    "path": ".gitignore",
@@ -203,8 +203,8 @@
   {
    "path": "docs/Details.md",
    "source": "work/attenuation/NOTES.md",
-   "source_sha256": "9af7469ebbc1876caeff5aa713d1506a138c1cf4bda3c45753bc56bc411dc85f",
-   "sha256": "df427852476b4b28561864051e65befae66f73d72d6ef6608ce336210415ca31"
+   "source_sha256": "47dce16536bff756ccc8dc70e0649dc41dd58f0797449f951db0639817f99bb7",
+   "sha256": "d31fc61512d2c85d23e9799edfc15a3fdd971cd0cf815ef63016150a30d538f9"
   },
   {
    "path": "docs/review/Responses_r1.md",
@@ -1295,7 +1295,7 @@
   {
    "path": "README.md",
    "source": "public_src/README.template.md + results/summary.json",
-   "sha256": "5ad52588911c27a28f9c1f5a9b7fcda69d151652e1bdef55bcce099d8bb40a57"
+   "sha256": "e60b1b4a3a26cba6dd74e6c2200f71fab7fa1a47106a5b214a2f1e0817d59e57"
   }
  ]
 }

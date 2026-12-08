@@ -119,6 +119,10 @@ Table 2. Gimbal at 01 UTC, bearing 261 deg (the start of the video). Bearing 322
 | 21 Jan | C150 | 1.1 / 0.633 | 4.4 / 0.503 | 8.8 / 0.417 | 0.470 | 1.00 / 1.00 |
 <!-- /table -->
 
+![Lines of sight and the water vapor along them](../figures/Fig1_Paths.png)
+
+*The lines of sight on a curved Earth and the water vapor added up along each (IB6830 frames 11000 and 17350; the Gimbal line at site J200 on the 21 January evening, with the near, middle and far targets on it).*
+
 Table 3. Every group of lines, clear sky, 750 K.
 
 <!-- table:sweeps -->
@@ -133,6 +137,10 @@ Table 3. Every group of lines, clear sky, 750 K.
 | near, 01 UTC | 16 | 0.4-2.9 | 0.671-0.710 | 0.621-0.640 |
 | IB6830 frames 10450-17600 | 6 | 73.5-96.2 | 0.153-0.186 | 0.127-0.157 |
 <!-- /table -->
+
+![Clear-sky transmission against slant range in the ATFLIR band](../figures/Fig2_TransmissionRange.png)
+
+*Clear-sky transmission against slant range in the ATFLIR band: Gimbal lines looking down or level on both evenings, and the real IB6830 lines.*
 
 Table 4. Received signal per unit intensity, Gimbal far against IB6830, in one band; the glare size factor for three
 values of the assumed slope n (same source, aspect and camera).
@@ -150,6 +158,10 @@ values of the assumed slope n (same source, aspect and camera).
 | 21 Jan far / IB6830 17350 | ATFLIR | 25.1 | 7.83 | 3.21 | 8.6 | 5.0 | 2.9 |
 <!-- /table -->
 
+![Received signal per unit intensity against slant range](../figures/Fig4_Irradiance.png)
+
+*Transmission / range squared against slant range: the fall along a line of constant transmission is the range part, the distance below the line of full transmission is the air part.*
+
 Table 5. Which gases take the signal (each column keeps only the named absorbers).
 
 <!-- table:absorbers -->
@@ -160,6 +172,10 @@ Table 5. Which gases take the signal (each column keeps only the named absorbers
 | Gimbal far, 21 Jan, J200 | 0.456 | 0.862 | 0.565 | 0.798 | 0.622 | 1.24 |
 | Gimbal far, 20 Jan, J200 | 0.445 | 0.848 | 0.563 | 0.794 | 0.622 | 1.27 |
 <!-- /table -->
+
+![Spectral transmission, IB6830 frame 11000 and the Gimbal far line](../figures/Fig3_Spectra.png)
+
+*Spectral transmission of IB6830 frame 11000 and the Gimbal far line (21 January), with water vapor alone in gray.*
 
 Table 6. Each line through the air of another place or day (one column used along the whole line).
 
@@ -228,6 +244,10 @@ Crystals in a trail seconds old are 0.5-5 um.
 | IB6830 frame 17350 | ATFLIR | 3.87 | 1.38 | 0.84 | 0.90 | 1.45 | 3.55 | 11.71 | 24.13 |
 <!-- /table -->
 
+![Ice that the trails can put on each lobe's line, against the ice that halves the signal](../figures/Fig7_Trail.png)
+
+*The ice that the two IB6830 trails can put on each lobe's line (bars, by age of the ice; they do not belong to the radius axis) against the ice that halves the signal (line, by effective radius).*
+
 Table 11. Glare sizes at half height. IB6830 1200 is at 135 mm; 8500 is off-axis; 15400 and 17350 have a trail
 attached, and 17600 has a trail (Z-15r2). The IB6830 length is the long side of the hand box (the two lobes lie on one
 image row, so the box is the length there); the Gimbal glare is tilted, so its length is the largest caliper length
@@ -248,6 +268,18 @@ image row, so the box is the length there); the Gimbal glare is tilted, so its l
 | Gimbal black-hot, far (32 NM) | - | 0.236 | 0.377 | 22.3 (16.6-25.5) | 1.64 (1.22-1.87) F/A-18E/F |
 <!-- /table -->
 
+![Glare size against received signal, and glare length at the target against range](../figures/Fig5_Glare.png)
+
+*a: IB6830 glare size against the received signal, with the slope n through the clean pair. b: the half-height length at the target against range, IB6830 and Gimbal (geometry, not optics).*
+
+![IB6830 glare core, trail contact, sky noise and range, frame by frame](../figures/Fig8_GlareTimeline.png)
+
+*The IB6830 glare frame by frame: the height of the clipped core, the trail contact, the sky noise and the range (`scripts/ib6830_core.py`).*
+
+![Hand lobe marks against the clipped lobes](../figures/Fig9_LobeMarks.png)
+
+*The hand lobe marks of `Measurements.json` (red rings) against the clipped lobes (blue crosses) (`scripts/ib6830_lobe_marks.py`).*
+
 Table 12. Line-of-sight climatology, ERA5 3-D boxes, clear sky.
 
 <!-- table:climatology -->
@@ -259,9 +291,13 @@ Table 12. Line-of-sight climatology, ERA5 3-D boxes, clear sky.
 | Gimbal far b322 | 250 | 13.0 (3.5-43.6) | 0.338-0.542 | 0.323-0.455 | 2015-01-21 01 UTC: 0.399 (percentile 42); 2015-01-22 01 UTC: 0.409 (percentile 52); 2015-01-25 02 UTC: 0.432 (percentile 86) |
 <!-- /table -->
 
+![Band transmission of the same lines through the air of other days](../figures/Fig6_Climatology.png)
+
+*The same lines through the air of other days of the event months, with the event days as black diamonds.*
+
 ## Figures
 
-`figures/Fig1_Paths.png` (the lines and the water along them), `Fig2_TransmissionRange.png` (transmission against
+Each figure is shown above, below its table, and with a longer caption beside its short answer in `README.md`. The files: `figures/Fig1_Paths.png` (the lines and the water along them), `Fig2_TransmissionRange.png` (transmission against
 range, one band), `Fig3_Spectra.png`, `Fig4_Irradiance.png` (transmission / range^2), `Fig5_Glare.png` (glare size
 against irradiance, and as a length at the target), `Fig6_Climatology.png`, `Fig7_Trail.png` (the trail's ice against
 the ice that halves the signal), `Fig8_GlareTimeline.png` (the IB6830 glare core frame by frame, with the trail
