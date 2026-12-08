@@ -20,8 +20,8 @@ def main():
          f"the URL, fetch time, size and SHA-256 of each of the {len(files)} files; this page groups them. "
          "`python3 -I scripts/inputs.py check` checks the files on disk against it, and "
          "`python3 -I scripts/inputs.py fetch` downloads them again.", "",
-         "## Data sources and licences", ""]
-    for k, v in man["licences"].items():
+         "## Data sources and licenses", ""]
+    for k, v in man["licenses"].items():
         L.append(f"- **{k}**: {v}")
     L += ["", "## ERA5 subsets (NCAR RDA ds633.0, OPeNDAP ASCII, no login)", "",
           "| Folder | Files | MB | Fetched (UTC) | What |", "|---|---:|---:|---|---|"]

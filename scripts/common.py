@@ -240,7 +240,7 @@ def feret_corners(xs, ys):
     """The largest caliper (Feret) length of a set of pixels taken as unit squares: the distance between the two
     farthest pixel corners. Returns (length in px, its direction in degrees, 0-180, image x right and y down).
     Every glare measure of this work uses it (Codex review B4: before 2026-12-07 the Gimbal measures used the
-    farthest pixel centres plus one pixel, which is shorter along a diagonal)."""
+    farthest pixel centers plus one pixel, which is shorter along a diagonal)."""
     from scipy.spatial import ConvexHull
     xs, ys = np.asarray(xs, float), np.asarray(ys, float)
     pts = np.concatenate([np.stack([xs + dx, ys + dy], 1) for dx in (-.5, .5) for dy in (-.5, .5)])

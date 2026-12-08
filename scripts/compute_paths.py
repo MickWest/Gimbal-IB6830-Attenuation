@@ -72,7 +72,7 @@ def saturate_tail(st, last_m, over="ice"):
     return s
 
 
-def summarise(name, group, when, a, b, st, xs, xs5, extra=None, sens=False, keep=None):
+def summarize(name, group, when, a, b, st, xs, xs5, extra=None, sens=False, keep=None):
     parts = sp.transmission(st, xs)
     bands = sp.band_table(xs.nu, parts)
     row = dict(name=name, group=group, utc=when.isoformat() if when else "", a_lat=a[0], a_lon=a[1], a_h_m=a[2],
@@ -122,7 +122,7 @@ def main():
         st = sp.path_state(chile, when, cam, tgt)
         d = st["range_m"] - ref[f]["geometry"]["range_m"]   # the change of range from the Mode C conversion (W-15r2)
         stk = sp.path_state(chile, when, cam, tgt, k=0.13)
-        r = summarise(f"IB6830_ref_f{f}", "IB6830_ref", when, cam, tgt, st, xs, xs5,
+        r = summarize(f"IB6830_ref_f{f}", "IB6830_ref", when, cam, tgt, st, xs, xs5,
                       extra=dict(frame=f, focal_mm=ref[f]["focal_readout_mm"], range_check_m=d), sens=True, keep=keep)
         r["sens"]["refraction_k0.13"] = sp.band_table(xs.nu, sp.transmission(stk, xs), T_srcs=(750,))
         r["sens"]["refraction_k0.13_water_mm"] = stk["water_mm"]
@@ -133,7 +133,7 @@ def main():
         for f in range(max(lo, 1200), hi + 1, 150):
             when, cam, tgt = geo.ends(f)
             st = sp.path_state(chile, when, cam, tgt)
-            rows.append(summarise(f"IB6830_series_f{f}", "IB6830_series", when, cam, tgt, st, xs, xs5, extra=dict(frame=f)))
+            rows.append(summarize(f"IB6830_series_f{f}", "IB6830_series", when, cam, tgt, st, xs, xs5, extra=dict(frame=f)))
 
     # --- Gimbal
     p_cam = isa_pressure_hpa(GIMBAL_PRESSURE_ALT_FT)
@@ -153,7 +153,7 @@ def main():
                     cam, tgt = gimbal_path(site, t0, brg, GIMBAL_EL_DEG, rng)
                     st = sp.path_state(gim, t0, cam, tgt)
                     sens = site == "J200" and bname == "b261"
-                    r = summarise(f"G_hyp_{ev}_{site}_{bname}_{hyp}", "G_hyp", t0, cam, tgt, st, xs, xs5,
+                    r = summarize(f"G_hyp_{ev}_{site}_{bname}_{hyp}", "G_hyp", t0, cam, tgt, st, xs, xs5,
                                   extra=dict(evening=ev, site=site, bearing_deg=brg, el_deg=GIMBAL_EL_DEG, range_nm=rng,
                                              hypothesis=hyp, camera_pressure_hpa=p_cam), sens=sens, keep=keep)
                     if sens:
@@ -165,22 +165,22 @@ def main():
         for rng in range(1, 121):
             cam, tgt = gimbal_path("J200", t0, bearings["b261"], GIMBAL_EL_DEG, rng)
             st = sp.path_state(gim, t0, cam, tgt)
-            rows.append(summarise(f"G_sweep_el_{ev}_{rng}nm", "G_sweep_el", t0, cam, tgt, st, xs, xs5,
+            rows.append(summarize(f"G_sweep_el_{ev}_{rng}nm", "G_sweep_el", t0, cam, tgt, st, xs, xs5,
                                   extra=dict(evening=ev, range_nm=rng)))
             tgt_l = sp.point_at(cam, bearings["b261"], 0.0, rng * NM)
             st = sp.path_state(gim, t0, cam, tgt_l)
-            rows.append(summarise(f"G_sweep_level_{ev}_{rng}nm", "G_sweep_level", t0, cam, tgt_l, st, xs, xs5,
+            rows.append(summarize(f"G_sweep_level_{ev}_{rng}nm", "G_sweep_level", t0, cam, tgt_l, st, xs, xs5,
                                   extra=dict(evening=ev, range_nm=rng)))
         for el in (-1.5, -2.5):
             cam, tgt = gimbal_path("J200", t0, bearings["b261"], el, GIMBAL_RANGES_NM["far"])
             st = sp.path_state(gim, t0, cam, tgt)
-            rows.append(summarise(f"G_el_{ev}_{el}", "G_el", t0, cam, tgt, st, xs, xs5, extra=dict(evening=ev, el_deg=el)))
+            rows.append(summarize(f"G_el_{ev}_{el}", "G_el", t0, cam, tgt, st, xs, xs5, extra=dict(evening=ev, el_deg=el)))
     for tname, when in gimbal_time_sweep().items():
         for site in GIMBAL_SITES:
             for hyp in ("near", "far"):
                 cam, tgt = gimbal_path(site, when, bearings["b261"], GIMBAL_EL_DEG, GIMBAL_RANGES_NM[hyp])
                 st = sp.path_state(gim, when, cam, tgt)
-                rows.append(summarise(f"G_time_{site}_{tname}_{hyp}", "G_time", when, cam, tgt, st, xs, xs5,
+                rows.append(summarize(f"G_time_{site}_{tname}_{hyp}", "G_time", when, cam, tgt, st, xs, xs5,
                                       extra=dict(time=tname, evening=tname[:3], site=site, hypothesis=hyp)))
     brg_times = {"E20_21Z": datetime.datetime(2015, 1, 20, 21, tzinfo=UTC), "E20_01Z": GIMBAL_EVENINGS["E20"],
                  "E21_01Z": GIMBAL_EVENINGS["E21"]}
@@ -189,12 +189,12 @@ def main():
             for brg in GIMBAL_BEARINGS_SWEEP:
                 cam, tgt = gimbal_path(site, when, brg, GIMBAL_EL_DEG, GIMBAL_RANGES_NM["far"])
                 st = sp.path_state(gim, when, cam, tgt)
-                rows.append(summarise(f"G_brg_{tname}_{site}_{brg:03d}", "G_brg", when, cam, tgt, st, xs, xs5,
+                rows.append(summarize(f"G_brg_{tname}_{site}_{brg:03d}", "G_brg", when, cam, tgt, st, xs, xs5,
                                       extra=dict(time=tname, site=site, bearing_deg=brg, hypothesis="far")))
     for site in GIMBAL_SITES:                                    # the paper's date, as a sensitivity
         cam, tgt = gimbal_path(site, GIMBAL_PAPER_TIME, bearings["b261"], GIMBAL_EL_DEG, GIMBAL_RANGES_NM["far"])
         st = sp.path_state(gim, GIMBAL_PAPER_TIME, cam, tgt)
-        rows.append(summarise(f"G_paper_{site}_far", "G_paper", GIMBAL_PAPER_TIME, cam, tgt, st, xs, xs5,
+        rows.append(summarize(f"G_paper_{site}_far", "G_paper", GIMBAL_PAPER_TIME, cam, tgt, st, xs, xs5,
                               extra=dict(site=site, hypothesis="far")))
 
     # --- swap tests: each geometry through the other day's air (one column used everywhere)
@@ -208,27 +208,27 @@ def main():
         when, cam, tgt = geo.ends(f)
         for cname in cols:
             st = sp.path_state(cols[cname], when, cam, tgt)
-            rows.append(summarise(f"swap_IBf{f}_in_{cname}", "swap", when, cam, tgt, st, xs, xs5,
+            rows.append(summarize(f"swap_IBf{f}_in_{cname}", "swap", when, cam, tgt, st, xs, xs5,
                                   extra=dict(frame=f, column=cname), keep=keep))
     for ev, t0 in GIMBAL_EVENINGS.items():
         for hyp in ("near", "middle", "far"):
             cam, tgt = gimbal_path("J200", t0, bearings["b261"], GIMBAL_EL_DEG, GIMBAL_RANGES_NM[hyp])
             for cname in ("IB_camera", "IB_inland", f"G_{ev}_J200"):
                 st = sp.path_state(cols[cname], t0, cam, tgt)
-                rows.append(summarise(f"swap_G{ev}{hyp}_in_{cname}", "swap", t0, cam, tgt, st, xs, xs5,
+                rows.append(summarize(f"swap_G{ev}{hyp}_in_{cname}", "swap", t0, cam, tgt, st, xs, xs5,
                                       extra=dict(evening=ev, hypothesis=hyp, column=cname), keep=keep))
 
     # --- a humid patch at the aircraft: the last X km of the path saturated
     for f in (15400, 17350):
         when, cam, tgt = geo.ends(f)
         st = sp.path_state(chile, when, cam, tgt, n=3001)
-        base = summarise(f"patch_f{f}_none", "patch", when, cam, tgt, st, xs, xs5, extra=dict(frame=f, last_km=0, over=""))
+        base = summarize(f"patch_f{f}_none", "patch", when, cam, tgt, st, xs, xs5, extra=dict(frame=f, last_km=0, over=""))
         rows.append(base)
         for over in ("ice", "water"):
             for km in (1, 3, 10, 30):
                 s2 = saturate_tail(st, km * 1000.0, over)
                 assert abs(s2["saturated_m"] - km * 1000.0) < 1e-6, (f, over, km, s2["saturated_m"])
-                rows.append(summarise(f"patch_f{f}_{over}_{km}km", "patch", when, cam, tgt, s2, xs, xs5,
+                rows.append(summarize(f"patch_f{f}_{over}_{km}km", "patch", when, cam, tgt, s2, xs, xs5,
                                       extra=dict(frame=f, last_km=km, over=over, saturated_m=s2["saturated_m"])))
 
     rec = run_record([TABLE, TABLE5, MTCKD, os.path.join(CIA, "N2-air_2018.cia"), os.path.join(CIA, "N2-H2O_2018.cia")] + [os.path.join(DATA, "geometry", n) for n in sorted(os.listdir(os.path.join(DATA, "geometry")))

@@ -33,7 +33,7 @@ EXCEPTIONS (not covered by the MIT License)
    data/igra/ (extracted from NOAA IGRA v2, a U.S. government work).
 
 4. Inputs that scripts/inputs.py fetches are not in this repository and keep their own terms, listed in
-   PROVENANCE.md: ERA5 (Copernicus Climate Change Service licence), HITRAN (HITRANonline terms), MT_CKD (AER,
+   PROVENANCE.md: ERA5 (Copernicus Climate Change Service license), HITRAN (HITRANonline terms), MT_CKD (AER,
    BSD-3-Clause), IGRA v2 (NOAA). The results contain modified Copernicus Climate Change Service information (2026);
    neither the European Commission nor ECMWF is responsible for any use of it.
 

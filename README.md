@@ -424,7 +424,7 @@ Fig 7 and Tables 9 and 9b). No reviewer has read that work yet. The changes are 
 | Path | Holds |
 |---|---|
 | `README.md` | This text |
-| `PROVENANCE.md` | Every input: source, licence, fetch time, SHA-256 |
+| `PROVENANCE.md` | Every input: source, license, fetch time, SHA-256 |
 | `replicate.sh` | One script that runs everything |
 | `scripts/` | The analysis (Python) |
 | `tools/` | General tools: `SlantPathMwir.py` (line-by-line infrared transmission on curved-Earth paths), `Era5RdaSubset.py` (ERA5 from NCAR RDA, no login), `MieSpheres.py` (Mie extinction), `ReportNumberAudit.py` (typed numbers that no result holds), `MultiSourceGlareFit.py` (a clipped glare as several sources at known places with one shared blur) |

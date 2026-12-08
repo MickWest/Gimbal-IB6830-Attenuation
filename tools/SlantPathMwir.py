@@ -10,7 +10,7 @@ Import it from a case script for many paths (it has a main guard): `chord`, `Era
 `ProfileAtmosphere`, `path_state`, `CrossSections`, `transmission`. `Era5Atmosphere.field_along` samples another
 ERA5 field (cloud cover cc, cloud liquid clwc, cloud ice ciwc) at the path samples.
 
-GEOMETRY. The path is the straight line between two points in WGS84 Earth-centred coordinates, so the
+GEOMETRY. The path is the straight line between two points in WGS84 Earth-centered coordinates, so the
 Earth's curvature is exact: a level line of sight leaves the ground. Heights are above mean sea level
 (the geoid height N shifts both ends and every sample alike, so it drops out). With --k > 0 the ray is
 the refracted ray between the same two ends: it is raised by k s (L - s) / (2 R) (k = 0.13 is the
@@ -26,7 +26,7 @@ of rho_v along the path; air mass likewise. Saturation over ice and water: Murph
 
 ABSORPTION. HITRAN lines of H2O, CO2, N2O, CO and CH4 (fetched by the case; .par format). Each line is a
 Lorentz profile to 25 cm-1 on a 0.1 cm-1 grid, interpolated linearly onto the 0.005 cm-1 grid; within
-1 cm-1 of the centre the Voigt profile replaces it on the fine grid. (Before 2026-12-07 the coarse wing was
+1 cm-1 of the center the Voigt profile replaces it on the fine grid. (Before 2026-12-07 the coarse wing was
 set to zero inside 1 cm-1, and the interpolation across that edge counted some wing twice and left some
 out: at most 1e-4 of a band transmission in the Gimbal attenuation work.) H2O
 lines have the 25 cm-1 value subtracted, as the MT_CKD convention needs, and the MT_CKD 4.3 water
@@ -369,7 +369,7 @@ def cross_section(L, p_hpa, T, qtab, nu0, nfine, df=0.005, dc=0.1, near=1.0, cut
     for c0 in range(0, v0.size, chunk):
         sl = slice(c0, c0 + chunk)
         Sl, gLl, pedl, v0l = S[sl][:, None], gL[sl][:, None], ped[sl][:, None], v0[sl][:, None]
-        # the wing: the Lorentz profile at every coarse node within the cut, the centre too
+        # the wing: the Lorentz profile at every coarse node within the cut, the center too
         mc = np.rint((v0[sl] - nu0) / dc).astype(int)
         gc = mc[:, None] + offs_c[None, :]
         dc_nu = nu0 + gc * dc - v0l
@@ -611,7 +611,7 @@ def selftest():
     print(f"one-line integral {integ:.5e}, expected {expect:.5e}, ratio {integ / expect:.5f}")
     ok &= abs(integ / expect - 1) < 0.005
     # the edge of the core: one line at three places against the coarse grid, against the Voigt profile on the
-    # fine grid to the cut (near = cut); 0.5-3 cm-1 from the centre within the coarse interpolation error
+    # fine grid to the cut (near = cut); 0.5-3 cm-1 from the center within the coarse interpolation error
     worst = 0.0
     for c in (2500.0, 2500.05, 2500.023):
         Lc = dict(L, nu=np.array([c]))

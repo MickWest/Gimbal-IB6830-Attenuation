@@ -13,7 +13,7 @@ Run from the case root after gimbal_blob.py:
 The image is in the case's archive of the posts (source/attenuation/x-mvonren-20261206/capture_visibility/media/).
 Writes results/marik_figure.json.
 
-Fixed choices, read from the picture once: the icon box (x 786-1158, y 531-669; the blob centre under it is filled
+Fixed choices, read from the picture once: the icon box (x 786-1158, y 531-669; the blob center under it is filled
 with the median of the rows just above and below the box), and the inset at the lower right (x >= 1445, y >= 655),
 which is set to zero. The script stops if the image size or the icon's wing row differs from these.
 """
@@ -38,7 +38,7 @@ FOV_DEG, FRAME_PX = 0.35, 428
 
 def feret(mask, seed):
     """The Feret length of the region that holds the seed: the distance between its two farthest pixel corners, the
-    measure of the frames (common.feret_corners; before 2026-12-07 the farthest pixel centres plus one pixel)."""
+    measure of the frames (common.feret_corners; before 2026-12-07 the farthest pixel centers plus one pixel)."""
     lab, _ = ndimage.label(mask)
     k = lab[seed]
     ys, xs = np.nonzero(lab == k)

@@ -90,7 +90,7 @@ def measure(g, focal, last, white=False):
     hy, hx = np.nonzero(head)
     colh = head.sum(0)
     xr, ym = hx.max(), int(round(hy.mean()))
-    # sky: an annulus 50-110 px from the core centre, without the trail sector (to the right, within 30 deg)
+    # sky: an annulus 50-110 px from the core center, without the trail sector (to the right, within 30 deg)
     yy, xx = np.indices(sub.shape)
     r = np.hypot(xx - hx.mean(), yy - hy.mean())
     ang = np.degrees(np.arctan2(-(yy - hy.mean()), xx - hx.mean()))

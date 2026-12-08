@@ -45,8 +45,8 @@ CIA_URL = "https://hitran.org/data/CIA/main/{name}"
 RII_COMMIT = "37773dce8128ccabcd9d5108d9958d6041244661"
 RII_URL = f"https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/{RII_COMMIT}/database/data/main/H2O/nk/{{name}}"
 
-LICENCES = {
-    "era5": "ERA5 (Hersbach et al. 2020, doi:10.24381/cds.bd0915c6), Copernicus Climate Change Service licence; "
+LICENSES = {
+    "era5": "ERA5 (Hersbach et al. 2020, doi:10.24381/cds.bd0915c6), Copernicus Climate Change Service license; "
             "subset from NCAR RDA ds633.0 (doi:10.5065/BH6N-5N20)",
     "hitran": "HITRAN2020 (Gordon et al. 2022, doi:10.1016/j.jqsrt.2021.107949), HITRANonline terms",
     "mtckd": "MT_CKD 4.3 (Mlawer et al. 2023, doi:10.1016/j.jqsrt.2023.108645), AER, BSD-3-Clause",
@@ -203,7 +203,7 @@ def build():
         p = os.path.join(DATA, f)
         if os.path.exists(p):
             out.append(entry(p, "derived", rebuilt=True, note=cmd))
-    man = dict(made_utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), licences=LICENCES,
+    man = dict(made_utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), licenses=LICENSES,
                manual_inputs=[
                    dict(name="2 - GIMBAL.wmv", sha256="78a347be1bd12e28b26ca435d7bd30f4c746e20b34586d3ff1bd074a62e386cd",
                         source="U.S. Navy release of 2020-04-27 (NAVAIR FOIA reading room, https://www.navair.navy.mil/foia/documents)",

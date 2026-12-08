@@ -2,9 +2,9 @@
 
 Made by `scripts/provenance.py` from `inputs_manifest.json` (written 2026-12-08T03:03:08+00:00). The manifest has the URL, fetch time, size and SHA-256 of each of the 1685 files; this page groups them. `python3 -I scripts/inputs.py check` checks the files on disk against it, and `python3 -I scripts/inputs.py fetch` downloads them again.
 
-## Data sources and licences
+## Data sources and licenses
 
-- **era5**: ERA5 (Hersbach et al. 2020, doi:10.24381/cds.bd0915c6), Copernicus Climate Change Service licence; subset from NCAR RDA ds633.0 (doi:10.5065/BH6N-5N20)
+- **era5**: ERA5 (Hersbach et al. 2020, doi:10.24381/cds.bd0915c6), Copernicus Climate Change Service license; subset from NCAR RDA ds633.0 (doi:10.5065/BH6N-5N20)
 - **hitran**: HITRAN2020 (Gordon et al. 2022, doi:10.1016/j.jqsrt.2021.107949), HITRANonline terms
 - **mtckd**: MT_CKD 4.3 (Mlawer et al. 2023, doi:10.1016/j.jqsrt.2023.108645), AER, BSD-3-Clause
 - **igra**: IGRA v2 (Durre et al. 2016, doi:10.7289/V5X63K0Q), NOAA NCEI, public domain

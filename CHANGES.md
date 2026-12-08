@@ -12,6 +12,8 @@
     engines. Short answer 8, Fig 7 (redrawn), Table 9 and the new Table 9b. The conclusion of short answer 8 does not
     change: a young trail can halve a lobe, but only while it is in front of the glare.
 - `PROVENANCE.md` names the published values in the code (engine stations, dilution law).
+- US spelling in the text, the code and `tools/SlantPathMwir.py` (license, center, `summarize`). Quotes, names and
+  the review records keep their own spelling. A full run again gave the same summary, byte for byte.
 
 ## Draft 2, figures in the text (not published)
 

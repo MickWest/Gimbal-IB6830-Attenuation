@@ -10,14 +10,14 @@ copy) give a comparison run with --name gimbal_blob_caseframes. Writes results/<
 Levels: each size is measured at 50 % (half height) and at 10 % of the peak contrast. For each level: the
 area-equivalent diameter, the major and minor axes from the second moments (of the region's own pixels, divided by
 n), the largest extent (Feret length: the distance between the two farthest pixel corners, as for IB6830; before
-2026-12-07 the two farthest pixel centres plus one pixel, Codex review B4) and the long side of the axis-aligned box
+2026-12-07 the two farthest pixel centers plus one pixel, Codex review B4) and the long side of the axis-aligned box
 (the measure of the IB6830 "whole_half_height_bbox_px"). The display level history is kept for each frame, because a
 half-height size moves with the display level: the polarity change near frame 375 changes the display, not the source.
 "background" and "peak_contrast" are in target-positive units c (c = g in white-hot, 255 - g in black-hot);
 "background_raw" and "core_extreme_raw" are the raw display codes (the hottest pixel is the maximum code in
 white-hot and the minimum in black-hot; before 2026-12-07 the black-hot values were given in c, Codex review B5).
 
-For each frame: the target is the most extreme connected region near the image centre (the pod tracks it). The
+For each frame: the target is the most extreme connected region near the image center (the pod tracks it). The
 background level is the median of an annulus 40-60 px from the target; the signed contrast is |frame - background|
 in the polarity of the display (white-hot before frame 375, black-hot after: the target is the extreme value). The
 peak contrast is the 90th percentile of the contrast within 4 px of the target (a robust peak: one noisy pixel does
