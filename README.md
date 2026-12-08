@@ -12,7 +12,8 @@ line of sight, with the weather of each day, and what that means for the glare. 
 agents, directed by the author. Claude (Anthropic's AI) wrote the code, ran it and wrote the texts. Three AI reviewers
 (also Claude) checked it in two rounds: an atmospheric physicist, and two "proxy" reviewers that argue from the public
 positions of Marik von Rennenkampff and of a second critic of the author's Gimbal analysis. A proxy reviewer is not the
-person. No person outside the work has checked it. Details: [Status](#status-who-made-this-and-who-checked-it).
+person. In a third round Codex (OpenAI's AI) reviewed the code and the claims of draft 1. No person outside the work
+has checked it. Details: [Status](#status-who-made-this-and-who-checked-it).
 
 ## In five sentences
 
@@ -22,13 +23,15 @@ person. No person outside the work has checked it. Details: [Status](#status-who
    at 1.4 km and looked up through the lower air, and the Gimbal camera was at
    7.9 km and looked down into dry air.
 2. So, in clear sky, the IB6830 lines passed 0.153-0.186 of the signal of a hot gray source in the
-   3-5 um band of its camera, and the far Gimbal lines 0.386-0.501 in the same band.
+   3-5 um band of its camera (frames 10450-17600; at most 0.234 in any of the twelve
+   reference frames, from frame 1200), and the far Gimbal lines 0.386-0.501 in the same band.
 3. The air of the IB6830 day was dry in relative terms (11.5 % relative humidity at the camera) but not in absolute
    terms: 30 % of the Earth's area had less
    water in its column at that hour.
-4. More vapor would not hide IB6830: twice the vapor leaves
+4. More vapor would lower the IB6830 signal by a limited factor: twice the vapor leaves
    0.77 of the signal, and the air of the Gimbal
-   evening of 20 January leaves 0.57; a cloud or a persistent
+   evening of 20 January leaves 0.57 (this work has no
+   detection threshold for the camera, so it does not say at what signal the glare would vanish); a cloud or a persistent
    trail on the line is a different question: the core of the IB6830 glare halves at 14:00, and its cause (ice or humid
    air on the line, or a gain change of the camera) is open.
 5. The air does not make IB6830 the easier case for a visible glare; this does not show what the Gimbal object is,
@@ -57,15 +60,19 @@ at the altitude on the display, 25,010 ft, and looks down 2.01 degrees. Three ra
 ## Short answer
 
 All numbers here are calculated, for clear sky and a 750 K gray-body source, unless a sentence says otherwise.
-"MX-15" means the 3-5 um band of the IB6830 camera, "ATFLIR" the 3.7-5 um band of the Gimbal camera. Every number in
-this file comes from `results/summary.json` (the build fills it in).
+"MX-15" means the 3-5 um band of the IB6830 camera, "ATFLIR" the 3.7-5 um band of the Gimbal camera. Every result
+number in this file comes from `results/summary.json` (the build fills it in); dates, times, frame and post numbers,
+package versions and run times do not.
 
 1. **The IB6830 lines of sight held more water vapor than any Gimbal line tested.** IB6830, frames 10450-17600
    (122-168 km): 73.5-96.2 mm of precipitable water along the path.
-   Gimbal, far target (32 nautical miles, 59 km slant), four sites, eight
-   bearings, 21-03 UTC, both evenings: 4.0-37.1 mm.
-2. **So, in clear sky, every IB6830 line passed less of the signal than every Gimbal line, in each band.** IB6830
-   0.153-0.186 (MX-15) or 0.126-0.157 (ATFLIR); Gimbal far
+   Gimbal, far target (32 nautical miles, 59 km slant), four sites, 21-03 UTC,
+   both evenings (56 lines): 4.0-37.1 mm; eight bearings at
+   sites J200 and J300 (48 lines): 10.2-36.7 mm.
+2. **So, in clear sky, every IB6830 line passed less of the signal than every Gimbal line, in each band.** IB6830,
+   frames 10450-17600: 0.153-0.186 (MX-15) or 0.127-0.157 (ATFLIR); all twelve
+   reference frames, from frame 1200 at 70 km: at most 0.234 or
+   0.204; Gimbal far
    0.386-0.501 or 0.361-0.434; Gimbal near (6 nautical
    miles) 0.671-0.710 or 0.621-0.640. The ERA5 weather model puts
    thick cloud on some Gimbal lines of 20 January: no clear line at site J200 at 21-22 UTC or at site J300 at 21-00 UTC.
@@ -99,15 +106,16 @@ this file comes from `results/summary.json` (the build fills it in).
    n = 1.83, and one pixel of measurement error moves it to
    1.4-2.7. These factors are for the same source,
    aspect and camera; the Gimbal source and its aspect are not known, and they can cancel the factor.
-6. **More water vapor would not remove IB6830.** Twice the vapor on the IB6830 lines leaves
+6. **More water vapor would lower the IB6830 signal by a limited factor.** Twice the vapor on the IB6830 lines leaves
    0.77 (frame 11000) and
    0.75 (frame 17350) of the signal; five times leaves
    0.46 and
-   0.41. Through the air column of the 20 January
+   0.42. Through the air column of the 20 January
    evening at site J200 (267.6 mm on the same line):
    0.57. At 675 and 1012 mm focal length the brighter lobe of
    the IB6830 glare was clipped at the display (54-100 % of its core
-   pixels), so a smaller signal need not make a smaller picture. A persistent trail or cirrus on the line is not tested
+   pixels), so a smaller signal need not make a smaller picture. This work has no detection threshold for the camera,
+   so it does not say at what signal the glare would vanish. A persistent trail or cirrus on the line is not tested
    by these numbers.
 7. **In column terms the IB6830 air was dry but not extreme; in relative terms it was very dry.** Total column water at
    the IB6830 camera point: 11.0 mm at 17 UTC.
@@ -154,10 +162,13 @@ this file comes from `results/summary.json` (the build fills it in).
    89 px at frame 15400; 43 and
    59 px at frame 17350; `figures/Fig9_LobeMarks.png`).
 
-   Water vapor cannot halve the core: making the last 30 km of the line saturated changes the transmission by
-   1.3 %. The trail itself shows that the air at the aircraft was
-   at ice saturation, which ERA5 does not have (ice saturation 0.78 at frame
-   15400 and 0.66 at frame 17350). At its own specific humidity the ERA5 air needs
+   Water vapor changes the signal by a few percent only: making the last 30 km of the line saturated with respect to
+   water changes the MX-15 transmission by 2.5 % at frame 15400
+   and 1.3 % at frame 17350. These are changes of the
+   transmission; the height of a clipped core is not modeled. The trail itself shows that the air at the aircraft was
+   colder or wetter than ERA5 gives (ERA5 ice saturation 0.78 at frame 15400 and
+   0.66 at frame 17350). A short-lived trail does not need ice-saturated air; a
+   trail that persists does. At its own specific humidity the ERA5 air needs
    4.7-5.3 K of cooling at
    frame 15400 and 3.7-4.6 K
    at frame 17350 for a contrail (propulsion efficiency 0.4-0.3). So ERA5 is too warm or too dry at the aircraft there.
@@ -182,20 +193,20 @@ SHA-256 of each capture). A post is at `https://x.com/mvonren/status/<number>`. 
 | M1a | "IB6830 was recorded in the driest air on earth" (1742319221533774212, 2024-01-02; also 1757563895198429363, 1742264678976495678) | Not supported | The relative humidity was very low: 11.5 % at the camera, at most 27 % on the line | Column water at the camera 11.0 mm; 30 % of the Earth's area was drier at that hour |
 | M1b | "Some of the driest air on earth" (1831378252268712333) | Partly supported | Drier than most of the Earth at that hour; the Gimbal columns were wetter | Not dry enough to make the path short of water: 73.5-96.2 mm on the lines |
 | M2 | "the air above Chile has the lowest levels of water vapor ... (Think observatories)" (1742026501690970439, 2024-01-02) | Not supported for this line | True of the high Atacama: 6.0 mm in the column at Chajnantor at that hour | The IB6830 camera was 1274 km south of Chajnantor, and its line started at 1.4 km, far below that plateau |
-| M3 | Dry air means minimal attenuation in IB6830 (1742264678976495678; 1733923222977212740) | Not supported | Water does cost IB6830 a factor of 2.1 (MX-15) | Clear-sky transmission IB6830 0.153-0.186, against 0.386-0.501 for every Gimbal far line (MX-15) |
-| M4 | "If the larger air mass had 'normal' humidity, IB6830 would be completely invisible." (1757793359052329071, 2024-02-14) | Not supported for vapor. Ice on the line can do it | More water would lower the signal; a trail or cirrus in front of the glare with 0.74-2.86 g/m2 of ice on the line halves the signal (Mie, crystals 0.5-5 um), and more ice can hide it. That holds for the IB6830 geometry; at the Gimbal far target no contrail can form (short answer 9) | 2 x vapor: 0.77 of the signal; 5 x: 0.46; the 20 January Florida column: 0.57 |
-| M5 | The signature "shrank - by half - as it passed through a humid patch (brief contrail)" (1757813331182956851, 1757591563251916941, 2024-02-14); "The contrail forms only briefly/is not consistent" (1757574450898403364, 2024-02-14) | Partly supported: the halving and the humid air, yes; the trail as the cause, no | The clipped core halves in angle (0.44 times), and the trail shows ice-saturated air at the aircraft, which ERA5 misses (short answer 8) | The core stays small after the trail stops touching the glare, so the trail does not keep it small. Vapor cannot do it. Ice or humid air along the line, or a gain or level change across the EO and 135 mm intervals, can. Not decided |
-| M6 | IB6830 "remained a consistently large blob for 8.5 minutes despite 'several' changes in gain" (1757922327092994472, 2024-02-15) | Partly supported | As a length at the aircraft the glare stayed near 0.8 wingspans | At 675 mm, area-equivalent diameter: 0.647 mrad (frame 1408, 13:52:42), 0.440 mrad (frame 10450) and 0.349 mrad (frame 14200) in angle, 46 % less; 45.6, 53.6 and 50.1 m at the aircraft. These frames cover the 8.5 minutes. The gain changes are not tested |
+| M3 | Dry air means minimal attenuation in IB6830 (1742264678976495678; 1733923222977212740) | Not supported | Water does cost IB6830 a factor of 2.1 (MX-15) | Clear-sky transmission IB6830 0.153-0.186 (frames 10450-17600; at most 0.234 in any reference frame, from frame 1200), against 0.386-0.501 for every Gimbal far line of the hourly sweep (MX-15) |
+| M4 | "If the larger air mass had 'normal' humidity, IB6830 would be completely invisible." (1757793359052329071, 2024-02-14) | Not supported for vapor: it lowers the signal by a limited factor. For ice, open | More water would lower the signal; a trail or cirrus in front of the glare with 0.74-2.86 g/m2 of ice on the line halves the signal (Mie, crystals 0.5-5 um), and more ice lowers it more. This work has no detection threshold for the camera, so it does not say how much ice would hide the glare. That holds for the IB6830 geometry; at the Gimbal far target no contrail can form (short answer 9) | 2 x vapor: 0.77 of the signal; 5 x: 0.46; the 20 January Florida column: 0.57 |
+| M5 | The signature "shrank - by half - as it passed through a humid patch (brief contrail)" (1757813331182956851, 1757591563251916941, 2024-02-14); "The contrail forms only briefly/is not consistent" (1757574450898403364, 2024-02-14) | Partly supported: the halving, and air at the aircraft colder or wetter than ERA5, yes; the trail as the cause, no | The clipped core halves in angle (0.44 times), and the trail shows air at the aircraft colder or wetter than ERA5 gives (short answer 8) | The core stays small after the trail stops touching the glare, so the trail does not keep it small. Water vapor on the line changes the transmission by a few percent (2.5 % and 1.3 % for a saturated last 30 km). Ice or humid air along the line, or a gain or level change across the EO and 135 mm intervals, can be the cause. Not decided |
+| M6 | IB6830 "remained a consistently large blob for 8.5 minutes despite 'several' changes in gain" (1757922327092994472, 2024-02-15) | Partly supported | As a length at the aircraft the glare stayed near 0.8 wingspans | At 675 mm, area-equivalent diameter: 0.647 mrad (frame 1408, 13:52:42), 0.440 mrad (frame 10450) and 0.349 mrad (frame 14200) in angle, 46 % less; 45.6, 53.6 and 50.1 m at the aircraft. These frames span 7 min 9 s (13:52:42 to 13:59:51); the rest of the 8.5 minutes is not measured here. The gain changes are not tested |
 | M7 | "infrared 'glare' shrinks as the heat source ... gets further away. But 'Gimbal' grows" (1823336947462414411, 2024-08-13) | Not tested here | The first part agrees with the IB6830 frames | A half-height size cannot test growth without the history of the display level: it changes by 13.0 % at the polarity change alone |
 | M8 | "FLIR systems do not normally register engine exhaust 30+ miles away" (1757563895198429363); "There's no footage of a tail-on jet at 30 nautical miles because there's nothing to see" (1694760212195148137, 2023-08-24); "ATFLIR doesn't resolve engine exhaust beyond ~20 miles" (2071231448040845586, 2026-06-28) | Not tested (sensor). Not supported as a limit set by the air | Range does cut the signal, and the sensitivity of the ATFLIR at the aircrew's range is not known here | At 32 nautical miles the clear-sky ATFLIR transmission is 0.361-0.434, and the signal per unit intensity is 10.4-26.6 times that of IB6830 frames 11000 and 17350, where the MX-15 showed a clipped glare |
-| M9a | "Exhaust is never many times larger than the plane in IR" (1742319221533774212) | Supported at half height, for both videos | At half height neither glare is many times the plane | IB6830: 1.00-1.13 A340-600 wingspans at 675 and 1012 mm in frames 10450, 11000 and 14200 (no trail; the two lobes lie on one image row, so the box is the length). Gimbal, Navy frames, largest caliper length (Feret) at half height, 0.35 degree field, 32 nautical miles: 18.2-22.0 m, 1.34-1.61 F/A-18E/F wingspans (0.99-1.85 for a field of 0.26-0.40 degree) |
-| M9b | The Gimbal glare is "three-plus times longer than the wingspan of an F/A-18" at 30 nautical miles (1689394719980437504, 2023-08-09) | Not supported on the Navy frames; his figure is at another scale | - | Navy frames, white-hot, Feret, 30 nautical miles, 0.35 degree: 1.25 wingspans at half height and 1.45 at 10 % of the peak. His figure, same measure: 2.81 and 3.61 icon wingspans, which is 2.24 and 2.50 times the frames |
+| M9a | "Exhaust is never many times larger than the plane in IR" (1742319221533774212) | Supported for IB6830 at half height. For Gimbal, only if the object is a fighter at 32 nautical miles (an assumption) | At half height the IB6830 glare is about one A340-600 wingspan. The Gimbal glare is one to two F/A-18E/F wingspans if the object is such a jet at 32 nautical miles; the size of the Gimbal object is not known | IB6830: 1.00-1.13 A340-600 wingspans at 675 and 1012 mm in frames 10450, 11000 and 14200 (no trail; the two lobes lie on one image row, so the box is the length). Gimbal, Navy frames, largest caliper length (Feret) at half height, 0.35 degree field, 32 nautical miles: 18.6-22.3 m, 1.36-1.64 F/A-18E/F wingspans (1.01-1.87 for a field of 0.26-0.40 degree) |
+| M9b | The Gimbal glare is "three-plus times longer than the wingspan of an F/A-18" at 30 nautical miles (1689394719980437504, 2023-08-09) | Not supported on the Navy frames; his figure is at another scale | - | Navy frames, white-hot, Feret, 30 nautical miles, 0.35 degree: 1.28 wingspans at half height and 1.47 at 10 % of the peak. His figure, same measure: 2.81 and 3.61 icon wingspans, which is 2.20 and 2.46 times the frames |
 | M10 | "LT Graves says no" (to exhaust at 30+ nautical miles) (1689784038771634176) | Not testable here | - | Testimony |
 | M11 | The two cameras differ (1733923222977212740) | Not tested here | The cameras differ in aperture, detector, gain and display | This work compares the air and the range only |
 | M12 | The aspect differs (1699436099775418467) | Not tested here | IB6830 was 3.8-4.0 degrees from tail-on (ground track, frames 14200-17600); the aspect of the Gimbal source is not known | - |
-| M13 | IB6830 is "the *only* example" (1742026501690970439) | True as a count. Dry air as the reason is not supported on the path (short answers 1-3) | Mick West says so too: "Chile is the only one we have at a long range" (1742288869855486228, 2024-01-02; also 1741875957483672042) | One case is one case |
-| M14 | The IB6830 exhaust "is, in fact, in line with all other examples" (1835795296850497756, 2024-09-16), and the IB6830 glare is "so small" (1836002515672055966, 2024-09-17); "you scaled it incorrectly" (1835795296850497756) | Supported at half height. The scaling claim is not testable here | At half height the IB6830 glare is about one A340-600 wingspan | 1.00-1.13 wingspans in the clean frames 10450, 11000 and 14200 (M9a). The scale of his zoomed picture is not known here |
-| M15 | He agrees that the video shows IB6830; Gimbal would need a glare "multiple times larger than any aircraft" (1836188146821972281, 2024-09-17) | Not supported at half height | The video shows IB6830: this work uses that identification | At half height the Gimbal glare is 18.2-22.0 m at 32 nautical miles (M9a): one to two fighter wingspans, not "multiple times" a large aircraft. A glare is not the size of a body |
+| M13 | IB6830 is "the *only* example" (1742026501690970439) | One example is analyzed here; whether it is the only one is not tested. Dry air as the reason is not supported on the path (short answers 1-3) | Mick West says so too: "Chile is the only one we have at a long range" (1742288869855486228, 2024-01-02; also 1741875957483672042) | One case is one case |
+| M14 | The IB6830 exhaust "is, in fact, in line with all other examples" (1835795296850497756, 2024-09-16), and the IB6830 glare is "so small" (1836002515672055966, 2024-09-17); "you scaled it incorrectly" (1835795296850497756) | Supported for IB6830 at half height. "All other examples" is not tested here, and the scaling claim is not testable here | At half height the IB6830 glare is about one A340-600 wingspan | 1.00-1.13 wingspans in the clean frames 10450, 11000 and 14200 (M9a). The scale of his zoomed picture is not known here |
+| M15 | He agrees that the video shows IB6830; Gimbal would need a glare "multiple times larger than any aircraft" (1836188146821972281, 2024-09-17) | Not supported at half height | The video shows IB6830: this work uses that identification | At half height the Gimbal glare is 18.6-22.3 m at 32 nautical miles (M9a): one to two fighter wingspans, not "multiple times" a large aircraft. A glare is not the size of a body |
 | M16 | The IB6830 signature "shrinks with distance over ~7 min" (2030346453269585925, 2026-03-07; 2039204023576965525, 2026-04-01; the posts show IB6830 frames at 13:52:43 and 13:59:53) | Supported in angle | In angle the glare shrinks | Area-equivalent diameter at 675 mm: 0.647 mrad (frame 1408, 13:52:42) to 0.349 mrad (frame 14200). At the aircraft it does not shrink: 0.72, 0.84 and 0.79 A340-600 wingspans as an area-equivalent diameter at frames 1408, 10450 and 14200 (M6). Each statement fits one measure: they do not contradict each other |
 
 ## What this shows, and what it does not show
@@ -207,7 +218,8 @@ SHA-256 of each capture). A post is at `https://x.com/mvonren/status/<number>`. 
   behind the far target at 3 site-hours of the 20 and 21 January evenings, and
   none at most of the others, so most of the clear-sky lines do not reproduce the scene. The site-hours that do are
   wetter, and still pass more than every IB6830 frame: ATFLIR band
-  0.361-0.382, against at most 0.157 for IB6830.
+  0.361-0.382, against at most 0.204 for the
+  twelve IB6830 reference frames (frame 1200 included).
 - It does not show what the Gimbal object is, or that a distant jet would look as Gimbal does in an ATFLIR.
 - The ERA5 weather model resolves 0.25 degree and 37 pressure levels. A thin humid or cloudy layer can be missed.
 - Aerosol and ozone are left out. Both would take more from the long, low IB6830 path than from the high Gimbal path.
@@ -232,12 +244,13 @@ pip install -r requirements.txt
 bash replicate.sh
 ```
 
-`replicate.sh` runs every step and stops at the first failure: the self-tests of the tools, the inputs check, the
+`replicate.sh` runs every step and stops at the first failure of a computing step (the fetch and the audit of typed
+numbers report a failure and go on): the self-tests of the tools, the inputs check, the
 absorption tables (HITRAN line by line, a few minutes), the lines of sight, the clouds and contrails, the glare,
 the plume, the climatology, the summary, the tables and the figures. It writes `results/`, `figures/` and the tables
 of `docs/Details.md`, and compares the new `results/summary.json` with the one in the repository. That last step
 exits with 0 when every number agrees to 0.1 %, 1 when a number differs by more, and 2 when an entry is missing or new;
-it lists each difference.
+it lists the differences (at most 50 of each kind).
 
 How long. The first run fetches the inputs: 1-3 hours, set by the rate limit of the ERA5 server, with a pause after
 each request. A later run fetches nothing that `data/` holds (`SKIP_FETCH=1` skips the step). The computation took 10
@@ -267,6 +280,11 @@ texts. The reviews were by AI agents (Claude) in two rounds, each with three rev
 The critiques and the responses are in `docs/review/`. Round 1 gave 34 findings, all accepted or partly accepted; the
 changes are listed in `docs/review/Responses_r1.md`. In round 2 each reviewer read the changes made for its own findings and the new work. It gave 17 findings: 14 accepted, 2 partly accepted, and 1 not accepted, because its premise (hand-set marks of the two lobes of the IB6830 glare) failed on the pixels; see `docs/review/Responses_r2.md`.
 
+Round 3 (draft 2): Codex (OpenAI's coding agent) read draft 1 without running it, in three runs with one question each:
+is there a fault in the transmission code, in the glare code, and does each claim of this file follow from the result
+files? It gave 22 findings: 20 accepted and 2 partly accepted, each measured before it was accepted. No conclusion
+changed. The changes, with the numbers before and after, are in `docs/review/codex_r3/Responses_codex.md`.
+
 ## Layout
 
 | Path | Holds |
@@ -277,7 +295,7 @@ changes are listed in `docs/review/Responses_r1.md`. In round 2 each reviewer re
 | `scripts/` | The analysis (Python) |
 | `tools/` | General tools: `SlantPathMwir.py` (line-by-line infrared transmission on curved-Earth paths), `Era5RdaSubset.py` (ERA5 from NCAR RDA, no login), `MieSpheres.py` (Mie extinction), `ReportNumberAudit.py` (typed numbers that no result holds) |
 | `data/` | The inputs, or the scripts that fetch them |
-| `results/` | The results (JSON and CSV); `summary.json` holds every number of the texts |
+| `results/` | The results (JSON and CSV); `summary.json` holds every result number of the texts |
 | `figures/` | The figures |
 | `docs/Details.md` | The method, every table, the limits |
 | `docs/review/` | The briefs, the critiques and the responses of the reviews |

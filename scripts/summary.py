@@ -56,6 +56,7 @@ def main():
     tfar = [k for k, v in P.items() if v["group"] == "G_time" and v["hypothesis"] == "far" and not v["evening"].startswith("P24")]
     brg = [k for k, v in P.items() if v["group"] == "G_brg"]
     ibk = [f"IB6830_ref_f{f}" for f in IB_LATE]
+    iball = [k for k, v in P.items() if v["group"] == "IB6830_ref"]          # the twelve reference frames, 1200-17600
     out["ranges"] = dict(
         gimbal_far_01Z_water_mm=span(P[k]["water_mm"] for k in far),
         gimbal_far_01Z_tau_mx15=span(t(k) for k in far), gimbal_far_01Z_tau_atflir=span(t(k, "ATFLIR") for k in far),
@@ -65,7 +66,10 @@ def main():
         gimbal_far_bearings_water_mm=span(P[k]["water_mm"] for k in brg),
         gimbal_near_tau_mx15=span(t(k) for k in near), gimbal_near_tau_atflir=span(t(k, "ATFLIR") for k in near),
         ib6830_water_mm=span(P[k]["water_mm"] for k in ibk), ib6830_tau_mx15=span(t(k) for k in ibk),
-        ib6830_tau_atflir=span(t(k, "ATFLIR") for k in ibk), ib6830_range_km=span(P[k]["range_km"] for k in ibk))
+        ib6830_tau_atflir=span(t(k, "ATFLIR") for k in ibk), ib6830_range_km=span(P[k]["range_km"] for k in ibk),
+        ib6830_all_tau_mx15=span(t(k) for k in iball), ib6830_all_tau_atflir=span(t(k, "ATFLIR") for k in iball),
+        ib6830_all_water_mm=span(P[k]["water_mm"] for k in iball), ib6830_all_range_km=span(P[k]["range_km"] for k in iball))
+    out["n_lines"] = dict(gimbal_far_hours=len(tfar), gimbal_far_bearings=len(brg), ib6830_late=len(ibk), ib6830_all=len(iball))
     out["ib6830_camera_h_m"] = P["IB6830_ref_f11000"]["a_h_m"]
     out["wettest_hour_line"] = min(tfar + brg, key=lambda k: t(k, "ATFLIR"))
     groups = {"far, 01 UTC, 4 sites, 2 bearings, 2 evenings": far,
@@ -286,12 +290,16 @@ def main():
     for band, key in (("MX15", "mx15"), ("ATFLIR", "atflir")):
         assert r[f"gimbal_far_01Z_tau_{key}"][0] > r[f"ib6830_tau_{key}"][1], f"{band}: every Gimbal far line (01Z) passes more"
         assert r[f"gimbal_far_hours_tau_{key}"][0] > r[f"ib6830_tau_{key}"][1], f"{band}: also over the hour sweep"
+        assert r[f"gimbal_far_hours_tau_{key}"][0] > r[f"ib6830_all_tau_{key}"][1], f"{band}: every reference frame too"
+        assert r[f"gimbal_far_bearings_tau_{key}"][0] > r[f"ib6830_all_tau_{key}"][1], f"{band}: and every bearing"
         assert r[f"gimbal_far_bearings_tau_{key}"][0] > r[f"ib6830_tau_{key}"][1], f"{band}: also over the bearing sweep"
         assert out["glare"]["E_ratio_far_span"][band][0] > 5, f"{band}: E ratio far/IB above 5"
     gb_ = out["gimbal_background_behind_far_lines"]
     if gb_["n"]:                                                 # W-18r2: the lines with cloud behind still pass more
         assert gb_["tau_atflir"][0] > max(out["ib6830"][f]["tau_atflir"] for f in (10450, 11000, 14200, 15400, 17350, 17600)), \
             "the Gimbal far lines with cloud behind the target pass more than every IB6830 frame (ATFLIR band)"
+        for key in ("atflir", "mx15"):                            # C4: against all twelve reference frames
+            assert gb_["tau_" + key][0] > r["ib6830_all_tau_" + key][1], f"{key}: cloud-behind lines pass more than frame 1200"
     assert out["ib6830"][10450]["tau_atflir"] == max(out["ib6830"][f]["tau_atflir"] for f in (10450, 11000, 14200, 15400,
                                                                                              17350, 17600)), "10450 is the most"
     if "lobe_marks" in out:                                      # the "dim right lobe" is a hand-mark artifact

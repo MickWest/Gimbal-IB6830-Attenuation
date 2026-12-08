@@ -39,16 +39,36 @@ KEY_SPECTRA = ["IB6830_ref_f10450", "IB6830_ref_f11000", "IB6830_ref_f14200", "I
 
 
 def saturate_tail(st, last_m, over="ice"):
-    """A copy of a path state with every sample in the last `last_m` meters at 100 % relative humidity."""
+    """A copy of a path state with exactly the last `last_m` meters of path weight at 100 % relative humidity.
+
+    The sample that the boundary crosses is split in two (the same state, its weight divided), so that the
+    saturated weight is `last_m` exactly. Every value that depends on the humidity is computed again, the
+    reported ones too (rh_ice, rh_water, air_kg_m2). n_air = p / (k T) does not change."""
+    n = st["s"].size
+    ds = st["ds"]
+    back = np.concatenate([np.cumsum(ds[::-1])[::-1], [0.0]])     # back[i]: weight of samples i..n-1
+    i0 = int(np.argmax(back <= last_m))                             # the first sample wholly in the tail
     s = dict(st)
-    tail = st["s"] >= st["s"][-1] - last_m
-    es = (sp.e_sat_ice if over == "ice" else sp.e_sat_water)(st["T"]) / 100.0          # hPa
-    e = np.where(tail, np.maximum(st["e_hpa"], es), st["e_hpa"])
-    q = 0.622 * e / (st["p_hpa"] - 0.378 * e)
-    rho = st["p_hpa"] * 100 / (sp.RD * st["T"] * (1 + 0.608 * q))
+    if 0 < i0:
+        j = i0 - 1
+        f = (last_m - back[i0]) / ds[j]
+        if f > 0:
+            per = [k for k, v in st.items() if isinstance(v, np.ndarray) and v.shape == (n,)]
+            for k in per:
+                s[k] = np.insert(st[k], j + 1, st[k][j])
+            s["ds"][j], s["ds"][j + 1] = (1 - f) * ds[j], f * ds[j]
+            i0 = j + 1
+    tail = np.arange(s["s"].size) >= i0
+    T, p = s["T"], s["p_hpa"]
+    es = (sp.e_sat_ice if over == "ice" else sp.e_sat_water)(T) / 100.0          # hPa
+    e = np.where(tail, np.maximum(s["e_hpa"], es), s["e_hpa"])
+    q = 0.622 * e / (p - 0.378 * e)
+    rho = p * 100 / (sp.RD * T * (1 + 0.608 * q))
     rho_v = q * rho
     s.update(q=q, e_hpa=e, rho=rho, rho_v=rho_v, n_w=rho_v / sp.M_W * sp.NA / 1e6,
-             water_mm=float(np.sum(rho_v * st["ds"])), cum_water_mm=np.cumsum(rho_v * st["ds"]))
+             rh_water=e * 100 / sp.e_sat_water(T), rh_ice=e * 100 / sp.e_sat_ice(T),
+             water_mm=float(np.sum(rho_v * s["ds"])), air_kg_m2=float(np.sum(rho * s["ds"])),
+             cum_water_mm=np.cumsum(rho_v * s["ds"]), saturated_m=float(np.sum(s["ds"][tail])))
     return s
 
 
@@ -207,8 +227,9 @@ def main():
         for over in ("ice", "water"):
             for km in (1, 3, 10, 30):
                 s2 = saturate_tail(st, km * 1000.0, over)
+                assert abs(s2["saturated_m"] - km * 1000.0) < 1e-6, (f, over, km, s2["saturated_m"])
                 rows.append(summarise(f"patch_f{f}_{over}_{km}km", "patch", when, cam, tgt, s2, xs, xs5,
-                                      extra=dict(frame=f, last_km=km, over=over)))
+                                      extra=dict(frame=f, last_km=km, over=over, saturated_m=s2["saturated_m"])))
 
     rec = run_record([TABLE, TABLE5, MTCKD, os.path.join(CIA, "N2-air_2018.cia"), os.path.join(CIA, "N2-H2O_2018.cia")] + [os.path.join(DATA, "geometry", n) for n in sorted(os.listdir(os.path.join(DATA, "geometry")))
                            if not n.startswith(".")])

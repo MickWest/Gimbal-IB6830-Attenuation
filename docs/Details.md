@@ -75,8 +75,12 @@ upper limits and an order of magnitude. The IB6830 radar altitudes are Mode C pr
 becomes the geometric height of its ISA pressure in the ERA5 column (206-233 m higher at frames 10450-17600).
 
 **Glare.** E/I = transmission / range^2 in one band. IB6830 sizes: the half-height measurements of an earlier study
-(`Measurements.json`). Gimbal sizes: `gimbal_blob.py` on all 1031 frames of the Navy release (428 x 428 px), with the
-same measures. Marik's figure: `marik_figure.py`, with the same measure.
+(`Measurements.json`). Gimbal sizes: `gimbal_blob.py` on frames 2-1030 of the Navy release (428 x 428 px; frames 0
+and 1 are the same picture as frame 2), with the same measures. A frame fails when its region at either level reaches
+the background annulus (40 px from the target); the four failed frames, 371-374, are the display switch at the
+polarity change, and every statistic leaves them out (Codex review B2; the rule was written after the review pointed
+at those frames). Every Feret length (Gimbal frames, IB6830, Marik's figure) is the distance between the two farthest
+pixel corners (Codex review B4). Marik's figure: `marik_figure.py`, with the same measure.
 
 **Climatology.** Column water at both places for every day of the event month, 1995-2024; the world map of column
 water at each event hour; and the same line-of-sight code on ERA5 3-D boxes around the lines, days 1, 4, ..., 28 of
@@ -94,9 +98,9 @@ Table 1. IB6830, 750 K gray source.
 | 10450 | 13:57:45 | 121.7 | 7577 | 73.5 | 0.186 | 0.157 | 0.003 | 1.00 |
 | 11000 | 13:58:03 | 125.0 | 7687 | 74.8 | 0.183 | 0.154 | 0.005 | 1.00 |
 | 14200 | 13:59:51 | 143.6 | 8302 | 83.2 | 0.169 | 0.141 | 0.018 | 0.98 |
-| 15400 | 14:00:31 | 151.4 | 8521 | 87.8 | 0.163 | 0.135 | 0.071 | 0.90 |
+| 15400 | 14:00:31 | 151.4 | 8521 | 87.8 | 0.163 | 0.136 | 0.071 | 0.90 |
 | 17350 | 14:01:37 | 165.8 | 9055 | 95.1 | 0.154 | 0.128 | 0.123 | 0.77 |
-| 17600 | 14:01:45 | 167.6 | 9116 | 96.2 | 0.153 | 0.126 | 0.125 | 0.77 |
+| 17600 | 14:01:45 | 167.6 | 9116 | 96.2 | 0.153 | 0.127 | 0.125 | 0.77 |
 <!-- /table -->
 
 Table 2. Gimbal at 01 UTC, bearing 261 deg (the start of the video). Bearing 322 deg changes a transmission by at most
@@ -127,7 +131,7 @@ Table 3. Every group of lines, clear sky, 750 K.
 | far, paper's date (24 Jan evening), 21-03 UTC | 28 | 3.3-26.4 | 0.411-0.509 | 0.379-0.439 |
 | middle, 01 UTC | 16 | 2.0-12.6 | 0.513-0.584 | 0.475-0.515 |
 | near, 01 UTC | 16 | 0.4-2.9 | 0.671-0.710 | 0.621-0.640 |
-| IB6830 frames 10450-17600 | 6 | 73.5-96.2 | 0.153-0.186 | 0.126-0.157 |
+| IB6830 frames 10450-17600 | 6 | 73.5-96.2 | 0.153-0.186 | 0.127-0.157 |
 <!-- /table -->
 
 Table 4. Received signal per unit intensity, Gimbal far against IB6830, in one band; the glare size factor for three
@@ -153,7 +157,7 @@ Table 5. Which gases take the signal (each column keeps only the named absorbers
 |---|---:|---:|---:|---:|---:|---:|
 | IB6830 frame 11000 | 0.183 | 0.630 | 0.385 | 0.642 | 0.482 | 2.10 |
 | IB6830 frame 17350 | 0.154 | 0.601 | 0.357 | 0.625 | 0.455 | 2.32 |
-| Gimbal far, 21 Jan, J200 | 0.456 | 0.862 | 0.564 | 0.798 | 0.622 | 1.24 |
+| Gimbal far, 21 Jan, J200 | 0.456 | 0.862 | 0.565 | 0.798 | 0.622 | 1.24 |
 | Gimbal far, 20 Jan, J200 | 0.445 | 0.848 | 0.563 | 0.794 | 0.622 | 1.27 |
 <!-- /table -->
 
@@ -167,7 +171,7 @@ Table 6. Each line through the air of another place or day (one column used alon
 | IB6830 frame 11000 | Gimbal J200, 20 Jan evening | 267.6 | 0.104 | 0.090 |
 | IB6830 frame 11000 | Gimbal J200, 21 Jan evening | 75.6 | 0.179 | 0.151 |
 | Gimbal far, 21 Jan | its own column (J200) | 11.4 | 0.458 | 0.410 |
-| Gimbal far, 21 Jan | IB6830 camera column | 3.0 | 0.509 | 0.438 |
+| Gimbal far, 21 Jan | IB6830 camera column | 3.0 | 0.509 | 0.439 |
 | Gimbal far, 21 Jan | IB6830 inland column | 5.7 | 0.489 | 0.428 |
 <!-- /table -->
 
@@ -177,10 +181,10 @@ Table 7. Sensitivity to the method.
 | Change (MX-15 band, 750 K) | Gimbal far, 21 Jan, J200 | IB6830 frame 11000 |
 |---|---:|---:|
 | As computed | 0.456 | 0.183 |
-| Water continuum x 0.5 | 0.459 | 0.188 |
+| Water continuum x 0.5 | 0.459 | 0.189 |
 | Water continuum x 2 | 0.451 | 0.174 |
-| CO2, N2O, CH4, CO wings cut at 5 cm-1 | 0.460 | 0.184 |
-| No N2 band | 0.513 | 0.272 |
+| CO2, N2O, CH4, CO wings cut at 5 cm-1 | 0.460 | 0.185 |
+| No N2 band | 0.514 | 0.272 |
 | Refraction, k = 0.13 | 0.457 | 0.184 |
 <!-- /table -->
 
@@ -219,7 +223,7 @@ Crystals in a trail seconds old are 0.5-5 um.
 | Line | Band | 0.5 um | 1 um | 2 um | 3 um | 5 um | 10 um | 30 um | 60 um |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | IB6830 frame 11000 | MX15 | 2.86 | 1.07 | 0.75 | 0.87 | 1.50 | 3.59 | 11.74 | 24.18 |
-| IB6830 frame 11000 | ATFLIR | 3.96 | 1.41 | 0.85 | 0.90 | 1.45 | 3.54 | 11.70 | 24.12 |
+| IB6830 frame 11000 | ATFLIR | 3.95 | 1.41 | 0.85 | 0.90 | 1.45 | 3.54 | 11.70 | 24.12 |
 | IB6830 frame 17350 | MX15 | 2.84 | 1.06 | 0.74 | 0.87 | 1.50 | 3.59 | 11.75 | 24.18 |
 | IB6830 frame 17350 | ATFLIR | 3.87 | 1.38 | 0.84 | 0.90 | 1.45 | 3.55 | 11.71 | 24.13 |
 <!-- /table -->
@@ -240,8 +244,8 @@ image row, so the box is the length there); the Gimbal glare is tilted, so its l
 | IB6830 15400 | 675 | 0.427 | 0.651 | 98.5 | 1.55 A340-600 |
 | IB6830 17350 | 675 | 0.263 | 0.532 | 88.3 | 1.39 A340-600 |
 | IB6830 17600 | 1012 | 0.236 | 0.345 | 57.9 | 0.91 A340-600 |
-| Gimbal white-hot, far (32 NM) | - | 0.204 | 0.307 | 18.2 (13.5-20.8) | 1.34 (0.99-1.53) F/A-18E/F |
-| Gimbal black-hot, far (32 NM) | - | 0.236 | 0.371 | 22.0 (16.3-25.1) | 1.61 (1.20-1.85) F/A-18E/F |
+| Gimbal white-hot, far (32 NM) | - | 0.204 | 0.313 | 18.6 (13.8-21.2) | 1.36 (1.01-1.56) F/A-18E/F |
+| Gimbal black-hot, far (32 NM) | - | 0.236 | 0.377 | 22.3 (16.6-25.5) | 1.64 (1.22-1.87) F/A-18E/F |
 <!-- /table -->
 
 Table 12. Line-of-sight climatology, ERA5 3-D boxes, clear sky.
@@ -250,9 +254,9 @@ Table 12. Line-of-sight climatology, ERA5 3-D boxes, clear sky.
 | Line | Days | Water, median (10th-90th percentile), mm | MX-15, lowest-highest | ATFLIR, lowest-highest | Event days, ATFLIR |
 |---|---:|---:|---:|---:|---|
 | IB6830 f11000 | 250 | 91.4 (44.2-173.6) | 0.094-0.253 | 0.082-0.205 | 2014-11-11 17 UTC: 0.154 (percentile 63) |
-| IB6830 f17350 | 250 | 111.1 (53.3-209.8) | 0.075-0.221 | 0.064-0.179 | 2014-11-11 17 UTC: 0.127 (percentile 62) |
+| IB6830 f17350 | 250 | 111.1 (53.3-209.8) | 0.075-0.221 | 0.064-0.179 | 2014-11-11 17 UTC: 0.128 (percentile 62) |
 | Gimbal far b261 | 250 | 13.3 (2.9-45.3) | 0.335-0.544 | 0.321-0.455 | 2015-01-21 01 UTC: 0.401 (percentile 46); 2015-01-22 01 UTC: 0.409 (percentile 53); 2015-01-25 02 UTC: 0.430 (percentile 82) |
-| Gimbal far b322 | 250 | 13.0 (3.5-43.6) | 0.337-0.542 | 0.323-0.455 | 2015-01-21 01 UTC: 0.399 (percentile 42); 2015-01-22 01 UTC: 0.409 (percentile 52); 2015-01-25 02 UTC: 0.432 (percentile 86) |
+| Gimbal far b322 | 250 | 13.0 (3.5-43.6) | 0.338-0.542 | 0.323-0.455 | 2015-01-21 01 UTC: 0.399 (percentile 42); 2015-01-22 01 UTC: 0.409 (percentile 52); 2015-01-25 02 UTC: 0.432 (percentile 86) |
 <!-- /table -->
 
 ## Figures

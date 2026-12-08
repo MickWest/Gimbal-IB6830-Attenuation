@@ -8,6 +8,12 @@ For every IR frame at 675 and 1012 mm (every --step frames), this measures on th
 - the hot contrast of the trail to the right of the glare, near (attached) and far, against the mirror sector on the
   left.
 
+The glare is found by ib6830_core.py, which runs first: its clipped core is the starting place of the search in each
+frame, and a frame is left out (and listed in the failures) when that script found no core, or when the glare measured
+here is more than GATE_PX (scaled by the focal length) from it. Without that gate (before 2026-12-07; Codex review B1)
+this script measured the crosshair when the glare was off the axis (frames 8480-8556), a dark cloud patch (12724-12858)
+or the trail (for example 15671-16263). No number of the summary uses this script's results.
+
 It tests the claim that the glare "suddenly shrank - by half - as it passed through a humid patch (brief contrail)"
 (Marik von Rennenkampff, X post 1757813331182956851), and review findings M-14r2, W-14r2 and Z-12r2. It is a
 display-domain measure, not radiance.
@@ -31,12 +37,13 @@ import numpy as np
 from scipy.ndimage import gaussian_filter, label
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DATA, RESULTS, run_record, write_json, write_csv, sha256_file  # noqa: E402
+from common import DATA, RESULTS, feret_corners, run_record, write_json, write_csv, sha256_file  # noqa: E402
 
 INTERVALS = os.path.join(DATA, "geometry", "ObservedHUDIntervals.json")
 MEASUREMENTS = os.path.join(DATA, "geometry", "Measurements.json")
 CROSSHAIR = [(917, 532, 950, 548), (969, 532, 1000, 548), (951, 497, 968, 528), (951, 552, 969, 581)]
 HALF = 210                    # half size of the working crop, px
+GATE_PX = 30                  # px at 675 mm: the measured glare must be this near the core of ib6830_core.py
 TRAIL_DEG = (-5.0, 25.0)      # the trail sector: degrees above image-right (the measured trail is at 4-14 deg)
 NEAR, FAR = (3.0, 40.0), (40.0, 330.0)   # px from the right end of the glare body
 EDGE = 6                     # frames left out at each end of an IR interval (the picture is still switching)
@@ -74,16 +81,7 @@ def robust_background(a, valid, cx, cy):
 
 def feret(mask):
     ys, xs = np.nonzero(mask)
-    if len(xs) < 2:
-        return 0.0
-    pts = np.concatenate([np.stack([xs + dx, ys + dy], 1) for dx in (-.5, .5) for dy in (-.5, .5)]).astype(float)
-    try:
-        from scipy.spatial import ConvexHull
-        pts = pts[ConvexHull(pts).vertices]
-    except Exception:
-        pass
-    d = pts[:, None, :] - pts[None, :, :]
-    return float(np.sqrt((d ** 2).sum(-1)).max())
+    return feret_corners(xs, ys)[0] if len(xs) >= 2 else 0.0
 
 
 def frame_range_m(frame, geo):
@@ -185,7 +183,8 @@ def measure(gray, focal, guess=None):
                noise_DN=sig, peak_contrast_DN=peak, x_px=float(x0 + mid), y_px=float(y0 + 0.5 * (rows.min() + rows.max())),
                height_px=int(rows.max() - rows.min() + 1), body_width_px=int(b1 - b0 + 1),
                glare_beyond_body=bool((region & (xx > b1)).any()), clipped_px=int(core.sum()),
-               clipped_left_px=int((core & (xx < mid)).sum()), clipped_right_px=int((core & (xx > mid)).sum()),
+               clipped_left_px=float((core & (xx < mid)).sum() + 0.5 * (core & (xx == mid)).sum()),
+               clipped_right_px=float((core & (xx > mid)).sum() + 0.5 * (core & (xx == mid)).sum()),
                feret_px=feret(body), head_colmax_px=int(colh.max()),
                region_beyond_head=bool((region & (xx >= xedge + headw)).any()), **checks)
     # trail sectors from the right end of the body, against the mirror sectors from its left end
@@ -202,8 +201,20 @@ def measure(gray, focal, guess=None):
     return out
 
 
+def core_positions():
+    """The glare core of ib6830_core.py (run it first), frame by frame: {frame: (x, y)} where it found one."""
+    import csv
+    out = {}
+    with open(os.path.join(RESULTS, "ib6830_core.csv")) as fh:
+        for r in csv.DictReader(fh):
+            if r["found"] == "True":
+                out[int(r["frame"])] = (float(r["x_px"]), float(r["y_px"]))
+    return out
+
+
 def decode(video, wanted, geo):
     import cv2
+    core = core_positions()
     cap = cv2.VideoCapture(video)
     i, last = 0, None
     last_focal = None
@@ -218,11 +229,23 @@ def decode(video, wanted, geo):
             focal = wanted[i]
             if focal != last_focal:
                 last = None
+            c = core.get(i)
+            if c is None:
+                failures.append(dict(frame=i, error="no core: ib6830_core.py found no clipped glare core in this frame"))
+                last_focal = focal
+                last = None
+                i += 1
+                continue
             try:
-                r = measure(g, focal, last)
+                r = measure(g, focal, (c[0], c[1]))
             except (ValueError, IndexError) as ex:                         # recorded, then a fresh search
                 failures.append(dict(frame=i, error=f"{type(ex).__name__}: {ex}"))
                 r = None
+            if r is not None:
+                d = math.hypot(r["x_px"] - c[0], r["y_px"] - c[1])
+                if d > GATE_PX * focal / 675:
+                    failures.append(dict(frame=i, error=f"off the core: {d:.0f} px from the core of ib6830_core.py"))
+                    r = None
             if r is None:
                 last = None
             else:

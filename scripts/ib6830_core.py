@@ -8,6 +8,8 @@ The measure uses no mask and no half-height level, so the crosshair and a trail 
   joined across gaps of up to 2 px, so that two lobes count as one glare;
 - the glare is tracked from frame to frame (the joined clipped part nearest the last place). At the start of an
   interval it is the leftmost clipped part near the middle of the picture (a trail always goes to the right);
+- a glare more than 100 px from the middle at the start of an interval is not found until it comes nearer: an
+  off-axis glare is vignetted, and the reference study leaves frame 8500 out of on-axis scoring for that reason;
 - only the columns within HEAD_PX of the left edge of that part count (a clipped trail joins it from the right);
 - in that head window: the clipped pixel count, the rows spanned (the height at the clip level) and the tallest column;
 - the trail contact: the median code 12-25 px right of the core against the mirror box left of it, on the core's
@@ -25,7 +27,7 @@ import os
 import sys
 
 import numpy as np
-from scipy.ndimage import label, binary_dilation, median_filter
+from scipy.ndimage import label, binary_dilation, binary_opening, median_filter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA, run_record, write_json, write_csv, sha256_file  # noqa: E402
@@ -50,12 +52,17 @@ def frames_wanted(step):
     return out
 
 
-def measure(g, focal, last):
-    """g: frame, hot = dark. last: (x, y) of the core in the last frame, or None at the start of an interval."""
+def measure(g, focal, last, white=False):
+    """g: frame, hot = dark. last: (x, y) of the core in the last frame, or None at the start of an interval.
+    white: the frame was white-hot (inverted here). Then the symbology is clipped too: its lines are at most 2 px wide,
+    so only the clipped pixels that a 3 x 3 opening keeps count (Codex review B1 follow-up: before 2026-12-07 the core
+    of frames 10847-10917 was a corner of the track box)."""
     cx, cy = last if last else (959, 540)
     x0, y0 = int(max(cx - SEARCH, 0)), int(max(cy - SEARCH, 0))
     sub = g[y0:int(cy + SEARCH), x0:int(cx + SEARCH)]
     clip = sub <= CLIP
+    if white:
+        clip = binary_opening(clip, structure=np.ones((3, 3), bool))
     lab, n = label(binary_dilation(clip, iterations=JOIN))
     if n == 0:
         return None
@@ -131,7 +138,7 @@ def decode(video, wanted, geo):
             white = (hi - med) > (med - lo)
             if white:
                 g = 255 - g
-            r = measure(g, focal, last)
+            r = measure(g, focal, last, white)
             row = dict(frame=i, focal_mm=focal, polarity="white-hot" if white else "black-hot")
             if r is None:
                 row.update(found=False)

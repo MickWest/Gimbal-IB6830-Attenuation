@@ -152,6 +152,24 @@ def height_of_pressure(atm, when, lat, lon, p_hpa):
 
 
 # ---------------------------------------------------------------- run record
+def feret_corners(xs, ys):
+    """The largest caliper (Feret) length of a set of pixels taken as unit squares: the distance between the two
+    farthest pixel corners. Returns (length in px, its direction in degrees, 0-180, image x right and y down).
+    Every glare measure of this work uses it (Codex review B4: before 2026-12-07 the Gimbal measures used the
+    farthest pixel centres plus one pixel, which is shorter along a diagonal)."""
+    from scipy.spatial import ConvexHull
+    xs, ys = np.asarray(xs, float), np.asarray(ys, float)
+    pts = np.concatenate([np.stack([xs + dx, ys + dy], 1) for dx in (-.5, .5) for dy in (-.5, .5)])
+    try:
+        pts = pts[ConvexHull(pts).vertices]
+    except Exception:                                   # degenerate set: use every corner
+        pass
+    d = pts[:, None, :] - pts[None, :, :]
+    dist = np.sqrt((d ** 2).sum(-1))
+    i, j = np.unravel_index(np.argmax(dist), dist.shape)
+    return float(dist[i, j]), float(math.degrees(math.atan2(d[i, j, 1], d[i, j, 0])) % 180.0)
+
+
 def sha256_file(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:

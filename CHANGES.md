@@ -1,5 +1,19 @@
 # Changes
 
+## Draft 2 (not published)
+
+- Review round 3 by Codex: 22 findings, 20 accepted and 2 partly accepted; see
+  `docs/review/codex_r3/Responses_codex.md`. No conclusion changed.
+- `tools/SlantPathMwir.py`: the Lorentz wing is no longer cut at the edge of the Voigt core, and the fixed gases are
+  on the column of dry air. Band transmissions change by at most 3e-4 of their value on the IB6830 lines and the
+  Gimbal lines at 32 nautical miles.
+- The humid-patch test saturates exactly the stated length and reports its humidity and air mass.
+- Glare: one Feret length (pixel corners) in every script; the Gimbal display switch (frames 371-374) is left out of
+  the statistics by a rule; the IB6830 core tracker ignores symbol lines in white-hot frames; the IB6830 lobe tracker
+  starts from the core tracker's place and leaves out frames where it is not on the glare.
+- README: several claims made narrower (vapor and visibility, ice saturation, the IB6830 ranges by frame, the 7 min 9 s
+  of the size frames, the two Gimbal sweeps, M9a, M13, M14, what `replicate.sh` does on a failure).
+
 ## Draft 1 (not published)
 
 - First public draft, built from the private case record by `public_src/build_public.py` (not part of this

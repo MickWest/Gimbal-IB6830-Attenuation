@@ -24,8 +24,11 @@ an ERA5 column moved to another path for a swap test).
 WATER AND AIR. rho = p / (Rd T (1 + 0.608 q)), rho_v = q rho. Path water (mm = kg m-2) is the integral
 of rho_v along the path; air mass likewise. Saturation over ice and water: Murphy and Koop (2005).
 
-ABSORPTION. HITRAN lines of H2O, CO2, N2O, CO and CH4 (fetched by the case; .par format), Voigt profile
-within 1 cm-1 of the centre on a 0.005 cm-1 grid, Lorentz wing to 25 cm-1 on a 0.1 cm-1 grid. H2O
+ABSORPTION. HITRAN lines of H2O, CO2, N2O, CO and CH4 (fetched by the case; .par format). Each line is a
+Lorentz profile to 25 cm-1 on a 0.1 cm-1 grid, interpolated linearly onto the 0.005 cm-1 grid; within
+1 cm-1 of the centre the Voigt profile replaces it on the fine grid. (Before 2026-12-07 the coarse wing was
+set to zero inside 1 cm-1, and the interpolation across that edge counted some wing twice and left some
+out: at most 1e-4 of a band transmission in the Gimbal attenuation work.) H2O
 lines have the 25 cm-1 value subtracted, as the MT_CKD convention needs, and the MT_CKD 4.3 water
 continuum (self and foreign) is added from AER's absco-ref_wv-mt-ckd.nc. The N2 fundamental band
 (collision-induced, 2000-2700 cm-1, 3.7-5 um) comes from the HITRAN CIA files N2-air_2018.cia and
@@ -36,7 +39,8 @@ transmission() refuses to run unless n2_cia=False is given. (Before 2026-12-07 t
 Gaussian band 5 times too weak and too narrow.) Cross sections
 are tabulated once on a pressure x temperature grid and interpolated bilinearly in (ln p, T). H2O
 self-broadening is folded in as an effective pressure p (1 + 4 x_w). Fixed gases: CO2 398 ppm,
-N2O 0.328 ppm, CH4 1.83 ppm, CO 0.10 ppm (2014-2015 values; change VMR for other years). No aerosol,
+N2O 0.328 ppm, CH4 1.83 ppm, CO 0.10 ppm of dry air (2014-2015 values; change VMR for other years), on the
+column of dry air (before 2026-12-07 on the total column, which made their optical depth high by x_w). No aerosol,
 no cloud, no scattering.
 
 BAND VALUE. tau_band = integral of w(nu) tau(nu) / integral of w(nu), with w the photon radiance of a
@@ -364,21 +368,31 @@ def cross_section(L, p_hpa, T, qtab, nu0, nfine, df=0.005, dc=0.1, near=1.0, cut
     offs_c = np.arange(-wc, wc + 1)
     for c0 in range(0, v0.size, chunk):
         sl = slice(c0, c0 + chunk)
-        jc = np.rint((v0[sl] - nu0) / df).astype(int)
-        g = jc[:, None] + offs_f[None, :]
-        dnu = nu0 + g * df - v0[sl][:, None]
-        sig = (gD[sl] / math.sqrt(2 * math.log(2)))[:, None]
-        z = (dnu + 1j * gL[sl][:, None]) / (sig * math.sqrt(2))
-        prof = wofz(z).real / (sig * math.sqrt(2 * math.pi)) - ped[sl][:, None]
-        vals = S[sl][:, None] * prof
-        ok = (g >= 0) & (g < nfine)
-        fine += np.bincount(g[ok], weights=vals[ok], minlength=nfine)
+        Sl, gLl, pedl, v0l = S[sl][:, None], gL[sl][:, None], ped[sl][:, None], v0[sl][:, None]
+        # the wing: the Lorentz profile at every coarse node within the cut, the centre too
         mc = np.rint((v0[sl] - nu0) / dc).astype(int)
         gc = mc[:, None] + offs_c[None, :]
-        dc_nu = nu0 + gc * dc - v0[sl][:, None]
-        use = (np.abs(dc_nu) > near) & (np.abs(dc_nu) <= cut) & (gc >= 0) & (gc < ncoarse)
-        lor = gL[sl][:, None] / (math.pi * (dc_nu ** 2 + gL[sl][:, None] ** 2)) - ped[sl][:, None]
-        coarse += np.bincount(gc[use], weights=(S[sl][:, None] * lor)[use], minlength=ncoarse)
+        dc_nu = nu0 + gc * dc - v0l
+        use = (np.abs(dc_nu) <= cut) & (gc >= 0) & (gc < ncoarse)
+        lor = gLl / (math.pi * (dc_nu ** 2 + gLl ** 2)) - pedl
+        coarse += np.bincount(gc[use], weights=(Sl * lor)[use], minlength=ncoarse)
+        # the core: within +-near, on the fine grid, the Voigt profile less the line's own interpolated wing, so
+        # that the sum there is the Voigt profile and the wing outside is not cut
+        jc = np.rint((v0[sl] - nu0) / df).astype(int)
+        g = jc[:, None] + offs_f[None, :]
+        nu_g = nu0 + g * df
+        dnu = nu_g - v0l
+        sig = (gD[sl] / math.sqrt(2 * math.log(2)))[:, None]
+        z = (dnu + 1j * gLl) / (sig * math.sqrt(2))
+        prof = wofz(z).real / (sig * math.sqrt(2 * math.pi)) - pedl
+        k = np.clip(np.floor((nu_g - nu0) / dc).astype(int), 0, ncoarse - 2)
+        w = (nu_g - (nu0 + k * dc)) / dc
+        d0, d1 = nu0 + k * dc - v0l, nu0 + (k + 1) * dc - v0l
+        wing = ((1 - w) * (gLl / (math.pi * (d0 ** 2 + gLl ** 2)) - pedl)
+                + w * (gLl / (math.pi * (d1 ** 2 + gLl ** 2)) - pedl))
+        vals = Sl * (prof - wing)
+        ok = (g >= 0) & (g < nfine)
+        fine += np.bincount(g[ok], weights=vals[ok], minlength=nfine)
     nu_f = nu0 + np.arange(nfine) * df
     nu_c = nu0 + np.arange(ncoarse) * dc
     return fine + np.interp(nu_f, nu_c, coarse)
@@ -521,7 +535,7 @@ def transmission(st, xs, n2_cia=True, continuum_scale=1.0):
     ds_cm = st["ds"] * 100.0
     x_w = st["n_w"] / st["n_air"]
     u_w = st["n_w"] * ds_cm
-    u_a = st["n_air"] * ds_cm
+    u_a = (st["n_air"] - st["n_w"]) * ds_cm                # fixed-gas mole fractions are of dry air
     Uw, cw = xs.accumulate(st["p_hpa"] * (1 + 4 * x_w), st["T"], u_w)
     Ua, ca = xs.accumulate(st["p_hpa"], st["T"], u_a)
     tau_h2o = (Uw @ xs.sw).astype(float)
@@ -596,6 +610,18 @@ def selftest():
     expect = 1e-20 * (2 / math.pi) * math.atan(25 / 0.07)
     print(f"one-line integral {integ:.5e}, expected {expect:.5e}, ratio {integ / expect:.5f}")
     ok &= abs(integ / expect - 1) < 0.005
+    # the edge of the core: one line at three places against the coarse grid, against the Voigt profile on the
+    # fine grid to the cut (near = cut); 0.5-3 cm-1 from the centre within the coarse interpolation error
+    worst = 0.0
+    for c in (2500.0, 2500.05, 2500.023):
+        Lc = dict(L, nu=np.array([c]))
+        a = cross_section(Lc, 1013.25, 296.0, qtab, 2450.0, nfine)
+        r = cross_section(Lc, 1013.25, 296.0, qtab, 2450.0, nfine, near=25.0)
+        d = np.abs(2450.0 + np.arange(nfine) * 0.005 - c)
+        m = (d >= 0.5) & (d <= 3.0)
+        worst = max(worst, float(np.max(np.abs(a[m] / r[m] - 1))))
+    print(f"edge of the core (0.5-3 cm-1): worst relative difference {worst:.2e}")
+    ok &= worst < 0.01
     # band value of a flat optical depth
     nu = np.linspace(1990, 3345, 5000)
     ok &= abs(band_value(nu, np.full_like(nu, 0.3), (3, 5), 750) - math.exp(-0.3)) < 1e-12

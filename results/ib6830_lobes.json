@@ -1,30 +1,30 @@
 {
- "utc": "2026-12-07T18:27:41+00:00",
+ "utc": "2026-12-08T02:58:00+00:00",
  "python": "3.11.13",
  "numpy": "2.4.6",
  "scipy": "1.16.0",
  "platform": "macOS-27.2.1-arm64-arm-64bit",
  "probes": {
-  "SlantPathMwir.py": "4d6ee579d686c0047468124e7f87f5c798295c08ed5abf754069d697e5e3814c",
+  "SlantPathMwir.py": "db9c70d9e816d7ad40b334a7bd6facfc2a364a07d30e26f83459abbce9a7f909",
   "Era5RdaSubset.py": "d6ca29595008a79296429bba7ec2937cafdcbb8201123e2d12ec8c188ddefa00",
   "MieSpheres.py": "b7476c20ba925064eb4f354c1826316ab91ec8aed6a2fbcfca7128321908d361"
  },
  "scripts": {
   "climatology.py": "02933b09b53c72e84e9f16474a01c46be8efc53b8dfd32052b909e63ed1bafb2",
   "clouds_contrails.py": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d",
-  "common.py": "afb801da72ebac76192817bcc116e9c896711032866e4209802d8c4bbda34c2b",
+  "common.py": "e2e34af18bb4543d646806e18176383aa4b56119dfc012de9603de1344bc80b7",
   "compare_summary.py": "8dd841f7b9f667e76b0073ee2fd0ce45ddeeb4da82cbfe0d09b43a2b25a87861",
-  "compute_paths.py": "2567ebdc31ce6064bdf34ecdd7a9ff1b2e7ec3108bd2b4c36d673595860e72d5",
+  "compute_paths.py": "115cdbc9332048ef824f166659b31908ff6755007f45162ede4dffb96b2c1d4e",
   "fetch_climatology3d.py": "792a68e14524efbe123b7a51d6db05843d8bd30589553140ba97a0aabab4a321",
   "figures.py": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954",
   "frames_from_navair.py": "f4ff197b688d37d7c211fda1930bd0b0f62e111d0675ab3ad0b55feb78e71112",
-  "gimbal_blob.py": "546bcbec15d2c41c72f5bb59b43d01aa5f07b9f931e82c263f589ae058d50099",
+  "gimbal_blob.py": "4efbdec773dd7d716bfe4c7517e306e7a18575f0240771d1a6ca6d0f6dcea3a8",
   "glare.py": "cf5c94c1767721089ea21597ea045e47c6b2a3ce80e97c1e58ddc549467d2910",
-  "ib6830_core.py": "2653df96c5a69436720a0f26a44f1426fbb125a1f3ef911b894d99ce74259fa4",
+  "ib6830_core.py": "603471d7026f4fdd781b92122bc35097b363b7fb0dd1fedf68e155f679360c1c",
   "ib6830_lobe_marks.py": "80afe5dacae1cfcc4d9aa91a94a684f83a81e32f32507b47f9121f55ef9ba49f",
-  "ib6830_lobes.py": "5662fab4da55dc3201f97bcf3eb25dedbfd8c5e41458d0fbc65672efab9973dd",
+  "ib6830_lobes.py": "37b914756261c2295b98d2dc4f5e53cb713e7636329426697e856dce19d470cf",
   "inputs.py": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30",
-  "marik_figure.py": "daaaab90fa114e698529d523777426d2d39a0618f375cdf84b1922629ce1cd93",
+  "marik_figure.py": "a1c37b4a90e77a56b32149ab16671b758cf31754259eb5f33801db2d1156509a",
   "plume.py": "d71ae918c7c0d9454e3bf7ea6a0503baa6bbd439bda95432f366d6afb9dc045d",
   "provenance.py": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120",
   "soundings.py": "925f0f6a9def33739fa033e5044df325734b9fffa9b6cb89dd1ad8c8953bee75",
@@ -38,9 +38,1082 @@
  "video": "Chilean Navy 13-51-55 from HD 1080p.mp4",
  "video_sha256": "7260e74fd43e35bc44c49dda8005079a882e44ca1789422b5b5e4a457d935c93",
  "step": 2,
- "n_frames": 3542,
+ "n_frames": 3267,
  "n_wanted": 3593,
- "failures": [],
+ "failures": [
+  {
+   "frame": 1280,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1282,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1284,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1286,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1288,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1290,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1292,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1294,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1296,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1298,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1300,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1302,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1304,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1306,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1308,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1310,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1312,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1314,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1316,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1318,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1320,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1322,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1324,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1326,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1328,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1330,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1332,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1334,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 1336,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 6910,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 6912,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 6914,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 7083,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 7085,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8486,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8488,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8490,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8492,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8494,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8496,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8498,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8500,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8502,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8504,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8506,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8508,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8510,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8512,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8514,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8516,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8518,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8520,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8522,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8524,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8526,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8528,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8530,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8532,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8534,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8536,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8538,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8540,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8542,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8544,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8546,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8548,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8550,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8552,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8554,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 8679,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 9650,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 12724,
+   "error": "off the core: 203 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12726,
+   "error": "off the core: 201 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12728,
+   "error": "off the core: 201 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12730,
+   "error": "off the core: 201 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12732,
+   "error": "off the core: 198 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12734,
+   "error": "off the core: 197 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12736,
+   "error": "off the core: 196 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12738,
+   "error": "off the core: 195 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12740,
+   "error": "off the core: 196 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12742,
+   "error": "off the core: 200 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12744,
+   "error": "off the core: 197 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12746,
+   "error": "off the core: 197 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12748,
+   "error": "off the core: 196 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12764,
+   "error": "off the core: 192 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12766,
+   "error": "off the core: 189 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12768,
+   "error": "off the core: 194 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12780,
+   "error": "off the core: 181 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12782,
+   "error": "off the core: 179 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12784,
+   "error": "off the core: 179 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12786,
+   "error": "off the core: 181 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12788,
+   "error": "off the core: 179 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12790,
+   "error": "off the core: 177 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12792,
+   "error": "off the core: 178 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12794,
+   "error": "off the core: 181 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12796,
+   "error": "off the core: 181 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12798,
+   "error": "off the core: 185 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12800,
+   "error": "off the core: 182 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12802,
+   "error": "off the core: 182 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12804,
+   "error": "off the core: 182 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12806,
+   "error": "off the core: 183 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12808,
+   "error": "off the core: 181 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12810,
+   "error": "off the core: 179 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12812,
+   "error": "off the core: 180 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12814,
+   "error": "off the core: 182 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12816,
+   "error": "off the core: 182 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12818,
+   "error": "off the core: 180 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12820,
+   "error": "off the core: 179 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12822,
+   "error": "off the core: 179 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12824,
+   "error": "off the core: 179 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12826,
+   "error": "off the core: 178 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12828,
+   "error": "off the core: 178 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12830,
+   "error": "off the core: 178 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12832,
+   "error": "off the core: 178 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12834,
+   "error": "off the core: 178 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12836,
+   "error": "off the core: 177 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12838,
+   "error": "off the core: 176 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12840,
+   "error": "off the core: 176 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12842,
+   "error": "off the core: 177 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12844,
+   "error": "off the core: 176 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12846,
+   "error": "off the core: 176 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12848,
+   "error": "off the core: 181 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12850,
+   "error": "off the core: 181 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12852,
+   "error": "off the core: 175 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12854,
+   "error": "off the core: 175 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12856,
+   "error": "off the core: 174 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 12858,
+   "error": "off the core: 175 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 13116,
+   "error": "off the core: 196 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 13134,
+   "error": "off the core: 201 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 13140,
+   "error": "off the core: 202 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 14906,
+   "error": "off the core: 81 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 14992,
+   "error": "off the core: 108 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 14994,
+   "error": "off the core: 109 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 14996,
+   "error": "off the core: 111 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15016,
+   "error": "off the core: 43 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15020,
+   "error": "off the core: 52 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15024,
+   "error": "off the core: 48 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15026,
+   "error": "off the core: 42 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15028,
+   "error": "off the core: 53 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15030,
+   "error": "off the core: 52 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15032,
+   "error": "off the core: 52 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15034,
+   "error": "off the core: 52 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15036,
+   "error": "off the core: 53 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15038,
+   "error": "off the core: 54 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15040,
+   "error": "off the core: 50 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15042,
+   "error": "off the core: 52 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15044,
+   "error": "off the core: 51 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15046,
+   "error": "off the core: 54 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15048,
+   "error": "off the core: 54 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15050,
+   "error": "off the core: 53 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15052,
+   "error": "off the core: 48 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15054,
+   "error": "off the core: 47 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15476,
+   "error": "off the core: 48 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15478,
+   "error": "off the core: 52 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15480,
+   "error": "off the core: 53 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15482,
+   "error": "off the core: 56 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15484,
+   "error": "off the core: 56 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15486,
+   "error": "off the core: 55 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15488,
+   "error": "off the core: 56 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15490,
+   "error": "off the core: 55 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15492,
+   "error": "off the core: 55 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15494,
+   "error": "off the core: 54 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15496,
+   "error": "off the core: 53 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15498,
+   "error": "off the core: 53 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15500,
+   "error": "off the core: 54 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15502,
+   "error": "off the core: 57 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15504,
+   "error": "off the core: 57 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15506,
+   "error": "off the core: 57 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15508,
+   "error": "off the core: 57 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15510,
+   "error": "off the core: 58 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15512,
+   "error": "off the core: 59 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15514,
+   "error": "off the core: 60 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15516,
+   "error": "off the core: 58 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15518,
+   "error": "off the core: 57 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15520,
+   "error": "off the core: 60 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15522,
+   "error": "off the core: 60 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15524,
+   "error": "off the core: 57 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15526,
+   "error": "off the core: 57 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15528,
+   "error": "off the core: 55 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15530,
+   "error": "off the core: 57 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15532,
+   "error": "off the core: 56 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15534,
+   "error": "off the core: 56 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15536,
+   "error": "off the core: 54 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15594,
+   "error": "off the core: 36 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15596,
+   "error": "off the core: 60 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15598,
+   "error": "off the core: 30 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15600,
+   "error": "off the core: 39 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15602,
+   "error": "off the core: 38 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15604,
+   "error": "off the core: 38 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15606,
+   "error": "off the core: 40 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15608,
+   "error": "off the core: 32 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15610,
+   "error": "off the core: 38 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15667,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 15669,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 15671,
+   "error": "off the core: 67 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15673,
+   "error": "off the core: 64 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15675,
+   "error": "off the core: 61 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15677,
+   "error": "off the core: 62 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15679,
+   "error": "off the core: 61 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15681,
+   "error": "off the core: 63 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15683,
+   "error": "off the core: 64 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15685,
+   "error": "off the core: 65 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15687,
+   "error": "off the core: 65 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15689,
+   "error": "off the core: 72 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15691,
+   "error": "off the core: 66 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15693,
+   "error": "off the core: 67 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15695,
+   "error": "off the core: 64 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15697,
+   "error": "off the core: 64 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15699,
+   "error": "off the core: 65 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15701,
+   "error": "off the core: 65 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15703,
+   "error": "off the core: 67 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15705,
+   "error": "off the core: 67 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15707,
+   "error": "off the core: 45 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15709,
+   "error": "off the core: 44 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15711,
+   "error": "off the core: 68 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15713,
+   "error": "off the core: 70 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15715,
+   "error": "off the core: 48 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15717,
+   "error": "off the core: 69 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15719,
+   "error": "off the core: 70 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15721,
+   "error": "off the core: 71 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15723,
+   "error": "off the core: 71 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15725,
+   "error": "off the core: 71 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15727,
+   "error": "off the core: 69 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15729,
+   "error": "off the core: 72 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15731,
+   "error": "off the core: 52 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15733,
+   "error": "off the core: 71 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15735,
+   "error": "off the core: 68 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15737,
+   "error": "off the core: 71 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15739,
+   "error": "off the core: 72 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15741,
+   "error": "off the core: 69 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15743,
+   "error": "off the core: 75 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15745,
+   "error": "off the core: 80 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15747,
+   "error": "off the core: 80 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15749,
+   "error": "off the core: 55 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15751,
+   "error": "off the core: 46 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15753,
+   "error": "off the core: 75 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15755,
+   "error": "off the core: 54 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15757,
+   "error": "off the core: 76 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15759,
+   "error": "off the core: 76 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15761,
+   "error": "off the core: 56 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15763,
+   "error": "off the core: 74 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15765,
+   "error": "off the core: 75 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15767,
+   "error": "off the core: 78 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15769,
+   "error": "off the core: 76 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15773,
+   "error": "off the core: 80 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15777,
+   "error": "off the core: 82 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15779,
+   "error": "off the core: 82 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15785,
+   "error": "off the core: 84 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 15827,
+   "error": "off the core: 103 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 17292,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17294,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17296,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17298,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17300,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17302,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17304,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17306,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17308,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17310,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17312,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17314,
+   "error": "no core: ib6830_core.py found no clipped glare core in this frame"
+  },
+  {
+   "frame": 17418,
+   "error": "off the core: 162 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 17444,
+   "error": "off the core: 86 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 17450,
+   "error": "off the core: 97 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 17460,
+   "error": "off the core: 94 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 17466,
+   "error": "off the core: 97 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 17468,
+   "error": "off the core: 99 px from the core of ib6830_core.py"
+  },
+  {
+   "frame": 17470,
+   "error": "off the core: 99 px from the core of ib6830_core.py"
+  }
+ ],
  "check": [
   {
    "frame": 10450,
@@ -50,8 +1123,8 @@
    "ref_width": 40,
    "beyond": true,
    "clipped": 380,
-   "clip_l": 172,
-   "clip_r": 194,
+   "clip_l": 179.0,
+   "clip_r": 201.0,
    "feret": 36.6742416417845,
    "background": 225.21962187783842,
    "noise": 3.7920898521052013,
@@ -67,8 +1140,8 @@
    "ref_width": 52,
    "beyond": true,
    "clipped": 713,
-   "clip_l": 369,
-   "clip_r": 331,
+   "clip_l": 375.5,
+   "clip_r": 337.5,
    "feret": 45.617978911828175,
    "background": 212.8057508169613,
    "noise": 5.9102115654066925,
@@ -84,8 +1157,8 @@
    "ref_width": 30,
    "beyond": true,
    "clipped": 228,
-   "clip_l": 117,
-   "clip_r": 102,
+   "clip_l": 121.5,
+   "clip_r": 106.5,
    "feret": 28.653097563788805,
    "background": 210.1280249134025,
    "noise": 3.3045223571155566,
@@ -101,8 +1174,8 @@
    "ref_width": 44,
    "beyond": true,
    "clipped": 147,
-   "clip_l": 147,
-   "clip_r": 0,
+   "clip_l": 147.0,
+   "clip_r": 0.0,
    "feret": 51.0,
    "background": 183.08362136786502,
    "noise": 2.5320689817572166,
@@ -118,8 +1191,8 @@
    "ref_width": 29,
    "beyond": true,
    "clipped": 52,
-   "clip_l": 20,
-   "clip_r": 27,
+   "clip_l": 22.5,
+   "clip_r": 29.5,
    "feret": 18.027756377319946,
    "background": 182.26365177980713,
    "noise": 2.4358731938498583,
@@ -135,8 +1208,8 @@
    "ref_width": 36,
    "beyond": true,
    "clipped": 102,
-   "clip_l": 58,
-   "clip_r": 44,
+   "clip_l": 58.0,
+   "clip_r": 44.0,
    "feret": 24.596747752497688,
    "background": 187.4312900802704,
    "noise": 4.389699814260724,
@@ -152,8 +1225,8 @@
    "ref_width": 35,
    "beyond": true,
    "clipped": 199,
-   "clip_l": 105,
-   "clip_r": 89,
+   "clip_l": 107.5,
+   "clip_r": 91.5,
    "feret": 31.78049716414141,
    "background": 180.8168061678912,
    "noise": 3.1698275625013594,

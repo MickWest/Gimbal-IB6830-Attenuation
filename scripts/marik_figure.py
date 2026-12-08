@@ -19,7 +19,6 @@ which is set to zero. The script stops if the image size or the icon's wing row 
 """
 import argparse
 import hashlib
-import math
 import os
 import sys
 
@@ -28,7 +27,7 @@ from PIL import Image
 from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import NM, RESULTS, write_json  # noqa: E402
+from common import NM, RESULTS, feret_corners, write_json  # noqa: E402
 
 ICON = (531, 669, 786, 1158)                    # y0, y1, x0, x1
 INSET = (655, 1445)                             # y, x: lower-right inset starts here
@@ -38,20 +37,15 @@ FOV_DEG, FRAME_PX = 0.35, 428
 
 
 def feret(mask, seed):
+    """The Feret length of the region that holds the seed: the distance between its two farthest pixel corners, the
+    measure of the frames (common.feret_corners; before 2026-12-07 the farthest pixel centres plus one pixel)."""
     lab, _ = ndimage.label(mask)
     k = lab[seed]
     ys, xs = np.nonzero(lab == k)
-    pts = np.c_[xs, ys].astype(float)
-    pts -= pts.mean(0)
-    best = (0.0, 0.0)
-    for ang in np.arange(0.0, 180.0, 0.25):
-        u = np.array([math.cos(math.radians(ang)), math.sin(math.radians(ang))])
-        p = pts @ u
-        if p.max() - p.min() + 1 > best[0]:
-            best = (float(p.max() - p.min() + 1), float(ang))
+    length, angle = feret_corners(xs, ys)
     h, w = mask.shape
     touches = bool(xs.min() == 0 or ys.min() == 0 or xs.max() == w - 1 or ys.max() == h - 1)
-    return dict(area_px=int(len(xs)), feret_px=best[0], feret_angle_deg=best[1], touches_edge=touches)
+    return dict(area_px=int(len(xs)), feret_px=length, feret_angle_deg=angle, touches_edge=touches)
 
 
 def main():

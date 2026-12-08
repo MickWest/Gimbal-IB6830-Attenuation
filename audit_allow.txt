@@ -9,3 +9,4 @@
 3.7    # ATFLIR band edge, um (input)
 15800  # frame number named in the earlier measurement
 25010  # Gimbal HUD altitude, ft (input)
+1030   # last frame of the Gimbal Navy release (frames 0-1030)

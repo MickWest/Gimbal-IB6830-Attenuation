@@ -1,5 +1,5 @@
 {
- "made_utc": "2026-12-07T18:18:31+00:00",
+ "made_utc": "2026-12-08T03:03:08+00:00",
  "licences": {
   "era5": "ERA5 (Hersbach et al. 2020, doi:10.24381/cds.bd0915c6), Copernicus Climate Change Service licence; subset from NCAR RDA ds633.0 (doi:10.5065/BH6N-5N20)",
   "hitran": "HITRAN2020 (Gordon et al. 2022, doi:10.1016/j.jqsrt.2021.107949), HITRANonline terms",
@@ -13495,7 +13495,7 @@
    "kind": "derived",
    "bytes": 2484,
    "sha256": "d7da1e89380c3cfec2072883a9c59795d405ef58675038dc7dd7dbbc8ebea2ef",
-   "fetched_utc": "2026-12-07T10:07:54+00:00",
+   "fetched_utc": "2026-12-08T02:52:23+00:00",
    "fetched_utc_source": "file modification time",
    "note": "made by scripts/soundings.py from the IGRA zip; must not change"
   },
@@ -13504,7 +13504,7 @@
    "kind": "derived",
    "bytes": 10172,
    "sha256": "c960fe54b91d110a991023a186ad45f8b0bfcbbbb87c885515ee42ebe213b669",
-   "fetched_utc": "2026-12-07T10:07:52+00:00",
+   "fetched_utc": "2026-12-08T02:52:20+00:00",
    "fetched_utc_source": "file modification time",
    "note": "made by scripts/soundings.py from the IGRA zip; must not change"
   },
@@ -13513,7 +13513,7 @@
    "kind": "derived",
    "bytes": 9285,
    "sha256": "f63553ca264a0829b82dc51a2ffe926b8263a416915226f797160cecbdd6ba25",
-   "fetched_utc": "2026-12-07T10:07:53+00:00",
+   "fetched_utc": "2026-12-08T02:52:21+00:00",
    "fetched_utc_source": "file modification time",
    "note": "made by scripts/soundings.py from the IGRA zip; must not change"
   },
@@ -13522,7 +13522,7 @@
    "kind": "derived",
    "bytes": 9504,
    "sha256": "e66f3289ab42bf1f08307e625dcd0fe205a70bd8a9dfb372df1a5d85dcf1d40b",
-   "fetched_utc": "2026-12-07T10:07:54+00:00",
+   "fetched_utc": "2026-12-08T02:52:22+00:00",
    "fetched_utc_source": "file modification time",
    "note": "made by scripts/soundings.py from the IGRA zip; must not change"
   },
@@ -13612,7 +13612,7 @@
    "kind": "derived",
    "bytes": 86060,
    "sha256": "e89cde4167836ee5852718e8d7351c64ec43ec6925f021d0d4ed319470ffd9c8",
-   "fetched_utc": "2026-12-07T10:08:53+00:00",
+   "fetched_utc": "2026-12-08T02:53:20+00:00",
    "fetched_utc_source": "file modification time",
    "note": "made by scripts/frames_from_navair.py; holds the SHA-256 of each of the 1031 frames (the frames are not in the manifest one by one)",
    "rebuilt": true
@@ -13620,10 +13620,10 @@
   {
    "path": "data/xs_table_cut25.npz",
    "kind": "derived",
-   "bytes": 158203217,
-   "sha256": "3440e6aa92dc69cb51c614f8b0bffac12fb4e88923b66df141718c429ac2943b",
-   "content_sha256": "54a69409e124d13d8c8d9a75963c4a09f4364d97a3cbca3e915b203a91cde2f1",
-   "fetched_utc": "2026-12-07T10:05:40+00:00",
+   "bytes": 158195842,
+   "sha256": "f22c3009708b03aa8771da99d47685657ed66279d733b1287e9b65f5763cc4c8",
+   "content_sha256": "9fd2ad5612c73bdd51148b6c1bc28a368c840c08cf4fcb7ace69b764cb79a2ca",
+   "fetched_utc": "2026-12-08T02:49:44+00:00",
    "fetched_utc_source": "file modification time",
    "note": "SlantPathMwir.py tables --hitran data/hitran --out data/xs_table_cut25.npz",
    "rebuilt": true
@@ -13631,10 +13631,10 @@
   {
    "path": "data/xs_table_fixedcut5.npz",
    "kind": "derived",
-   "bytes": 158329116,
-   "sha256": "c5594755658b69e0b861625217d20d4b6631de6e4f4e97da38bd911894798ade",
-   "content_sha256": "8e7d43482bc379b2e122f8bd4a6966d6cbc7c2096fe4a143b0335d8a371a3237",
-   "fetched_utc": "2026-12-07T10:06:30+00:00",
+   "bytes": 158321699,
+   "sha256": "f083a921c26ef88be35b7aac410847cd2ab877b42b958ed046e0b3ba90f6a2c7",
+   "content_sha256": "a4fd5d878d2848a723dabb7ce0ef8249922a12d076a119caa091e4bd35d1f818",
+   "fetched_utc": "2026-12-08T02:50:55+00:00",
    "fetched_utc_source": "file modification time",
    "note": "SlantPathMwir.py tables --hitran data/hitran --fixed-cut 5 --out data/xs_table_fixedcut5.npz",
    "rebuilt": true

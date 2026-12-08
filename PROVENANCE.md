@@ -1,6 +1,6 @@
 # Provenance of the inputs
 
-Made by `scripts/provenance.py` from `inputs_manifest.json` (written 2026-12-07T18:18:31+00:00). The manifest has the URL, fetch time, size and SHA-256 of each of the 1685 files; this page groups them. `python3 -I scripts/inputs.py check` checks the files on disk against it, and `python3 -I scripts/inputs.py fetch` downloads them again.
+Made by `scripts/provenance.py` from `inputs_manifest.json` (written 2026-12-08T03:03:08+00:00). The manifest has the URL, fetch time, size and SHA-256 of each of the 1685 files; this page groups them. `python3 -I scripts/inputs.py check` checks the files on disk against it, and `python3 -I scripts/inputs.py fetch` downloads them again.
 
 ## Data sources and licences
 
@@ -75,10 +75,10 @@ https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/201501/
 | `data/mtckd/absco-ref_wv-mt-ckd.nc` | 83576 | `69944eb8b045c268` | https://raw.githubusercontent.com/AER-RC/MT_CKD_H2O/7ef52feaf18fb91eebf565edf67c3ba89126ee0f/data/absco-ref_wv-mt-ckd.nc (fetched from the master branch, which was commit 7ef52feaf18fb91eebf565edf67c3ba89126ee0f ('changes for release of mt4.3', 2024-04-17); the URL names that commit) | 2026-12-07T06:50:19 (file time) |
 | `data/igra/raw/USM00072206-data.txt.zip` | 86236205 | `203eeb6df955885b` | https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-por/USM00072206-data.txt.zip (station period of record; grows daily); changes in place at the source | 2026-12-07T07:04:48 |
 | `data/igra/raw/CIM00085586-data.txt.zip` | 17541067 | `dbc38eb0793b6559` | https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-por/CIM00085586-data.txt.zip (station period of record; grows daily); changes in place at the source | 2026-12-07T07:04:55 |
-| `data/igra/extracted_CIM00085586_2014-11-11_12Z.csv` | 2484 | `d7da1e89380c3cfe` | made by scripts/soundings.py from the IGRA zip; must not change | 2026-12-07T10:07:54 (file time) |
-| `data/igra/extracted_USM00072206_2015-01-21_00Z.csv` | 10172 | `c960fe54b91d110a` | made by scripts/soundings.py from the IGRA zip; must not change | 2026-12-07T10:07:52 (file time) |
-| `data/igra/extracted_USM00072206_2015-01-22_00Z.csv` | 9285 | `f63553ca264a0829` | made by scripts/soundings.py from the IGRA zip; must not change | 2026-12-07T10:07:53 (file time) |
-| `data/igra/extracted_USM00072206_2015-01-25_00Z.csv` | 9504 | `e66f3289ab42bf1f` | made by scripts/soundings.py from the IGRA zip; must not change | 2026-12-07T10:07:54 (file time) |
+| `data/igra/extracted_CIM00085586_2014-11-11_12Z.csv` | 2484 | `d7da1e89380c3cfe` | made by scripts/soundings.py from the IGRA zip; must not change | 2026-12-08T02:52:23 (file time) |
+| `data/igra/extracted_USM00072206_2015-01-21_00Z.csv` | 10172 | `c960fe54b91d110a` | made by scripts/soundings.py from the IGRA zip; must not change | 2026-12-08T02:52:20 (file time) |
+| `data/igra/extracted_USM00072206_2015-01-22_00Z.csv` | 9285 | `f63553ca264a0829` | made by scripts/soundings.py from the IGRA zip; must not change | 2026-12-08T02:52:21 (file time) |
+| `data/igra/extracted_USM00072206_2015-01-25_00Z.csv` | 9504 | `e66f3289ab42bf1f` | made by scripts/soundings.py from the IGRA zip; must not change | 2026-12-08T02:52:22 (file time) |
 | `data/igra/CIM00085586_2014-11-11_12Z.csv` | 1752 | `b5b126d115c51eed` | an earlier extraction of the same sounding, used by soundings.py as a check | 2026-12-07T07:04:27 (file time) |
 | `data/igra/USM00072206_2015-01-25_00Z.csv` | 3731 | `f2173167f35084c0` | an earlier extraction of the same sounding, used by soundings.py as a check | 2026-12-07T07:04:27 (file time) |
 | `data/geometry/Chile Chopper Track from video GPSTime.kml` | 2455 | `394b8a76cde92b4f` | Sitrec repository, data/chilean/, commit 71cff6a89bc1475df224756de689090cdd187ded | 2026-12-07T07:00:17 (file time) |
@@ -88,9 +88,9 @@ https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/201501/
 | `data/geometry/BlobMeasurements.csv` | 7894 | `27cc7cff706bbe9d` | IB6830 reference study (same commit): glare sizes for each lobe, D50 and D10 | 2026-12-07T07:00:17 (file time) |
 | `data/geometry/Measurements.json` | 209795 | `9b6e601bd4a350ac` | IB6830 reference study (same commit): whole-glare half-height sizes and clipping | 2026-12-07T07:00:17 (file time) |
 | `data/geometry/ObservedHUDIntervals.json` | 11523 | `f102baba6c4fba5e` | IB6830 reference study (same commit): the camera mode (IR or EO) and the focal length of each frame interval, read from the video's symbology | 2026-12-07T09:05:41 (file time) |
-| `data/frames_navair428/frames_manifest.json` | 86060 | `e89cde4167836ee5` | made by scripts/frames_from_navair.py; holds the SHA-256 of each of the 1031 frames (the frames are not in the manifest one by one) | 2026-12-07T10:08:53 (file time) |
-| `data/xs_table_cut25.npz` | 158203217 | `3440e6aa92dc69cb` | SlantPathMwir.py tables --hitran data/hitran --out data/xs_table_cut25.npz | 2026-12-07T10:05:40 (file time) |
-| `data/xs_table_fixedcut5.npz` | 158329116 | `c5594755658b69e0` | SlantPathMwir.py tables --hitran data/hitran --fixed-cut 5 --out data/xs_table_fixedcut5.npz | 2026-12-07T10:06:30 (file time) |
+| `data/frames_navair428/frames_manifest.json` | 86060 | `e89cde4167836ee5` | made by scripts/frames_from_navair.py; holds the SHA-256 of each of the 1031 frames (the frames are not in the manifest one by one) | 2026-12-08T02:53:20 (file time) |
+| `data/xs_table_cut25.npz` | 158195842 | `f22c3009708b03aa` | SlantPathMwir.py tables --hitran data/hitran --out data/xs_table_cut25.npz | 2026-12-08T02:49:44 (file time) |
+| `data/xs_table_fixedcut5.npz` | 158321699 | `f083a921c26ef88b` | SlantPathMwir.py tables --hitran data/hitran --fixed-cut 5 --out data/xs_table_fixedcut5.npz | 2026-12-08T02:50:55 (file time) |
 
 ## Inputs that a person supplies
 
