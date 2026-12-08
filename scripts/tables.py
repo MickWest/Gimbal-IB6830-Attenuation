@@ -103,20 +103,54 @@ def t_sac():
 
 def t_trail():
     rows = []
+    pairs = {"left": ("left_outer", "left_inner"), "right": ("right_inner", "right_outer")}
     for fr, v in S["ib6830_trail"].items():
-        def ice(case, line):
-            x = v["ice"][case][line]["R20"]
-            return f"{x['mw10']:.2f}-{x['mw25']:.2f}"
+        def ice(case, lobe, R="Rdil"):                 # the two engines of the lobe, outer first, each over 10-25 g/m
+            cells = []
+            for e in sorted(pairs[lobe], key=lambda e: 0 if "outer" in e else 1):
+                vals = [v["ice"][case][e][R][mw] for mw in ("mw10", "mw25")]
+                cells.append("0" if max(vals) == 0 else f"{min(vals):.2f}-{max(vals):.2f}")
+            return " / ".join(cells)
         d = v["direction"]["era5"]
         rows.append([fr, f"{v['wind_from_deg']:.0f} deg, {v['wind_m_s']:.1f} m/s", f"{v['aspect_ground_deg']:.1f} / {v['aspect_air_deg']:.1f}",
                      ice("era5_ice0.05s", "left"), ice("era5_ice0.05s", "right"), ice("era5_ice0.5s", "left"),
                      ice("era5_ice0.5s", "right"), ice("era5_ice1s", "right"),
                      "-" if not d else f"{d['measured_deg_above_right']:.1f} / {d['model_deg_above_right']:.1f}"])
     return table(["Frame", "ERA5 wind at the aircraft (from)", "Aspect from tail-on, ground / air (deg)",
-                  "Ice on the left-lobe line, ice from 0.05 s (g/m2)", "Right-lobe line, from 0.05 s",
-                  "Left-lobe line, from 0.5 s", "Right-lobe line, from 0.5 s", "Right-lobe line, from 1 s",
+                  "Ice on the lines to the left-lobe engines (outer / inner), ice from 0.05 s (g/m2)",
+                  "Right-lobe engines (outer / inner), from 0.05 s", "Left-lobe engines, from 0.5 s",
+                  "Right-lobe engines, from 0.5 s", "Right-lobe engines, from 1 s",
                   "Trail direction above image-right, measured / model (deg)"],
                  rows, ["---", "---"] + ["---:"] * 7)
+
+
+def t_lobe_signal():
+    ls = S["trail_lobe_signal_fraction"]
+    rows = []
+    for a0 in ("0.05", "0.5", "1"):
+        for lobe in ("left", "right"):
+            rows.append([f"{a0} s", lobe] + [f"{ls[f'ice{a0}s_{lobe}_{R}'][0]:.2f}" for R in ("R2", "R5", "R10", "R20", "R40", "Rdil")])
+    return table(["Ice from", "Lobe", "R 2 m", "R 5 m", "R 10 m", "R 20 m", "R 40 m", "Dilution law"], rows,
+                 ["---", "---"] + ["---:"] * 6)
+
+
+def t_engines():
+    e = S.get("ib6830_engines")
+    if not e:
+        return "(no results/ib6830_sources.json: run scripts/ib6830_sources.py with the IB6830 video)"
+    rows = []
+    for f, d in e["frames"].items():
+        for kind in ("moffat", "gaussian"):
+            g = lambda k, p=1: f"{d[f'{kind}_{k}']:.{p}f} +- {d[f'{kind}_{k}_sd']:.{p}f}"
+            rows.append([f if kind == "moffat" else "", str(d["focal_mm"]) if kind == "moffat" else "", kind,
+                         f"{d[f'{kind}_data_width_m']:.1f} x {d[f'{kind}_data_height_m']:.1f}",
+                         f"{d[f'{kind}_model_width_m']:.1f} x {d[f'{kind}_model_height_m']:.1f}",
+                         f"{d[f'{kind}_one_source_width_m']:.1f} x {d[f'{kind}_one_source_height_m']:.1f}",
+                         f"{d[f'{kind}_all_at_one_place_width_m']:.1f} x {d[f'{kind}_all_at_one_place_height_m']:.1f}",
+                         g("all_at_one_place_long_over_wingspan", 2), g("chi2_per_pixel", 1), g("roll_deg", 1)])
+    return table(["Frame", "Focal (mm)", "Kernel", "Glare box at half height (m)", "Model box (m)",
+                  "One engine (m)", "Four engines at one place (m)", "Four at one place, long side (wingspans)",
+                  "chi2 per pixel", "Roll of the layout (deg)"], rows, ["---", "---", "---"] + ["---:"] * 7)
 
 
 def t_halve():

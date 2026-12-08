@@ -19,7 +19,7 @@
    "name": "Chilean Navy 13-51-55 from HD 1080p.mp4",
    "sha256": "7260e74fd43e35bc44c49dda8005079a882e44ca1789422b5b5e4a457d935c93",
    "source": "the Chilean Navy video of IB6830 (11 November 2014), an HD 1080p copy held by the author; the earlier IB6830 study used the same copy. It is the author's copy, with no public source",
-   "note": "optional: ib6830_lobe_marks.py, ib6830_core.py and ib6830_lobes.py read it (IB6830_VIDEO); without it, results/ib6830_*.json and .csv are used as they are"
+   "note": "optional: ib6830_lobe_marks.py, ib6830_core.py, ib6830_lobes.py and ib6830_sources.py read it (IB6830_VIDEO); without it, results/ib6830_*.json and .csv are used as they are"
   },
   {
    "name": "archived X posts",

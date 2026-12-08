@@ -13,7 +13,7 @@ import statistics
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import RESULTS, write_json  # noqa: E402
+from common import A340_ENGINES as ENGINES, A340_PAIRS as PAIRS, RESULTS, write_json  # noqa: E402
 
 BANDS = {"MX15": "MX15_3-5um_750K", "ATFLIR": "ATFLIR_3.7-5um_750K"}
 IB_LATE = (10450, 11000, 14200, 15400, 17350, 17600)
@@ -186,6 +186,65 @@ def main():
                                           clipped_right_px=r["clipped_lobes"]["right"]["clipped_px"],
                                           hand_right_clipped_fraction=r["marks"]["right"]["hand_core_clipped_fraction"])
                              for f, r in lm.items()}
+    src_path = os.path.join(RESULTS, "ib6830_sources.json")
+    if os.path.exists(src_path):                                 # the four engines and one shared kernel (ib6830_sources.py)
+        Q = load("ib6830_sources.json")
+        fr_, rs_ = Q["frames"], Q["run_stats"]
+        KEYS = ("one_source_width_m", "one_source_height_m", "one_source_long_m", "one_source_long_over_wingspan",
+                "all_at_one_place_width_m", "all_at_one_place_height_m", "all_at_one_place_long_m",
+                "all_at_one_place_long_over_wingspan", "data_width_m", "data_height_m", "model_width_m", "model_height_m",
+                "chi2_per_pixel", "roll_deg", "right_over_left", "ax_px", "ay_px")
+        eng = {}
+        for f in ("10450", "11000", "14200"):
+            ref_ = fr_[f]
+            d = dict(focal_mm=ref_["focal_mm"], range_km=ref_["range_km"], run_frames=rs_[f"{f}_moffat"]["chi2_per_pixel"]["n"],
+                     outer_separation_m=ref_["outer_separation_px"] * ref_["mrad_per_px"] * ref_["range_km"],
+                     pair_centroid_separation_m=ref_["pair_centroid_separation_px"] * ref_["mrad_per_px"] * ref_["range_km"],
+                     outer_separation_px=ref_["outer_separation_px"],
+                     free_scale=ref_["fits"]["moffat_pairs_free_scale"]["scale"],
+                     free_scale_gaussian=ref_["fits"]["gaussian_pairs_free_scale"]["scale"],
+                     free_scale_one_source_long_m=ref_["fits"]["moffat_pairs_free_scale"]["one_source_long_m"],
+                     free_scale_all_long_m=ref_["fits"]["moffat_pairs_free_scale"]["all_at_one_place_long_m"],
+                     equal_one_source_long_m=ref_["fits"]["moffat_equal"]["one_source_long_m"],
+                     equal_all_long_m=ref_["fits"]["moffat_equal"]["all_at_one_place_long_m"])
+            for kind in ("moffat", "gaussian"):
+                for k in KEYS:
+                    st_ = rs_[f"{f}_{kind}"].get(k)
+                    if st_:
+                        d[f"{kind}_{k}"], d[f"{kind}_{k}_sd"] = st_["mean"], st_["sd"]
+            eng[f] = d
+        both = lambda k: span(eng[f][f"{kind}_{k}"] for f in eng for kind in ("moffat", "gaussian"))
+        out["ib6830_engines"] = dict(
+            frames=eng, video_sha256=Q["video_sha256"],
+            run_left_out={f: {kind: rs_[f"{f}_{kind}"].get("left_out", []) for kind in ("moffat", "gaussian")} for f in eng},
+            run_frames_used=span(rs_[f"{f}_{kind}"]["chi2_per_pixel"]["n"] for f in eng for kind in ("moffat", "gaussian")),
+            one_long_m=both("one_source_long_m"), one_long_over_wingspan=both("one_source_long_over_wingspan"),
+            one_width_m=both("one_source_width_m"), one_height_m=both("one_source_height_m"),
+            all_long_m=both("all_at_one_place_long_m"), all_long_over_wingspan=both("all_at_one_place_long_over_wingspan"),
+            all_width_m=both("all_at_one_place_width_m"), all_height_m=both("all_at_one_place_height_m"),
+            data_width_m=both("data_width_m"), data_height_m=both("data_height_m"),
+            model_width_m=both("model_width_m"), model_height_m=both("model_height_m"),
+            chi2_per_pixel=both("chi2_per_pixel"), roll_deg=both("roll_deg"), right_over_left=both("right_over_left"),
+            free_scale=span(eng[f][k] for f in eng for k in ("free_scale", "free_scale_gaussian")),
+            run_sd_one_long_m=span(eng[f][f"{kind}_one_source_long_m_sd"] for f in eng for kind in ("moffat", "gaussian")),
+            run_sd_all_long_m=span(eng[f][f"{kind}_all_at_one_place_long_m_sd"] for f in eng for kind in ("moffat", "gaussian")),
+            kernel_difference_all_long=max(abs(eng[f]["gaussian_all_at_one_place_long_m"] / eng[f]["moffat_all_at_one_place_long_m"] - 1)
+                                           for f in eng),
+            kernel_difference_one_long=max(abs(eng[f]["gaussian_one_source_long_m"] / eng[f]["moffat_one_source_long_m"] - 1)
+                                           for f in eng),
+            layout_share_of_length=span(1 - eng[f][f"{kind}_all_at_one_place_long_m"] / eng[f][f"{kind}_data_width_m"]
+                                        for f in eng for kind in ("moffat", "gaussian")),
+            outer_separation_m=span(eng[f]["outer_separation_m"] for f in eng),
+            outer_separation_over_wingspan=span(eng[f]["outer_separation_m"] / 63.45 for f in eng),
+            gimbal_far_over_ib_all_wingspans=span(
+                out["glare"]["gimbal_glare"][p_]["fov0.35"]["far"]["over_FA18EF"] / eng[f][f"{kind}_all_at_one_place_long_over_wingspan"]
+                for p_ in ("white-hot_L50_feret", "black-hot_L50_feret") for f in eng for kind in ("moffat", "gaussian")),
+            ib_all_over_gimbal_far_m=span(
+                eng[f][f"{kind}_all_at_one_place_long_m"] / out["glare"]["gimbal_glare"][p_]["fov0.35"]["far"]["length_m"]
+                for p_ in ("white-hot_L50_feret", "black-hot_L50_feret") for f in eng for kind in ("moffat", "gaussian")),
+            trail_frames={f: dict(trail=fr_[f]["trail"], one_long_m=fr_[f]["fits"]["moffat_pairs"]["one_source_long_m"],
+                                  all_long_m=fr_[f]["fits"]["moffat_pairs"]["all_at_one_place_long_m"])
+                          for f in fr_ if f in ("1408", "10850", "15400", "15800", "17350", "17600")})
     sz = out["glare"]["ib6830_sizes"]
     out["glare"]["ib6830_angle_fall_1408_14200"] = 1 - sz["14200"]["d_eq_mrad"] / sz["1408"]["d_eq_mrad"]   # M-18r2
     out["glare"]["ib6830_long_over_wingspan_675_1012"] = dict(
@@ -236,20 +295,59 @@ def main():
                                    speed_ground_fit=geo[f]["speed_ground_fit_m_s"], speed_ground_4s=geo[f]["speed_ground_4s_m_s"],
                                    aspect_ground_deg=geo[f]["aspect_ground_deg"], aspect_air_deg=geo[f]["aspect_air_deg"],
                                    range_km=geo[f]["range_km"], target_h_m=geo[f]["target_h_m"],
+                                   pair_separation_mrad=geo[f]["pair_separation_mrad"], dilution=geo[f]["dilution"],
                                    ice={f"{w}_ice{a0}s": {ln: geo[f]["cases"][f"{w}_sink1_ice{a0}s"][f"line_{ln}"]["ice_g_m2"]
-                                                          for ln in ("left", "right")}
+                                                          for ln in ENGINES}
                                         for w in ("none", "era5", "era5x1.5") for a0 in ("0.05", "0.5", "1")},
                                    direction={w: geo[f]["cases"].get(f"{w}_sink1_direction") for w in ("none", "era5", "era5x1.5")})
                            for f in TRAIL_FRAMES}
-    # the ice on each lobe's line, over the trail frames, the ERA5 wind (x1 and x1.5), sink 1 m/s, 10-25 g/m
-    tr = {}
+    # the ice on the lines of each lobe's two engines, over the trail frames, the ERA5 wind (x1 and x1.5), sink 1 m/s,
+    # 10-25 g/m; and the lobe's signal through it (the mean of its two engines' transmissions, r_eff 0.5-5 um)
+    tr, ls = {}, {}
     for a0 in ("0.05", "0.5", "1"):
-        for ln in ("left", "right"):
-            for R in ("R10", "R20", "R40"):
-                vals = [out["ib6830_trail"][f]["ice"][f"{w}_ice{a0}s"][ln][R][mw] for f in TRAIL_FRAMES
-                        for w in ("era5", "era5x1.5") for mw in ("mw10", "mw25")]
-                tr[f"ice{a0}s_{ln}_{R}"] = span(vals)
+        for lobe, pair in PAIRS.items():
+            for R in ("R2", "R5", "R10", "R20", "R40", "Rdil"):
+                vals = [out["ib6830_trail"][f]["ice"][f"{w}_ice{a0}s"][e][R][mw] for f in TRAIL_FRAMES
+                        for w in ("era5", "era5x1.5") for mw in ("mw10", "mw25") for e in pair]
+                tr[f"ice{a0}s_{lobe}_{R}"] = span(vals)
+                sig = [geo[f]["lobe_signal"][f"{w}_sink1_ice{a0}s"][R][mw][r][lobe] for f in TRAIL_FRAMES
+                       for w in ("era5", "era5x1.5") for mw in ("mw10", "mw25")
+                       for r in geo[f]["lobe_signal"][f"{w}_sink1_ice{a0}s"][R][mw]]
+                ls[f"ice{a0}s_{lobe}_{R}"] = span(sig)
+            for grp, Rs in (("R2-R10", ("R2", "R5", "R10")), ("R2-R40", ("R2", "R5", "R10", "R20", "R40"))):
+                ls[f"ice{a0}s_{lobe}_{grp}"] = [min(ls[f"ice{a0}s_{lobe}_{R}"][0] for R in Rs),
+                                                max(ls[f"ice{a0}s_{lobe}_{R}"][1] for R in Rs)]
     out["trail_ice_on_lobe_lines_g_m2"] = tr
+    out["trail_lobe_signal_fraction"] = ls
+    out["trail_dilution_radius_m"] = span(v for f in TRAIL_FRAMES for mw in ("mw10", "mw25")
+                                          for v in geo[f]["dilution"][mw]["radius_m"].values())
+    out["trail_dilution"] = {a: dict(radius_m=span(geo[f]["dilution"][mw]["radius_m"][a] for f in TRAIL_FRAMES
+                                                   for mw in ("mw10", "mw25")),
+                                     water_g_m3=span(geo[f]["dilution"][mw]["water_g_m3"][a] for f in TRAIL_FRAMES
+                                                     for mw in ("mw10", "mw25")))
+                             for a in ("0.05s", "0.5s", "1s", "5s", "60s")}
+    out["trail_aspect_air_deg"] = span(geo[f]["aspect_air_deg"] for f in TRAIL_FRAMES)
+    # which trails cross which line (dilution-law plume, every wind, sink 1 m/s and age of the ice): only trails of
+    # engines on the aircraft's left of the line's engine, never the line's own engine
+    order = ["left_outer", "left_inner", "right_inner", "right_outer"]
+    cross = {e: set() for e in order}
+    for f in TRAIL_FRAMES:
+        for case, row in geo[f]["cases"].items():
+            if case.endswith("_direction") or case.startswith("none") or "_sink1_" not in case:
+                continue
+            for e in order:
+                cross[e] |= {t for t in order if max(row[f"line_{e}"][f"trail_{t}"]["Rdil"]["ice_g_m2"].values()) > 0}
+    out["trail_crossings_dilution"] = {e: sorted(v, key=order.index) for e, v in cross.items()}
+    lat = {k: abs(v[0]) for k, v in ENGINES.items()}
+    out["engine_layout"] = dict(
+        stations_m=ENGINES, inner_lateral_m=lat["right_inner"], outer_lateral_m=lat["right_outer"],
+        outer_aft_m=ENGINES["right_outer"][2], outer_up_m=ENGINES["right_outer"][1],
+        pair_engine_spacing_m=lat["right_outer"] - lat["right_inner"],
+        pair_centroid_separation_m=lat["right_outer"] + lat["right_inner"],
+        outer_separation_m=2 * lat["right_outer"], outer_over_wingspan=2 * lat["right_outer"] / 63.45,
+        hand_lobe_spacing_m=31.8, wingspan_m=63.45,
+        dilution_N_at_1s=K["constants"]["dilution_N_at_1s"], dilution_exponent=K["constants"]["dilution_exponent"],
+        ei_h2o=K["constants"]["EI_H2O"])
     dirs = [out["ib6830_trail"][f]["direction"][w] for f in TRAIL_FRAMES for w in ("era5", "era5x1.5")
             if out["ib6830_trail"][f]["direction"][w]]
     out["trail_direction_deg"] = dict(measured=span([d["measured_deg_above_right"] for d in dirs]),
@@ -346,13 +444,34 @@ def main():
     halve = [v["ice_MX15"][r] for k, v in out["water_path_to_halve_g_m2"].items() if k.startswith("IB")
              for r in ("r0.5um", "r1um", "r2um", "r3um", "r5um")]
     out["ice_to_halve_IB6830_MX15_r0.5_5um_g_m2"] = span(halve)
-    for f, t_ in out["ib6830_trail"].items():          # the left trail crosses the line to the right lobe, not the reverse
+    for f, t_ in out["ib6830_trail"].items():          # a line misses its own engine's young plume (dilution law)
         for case, v in t_["ice"].items():
             if not case.startswith("none"):
-                for R in ("R10", "R20", "R40"):
-                    assert v["right"][R]["mw25"] >= v["left"][R]["mw25"] - 1e-9, f"{f} {case} {R}: right line gets more ice"
-    assert tr["ice0.05s_right_R20"][1] > out["ice_to_halve_IB6830_MX15_r0.5_5um_g_m2"][0], \
-        "a young trail can put enough ice on a lobe's line to halve its signal (the 0.49 g/m2 bound is withdrawn)"
+                for e in ENGINES:
+                    own = geo[f]["cases"][case.replace("_ice", "_sink1_ice")][f"line_{e}"][f"trail_{e}"]["Rdil"]["ice_g_m2"]
+                    assert max(own.values()) == 0, f"{f} {case} {e}: the line meets its own engine's plume"
+    for e, ts in out["trail_crossings_dilution"].items():
+        assert all(order.index(t) < order.index(e) for t in ts), f"line {e} crosses a trail that is not on its left"
+    ls_ = out["trail_lobe_signal_fraction"]
+    for a0 in ("0.05", "0.5"):
+        assert ls_[f"ice{a0}s_right_Rdil"][0] < 0.5, f"a trail with ice from {a0} s can halve the right lobe"
+    assert ls_["ice1s_right_Rdil"][0] >= 0.5 and ls_["ice1s_left_Rdil"][0] >= 0.5, \
+        "with ice only from 1 s, the dilution-law plume leaves at least half of each lobe"
+    assert ls_["ice1s_right_R2-R40"][0] < 0.5, "a fixed radius of 10-20 m can still halve the right lobe from 1 s"
+    if "ib6830_engines" in out:                          # the four-source fit: claims of order in the text
+        e_ = out["ib6830_engines"]
+        for f, d in e_["frames"].items():
+            for kind in ("moffat", "gaussian"):
+                assert d[f"{kind}_all_at_one_place_long_m"] < d[f"{kind}_data_width_m"], f"{f}: the layout adds length"
+                assert d[f"{kind}_one_source_long_m"] < d[f"{kind}_all_at_one_place_long_m"], f"{f}: one engine is smaller"
+        assert e_["all_long_over_wingspan"][1] < 1.0, "with the layout taken out the glare is less than one wingspan"
+        assert e_["kernel_difference_all_long"] < 0.05, "the two kernels agree within 5 %"
+        gl_ = [out["glare"]["gimbal_glare"][p_]["fov0.35"]["far"]["length_m"] for p_ in ("white-hot_L50_feret", "black-hot_L50_feret")]
+        assert max(gl_) < e_["one_long_m"][0], "the Gimbal far glare is shorter than the glare of one IB6830 engine (M15)"
+        assert e_["gimbal_far_over_ib_all_wingspans"][0] > 1.5, "per wingspan the Gimbal far glare is the larger one"
+        assert e_["layout_share_of_length"][1] < 0.5, "the layout is less than half of the IB6830 length"
+        assert 0.25 <= e_["layout_share_of_length"][0] and e_["layout_share_of_length"][1] <= 1 / 3, \
+            "the text says: a quarter to a third shorter with the four engines at one place"
     for k, v in out["plume"].items():
         assert v["plume"] > v["gray"], k
     write_json("summary.json", out)

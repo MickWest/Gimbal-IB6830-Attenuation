@@ -107,6 +107,90 @@ class IB6830Geometry:
         return w, self.at(self.cam, w), self.at(self.tgt, w)
 
 
+# ---------------------------------------------------------------- the four engines of the A340-600
+# (lateral m, up m, aft m) of each engine's exhaust, from the radar point; "left" and "right" are the image sides.
+# Lateral: published, 9.37 m (inner) and 19.27 m (outer) from the centerline (Airbus, "A340-500/-600 Aircraft
+# Characteristics - Airport and Maintenance Planning", July 2023, sections 2-2-0 and 2-12-0). The two engines of a pair
+# are 9.90 m apart, the pair centroids 28.64 m, the outer engines 38.54 m.
+# Aft: published inlet stations 27.32 m and 33.95 m from the nose; the nacelles are the same, so the outer exhaust is
+# 6.63 m farther aft. Up: the outer engines are 0.953 m higher in Sitrec's generated A340-600 (engine centers -2.109 and
+# -1.156 m); not published, an estimate. The along-track place of the radar point on the aircraft is not known and is
+# taken at the inner exhausts.
+A340_ENGINES = {"left_outer": (-19.27, 0.953, 6.63), "left_inner": (-9.37, 0.0, 0.0),
+                "right_inner": (9.37, 0.0, 0.0), "right_outer": (19.27, 0.953, 6.63)}
+A340_PAIRS = {"left": ("left_outer", "left_inner"), "right": ("right_inner", "right_outer")}
+
+
+def enu_basis(lat, lon):
+    la, lo = math.radians(lat), math.radians(lon)
+    e = np.array([-math.sin(lo), math.cos(lo), 0.0])
+    n = np.array([-math.sin(la) * math.cos(lo), -math.sin(la) * math.sin(lo), math.cos(la)])
+    u = np.array([math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la)])
+    return e, n, u
+
+
+def wind_ecef(atm, when, lla):
+    """ERA5 wind (m/s) at a point, as an ECEF vector, and its (from-direction, speed)."""
+    lat, lon, h = lla
+    u = float(atm.field_along("u", when, np.array([lat]), np.array([lon]), np.array([h]))[0])
+    v = float(atm.field_along("v", when, np.array([lat]), np.array([lon]), np.array([h]))[0])
+    e, n, _ = enu_basis(lat, lon)
+    return u * e + v * n, (math.degrees(math.atan2(-u, -v)) % 360.0, math.hypot(u, v))
+
+
+def track_velocity(geo, when, half_window_s=80.0):
+    """Least-squares straight line through the radar fixes within the window: ECEF velocity (m/s)."""
+    t, c = geo.tgt
+    ts = when.timestamp()
+    m = np.abs(t - ts) <= half_window_s
+    while m.sum() < 3:
+        half_window_s += 20.0
+        m = np.abs(t - ts) <= half_window_s
+    X = sp.lla_to_ecef(c[m, 1], c[m, 0], c[m, 2])
+    A = np.stack([t[m] - ts, np.ones(m.sum())], 1)
+    coef, *_ = np.linalg.lstsq(A, X, rcond=None)
+    return coef[0], int(m.sum())
+
+
+def aircraft_axes(geo, atm, frame):
+    """The IB6830 line of sight and the aircraft axes at a frame, in ECEF: camera C, aircraft P, the unit line of sight
+    Lhat, image right and image up (across the line of sight), local up, the air velocity direction fwd (ground velocity
+    minus the ERA5 wind; zero sideslip) and the wing direction (level, across fwd, +wing toward image right)."""
+    when, cam, tgt = geo.ends(frame)
+    C = sp.lla_to_ecef(*np.array(cam)[:, None]).ravel()
+    P = sp.lla_to_ecef(*np.array(tgt)[:, None]).ravel()
+    L = P - C
+    Lhat = L / np.linalg.norm(L)
+    _, _, up = enu_basis(*tgt[:2])
+    V, nfix = track_velocity(geo, when)
+    W0, (wdir, wspd) = wind_ecef(atm, when, tgt)
+    fwd = (V - W0) / np.linalg.norm(V - W0)
+    wing = np.cross(fwd, up)
+    wing /= np.linalg.norm(wing)
+    right = np.cross(Lhat, up)
+    right /= np.linalg.norm(right)
+    if wing @ right < 0:
+        wing = -wing
+    upc = np.cross(right, Lhat)
+    return dict(when=when, cam=cam, tgt=tgt, C=C, P=P, L=L, Lhat=Lhat, up=up, V=V, nfix=nfix, W0=W0, wind_from_deg=wdir,
+                wind_m_s=wspd, fwd=fwd, wing=wing, right=right, upc=upc)
+
+
+def engine_points(ax):
+    """ECEF place of each engine's exhaust (A340_ENGINES) for the axes of aircraft_axes()."""
+    return {k: ax["P"] + lat * ax["wing"] + upm * ax["up"] - aft * ax["fwd"] for k, (lat, upm, aft) in A340_ENGINES.items()}
+
+
+def engine_image_offsets_mrad(ax):
+    """Each engine's direction from the camera, against the direction of the radar point: (image right, image up), mrad."""
+    d0 = ax["Lhat"]
+    out = {}
+    for k, X in engine_points(ax).items():
+        d = (X - ax["C"]) / np.linalg.norm(X - ax["C"])
+        out[k] = (float((d - d0) @ ax["right"] * 1e3), float((d - d0) @ ax["upc"] * 1e3))
+    return out
+
+
 # ---------------------------------------------------------------- Gimbal (ATFLIR video, January 2015)
 # Place: "approximately 300 miles off the coast of Jacksonville" (Peings and von Rennenkampff, arXiv 2306.08773);
 # Mick West: 100-200 miles off the east coast of Florida. Three points on 30.3 N, 100, 200 and 300 statute miles
@@ -184,7 +268,8 @@ def run_record(inputs=()):
            "python": sys.version.split()[0], "numpy": np.__version__, "scipy": scipy.__version__,
            "platform": platform.platform(),
            "probes": {n: sha256_file(os.path.join(PROBES, n))
-                      for n in ("SlantPathMwir.py", "Era5RdaSubset.py", "MieSpheres.py")},
+                      for n in ("SlantPathMwir.py", "Era5RdaSubset.py", "MieSpheres.py", "MultiSourceGlareFit.py")
+                      if os.path.isfile(os.path.join(PROBES, n))},
            "scripts": {n: sha256_file(os.path.join(WORK, "scripts", n))
                        for n in sorted(os.listdir(os.path.join(WORK, "scripts"))) if n.endswith(".py")},
            "inputs": {os.path.relpath(p, WORK): sha256_file(p) for p in inputs if not os.path.isdir(p)}}

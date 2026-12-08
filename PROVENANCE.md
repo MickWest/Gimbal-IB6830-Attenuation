@@ -95,10 +95,15 @@ https://thredds.rda.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.pl/201501/
 ## Inputs that a person supplies
 
 - **2 - GIMBAL.wmv**, SHA-256 `78a347be1bd12e28b26ca435d7bd30f4c746e20b34586d3ff1bd074a62e386cd`: U.S. Navy release of 2020-04-27 (NAVAIR FOIA reading room, https://www.navair.navy.mil/foia/documents). a person downloads it; frames_from_navair.py checks the hash and crops the sensor image.
-- **Chilean Navy 13-51-55 from HD 1080p.mp4**, SHA-256 `7260e74fd43e35bc44c49dda8005079a882e44ca1789422b5b5e4a457d935c93`: the Chilean Navy video of IB6830 (11 November 2014), an HD 1080p copy held by the author; the earlier IB6830 study used the same copy. It is the author's copy, with no public source. optional: ib6830_lobe_marks.py, ib6830_core.py and ib6830_lobes.py read it (IB6830_VIDEO); without it, results/ib6830_*.json and .csv are used as they are.
+- **Chilean Navy 13-51-55 from HD 1080p.mp4**, SHA-256 `7260e74fd43e35bc44c49dda8005079a882e44ca1789422b5b5e4a457d935c93`: the Chilean Navy video of IB6830 (11 November 2014), an HD 1080p copy held by the author; the earlier IB6830 study used the same copy. It is the author's copy, with no public source. optional: ib6830_lobe_marks.py, ib6830_core.py, ib6830_lobes.py and ib6830_sources.py read it (IB6830_VIDEO); without it, results/ib6830_*.json and .csv are used as they are.
 - **archived X posts**. captured with XPostCapture.py; each folder has a manifest.json of URLs, fetch times and SHA-256.
+
+## Published values in the code
+
+- A340-600 engines (`scripts/common.py`, `A340_ENGINES`): lateral stations 9.37 m (inner) and 19.27 m (outer) from the centerline, and inlet stations 27.32 m and 33.95 m from the nose, from Airbus, "A340-500/-600 Aircraft Characteristics - Airport and Maintenance Planning", July 2023, sections 2-2-0 and 2-12-0. The outer engines' height above the inner ones (0.953 m) comes from Sitrec's 3D model of the aircraft: an estimate.
+- Dilution of an engine plume (`scripts/clouds_contrails.py`, `DILUTION_N1`, `DILUTION_P`): N = 7000 (t / 1 s)^0.8 kg of air per kg of fuel, Schumann et al. (1998), Atmospheric Environment 32, 3097-3103. Water emission index 1.25 kg per kg of fuel (`EI_H2O`), the value for kerosene (Schumann 1996).
 
 ## Tools
 
-- `SlantPathMwir.py` and `Era5RdaSubset.py`: Sitrec knowledge-base probes. Their SHA-256 at the time of each run is in the `run` record of each result file (`results/*.json`).
+- `SlantPathMwir.py`, `Era5RdaSubset.py`, `MieSpheres.py` and `MultiSourceGlareFit.py`: Sitrec knowledge-base probes (copied to `tools/`). Their SHA-256 at the time of each run is in the `run` record of each result file (`results/*.json`).
 - Python packages and versions: the `run` record of each result file.

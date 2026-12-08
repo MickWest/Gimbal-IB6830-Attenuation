@@ -17,8 +17,8 @@
   {
    "path": "CHANGES.md",
    "source": "work/attenuation/public_src/CHANGES.md",
-   "source_sha256": "46e6e92bf3162124f67e4bb747ea1c5c37518e60367b4fca9c8bf2209cdc2d36",
-   "sha256": "46e6e92bf3162124f67e4bb747ea1c5c37518e60367b4fca9c8bf2209cdc2d36"
+   "source_sha256": "9f529ac5706fcf2bb9e02fca2ebfff68ec3302f7473007a374af60571cfab531",
+   "sha256": "9f529ac5706fcf2bb9e02fca2ebfff68ec3302f7473007a374af60571cfab531"
   },
   {
    "path": ".gitignore",
@@ -35,20 +35,20 @@
   {
    "path": "replicate.sh",
    "source": "work/attenuation/replicate.sh",
-   "source_sha256": "06cbe132d19c648fe0d5be13518eda85bd52a0d0fd8044c21d37c2fc3f0ded7c",
-   "sha256": "06cbe132d19c648fe0d5be13518eda85bd52a0d0fd8044c21d37c2fc3f0ded7c"
+   "source_sha256": "c49559e6b214e9e5dec8ac070785d09c587281dd4be9e02270c9b625a9610ed6",
+   "sha256": "c49559e6b214e9e5dec8ac070785d09c587281dd4be9e02270c9b625a9610ed6"
   },
   {
    "path": "PROVENANCE.md",
    "source": "work/attenuation/PROVENANCE.md",
-   "source_sha256": "fba7a8c6e2a3ab474637bc738dc09861f2bc631bdb7926e86a1bf96db7af4a69",
-   "sha256": "fba7a8c6e2a3ab474637bc738dc09861f2bc631bdb7926e86a1bf96db7af4a69"
+   "source_sha256": "04f1ea7f75b91a8f5972f6e577cdd4cdba2aef08121bb205286fd4a38a31b3e3",
+   "sha256": "04f1ea7f75b91a8f5972f6e577cdd4cdba2aef08121bb205286fd4a38a31b3e3"
   },
   {
    "path": "inputs_manifest.json",
    "source": "work/attenuation/inputs_manifest.json",
-   "source_sha256": "919fb292fad887e39980d9275b72f2c302f04c4e81f6419f7cf7b01c1cc86752",
-   "sha256": "919fb292fad887e39980d9275b72f2c302f04c4e81f6419f7cf7b01c1cc86752"
+   "source_sha256": "f4fe9d190a0190df5cd73afb6255578456f0e81d5a36b03c6f82499c427bd4d9",
+   "sha256": "f4fe9d190a0190df5cd73afb6255578456f0e81d5a36b03c6f82499c427bd4d9"
   },
   {
    "path": "audit_allow.txt",
@@ -59,20 +59,20 @@
   {
    "path": "scripts/common.py",
    "source": "work/attenuation/scripts/common.py",
-   "source_sha256": "e2e34af18bb4543d646806e18176383aa4b56119dfc012de9603de1344bc80b7",
-   "sha256": "e2e34af18bb4543d646806e18176383aa4b56119dfc012de9603de1344bc80b7"
+   "source_sha256": "7088628092d56acc7213b4912f8d9e79a11f5638d3acaa9866f1835393bb5eff",
+   "sha256": "7088628092d56acc7213b4912f8d9e79a11f5638d3acaa9866f1835393bb5eff"
   },
   {
    "path": "scripts/inputs.py",
    "source": "work/attenuation/scripts/inputs.py",
-   "source_sha256": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30",
-   "sha256": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30"
+   "source_sha256": "a93796b72f35991004b4c88dce3e90299bc77f91445fe677bd30127e126317d8",
+   "sha256": "a93796b72f35991004b4c88dce3e90299bc77f91445fe677bd30127e126317d8"
   },
   {
    "path": "scripts/provenance.py",
    "source": "work/attenuation/scripts/provenance.py",
-   "source_sha256": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120",
-   "sha256": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120"
+   "source_sha256": "dcf7c06424db2a180cec98dc3f9c5ca3817d9316cf7123b07b1e17cfc8483633",
+   "sha256": "dcf7c06424db2a180cec98dc3f9c5ca3817d9316cf7123b07b1e17cfc8483633"
   },
   {
    "path": "scripts/compute_paths.py",
@@ -89,8 +89,8 @@
   {
    "path": "scripts/clouds_contrails.py",
    "source": "work/attenuation/scripts/clouds_contrails.py",
-   "source_sha256": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d",
-   "sha256": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d"
+   "source_sha256": "3295214615852f56a7dead4018bc658b40ddb4c51a293b8e88092c816cd6e99e",
+   "sha256": "3295214615852f56a7dead4018bc658b40ddb4c51a293b8e88092c816cd6e99e"
   },
   {
    "path": "scripts/frames_from_navair.py",
@@ -137,20 +137,20 @@
   {
    "path": "scripts/summary.py",
    "source": "work/attenuation/scripts/summary.py",
-   "source_sha256": "138281c006297d2574af7a0c2cc22180bfd0aa3ec749d5b5f39800d5ffc27d46",
-   "sha256": "138281c006297d2574af7a0c2cc22180bfd0aa3ec749d5b5f39800d5ffc27d46"
+   "source_sha256": "3f8c84d03404febd3b92109e2643c19ed0aa520140349c217603cce99d1618dc",
+   "sha256": "3f8c84d03404febd3b92109e2643c19ed0aa520140349c217603cce99d1618dc"
   },
   {
    "path": "scripts/tables.py",
    "source": "work/attenuation/scripts/tables.py",
-   "source_sha256": "bc5ee7c9dceba6658994c8c246cbdfb5479202036e9f6aa99226176f2c258212",
-   "sha256": "bc5ee7c9dceba6658994c8c246cbdfb5479202036e9f6aa99226176f2c258212"
+   "source_sha256": "2a5007948a505058a6b8007dffc14196eaa1f6e17483aaa5457bd7e40a23d8b5",
+   "sha256": "2a5007948a505058a6b8007dffc14196eaa1f6e17483aaa5457bd7e40a23d8b5"
   },
   {
    "path": "scripts/figures.py",
    "source": "work/attenuation/scripts/figures.py",
-   "source_sha256": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954",
-   "sha256": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954"
+   "source_sha256": "f2427a50f16fef106373d02c4802ca8057a0578c2a01e2f81671159192badcde",
+   "sha256": "f2427a50f16fef106373d02c4802ca8057a0578c2a01e2f81671159192badcde"
   },
   {
    "path": "scripts/compare_summary.py",
@@ -177,6 +177,12 @@
    "sha256": "80afe5dacae1cfcc4d9aa91a94a684f83a81e32f32507b47f9121f55ef9ba49f"
   },
   {
+   "path": "scripts/ib6830_sources.py",
+   "source": "work/attenuation/scripts/ib6830_sources.py",
+   "source_sha256": "90a5ea980d55488f99e91086959891f3d24c800aa5c8415cb40c395ad26ddacf",
+   "sha256": "90a5ea980d55488f99e91086959891f3d24c800aa5c8415cb40c395ad26ddacf"
+  },
+  {
    "path": "tools/SlantPathMwir.py",
    "source": "tools: SlantPathMwir.py",
    "source_sha256": "db9c70d9e816d7ad40b334a7bd6facfc2a364a07d30e26f83459abbce9a7f909",
@@ -201,10 +207,16 @@
    "sha256": "5883f3ce74ffc83c469814d47d5921c780b61991a89f3e6030b7ca0de41a6d30"
   },
   {
+   "path": "tools/MultiSourceGlareFit.py",
+   "source": "tools: MultiSourceGlareFit.py",
+   "source_sha256": "7c6fddb5c3d6aadf6dc8eca99cd6fdc9630d802bf8fc24d542f8346a7a493c07",
+   "sha256": "7c6fddb5c3d6aadf6dc8eca99cd6fdc9630d802bf8fc24d542f8346a7a493c07"
+  },
+  {
    "path": "docs/Details.md",
    "source": "work/attenuation/NOTES.md",
-   "source_sha256": "47dce16536bff756ccc8dc70e0649dc41dd58f0797449f951db0639817f99bb7",
-   "sha256": "d31fc61512d2c85d23e9799edfc15a3fdd971cd0cf815ef63016150a30d538f9"
+   "source_sha256": "143e6900857e55ba5f62f7944fb55d447781040c4ce4716fe1407718642b7fa8",
+   "sha256": "c180dd425d08cb5d7ec7d88617703816545d1925fb46b02737706f7e77bdc45b"
   },
   {
    "path": "docs/review/Responses_r1.md",
@@ -545,14 +557,14 @@
   {
    "path": "results/climatology.json",
    "source": "work/attenuation/results/climatology.json",
-   "source_sha256": "6d4d8892f3cd13f544af7b37ec5998f313adf7d64a4e16f1445640723bf70203",
-   "sha256": "6d4d8892f3cd13f544af7b37ec5998f313adf7d64a4e16f1445640723bf70203"
+   "source_sha256": "d2002b8addceaeec87097b83badd25905d42752f7078295d5ae1235eba779331",
+   "sha256": "d2002b8addceaeec87097b83badd25905d42752f7078295d5ae1235eba779331"
   },
   {
    "path": "results/clouds_contrails.json",
    "source": "work/attenuation/results/clouds_contrails.json",
-   "source_sha256": "0af0ca84993413a6ab1afc9f4c162b954ff27910aa2b0a559a14dbd734d77c0d",
-   "sha256": "0af0ca84993413a6ab1afc9f4c162b954ff27910aa2b0a559a14dbd734d77c0d"
+   "source_sha256": "a8c5b4b9a34dcdebccd4f831acdd2ca3aa834ef4012dfb62b1909d9e154ad5d8",
+   "sha256": "a8c5b4b9a34dcdebccd4f831acdd2ca3aa834ef4012dfb62b1909d9e154ad5d8"
   },
   {
    "path": "results/gimbal_blob.csv",
@@ -563,14 +575,14 @@
   {
    "path": "results/gimbal_blob.json",
    "source": "work/attenuation/results/gimbal_blob.json",
-   "source_sha256": "58d96571b3cfe64c4abc1ec705f272127817252e6570c58ff7f87657896f0e5f",
-   "sha256": "58d96571b3cfe64c4abc1ec705f272127817252e6570c58ff7f87657896f0e5f"
+   "source_sha256": "60ecead77ea424a3b5d514489c7f6442a38579531829370ad2b7b7853d377be9",
+   "sha256": "60ecead77ea424a3b5d514489c7f6442a38579531829370ad2b7b7853d377be9"
   },
   {
    "path": "results/glare.json",
    "source": "work/attenuation/results/glare.json",
-   "source_sha256": "8e0a380488dcfb9c78f8dfecc9aa460cc9213ae5144cb70cde2976070c43d3ed",
-   "sha256": "8e0a380488dcfb9c78f8dfecc9aa460cc9213ae5144cb70cde2976070c43d3ed"
+   "source_sha256": "6e5dc9fc43026a8205cd14868aee33cf182f8c2fc26cb2314da68e69976810d3",
+   "sha256": "6e5dc9fc43026a8205cd14868aee33cf182f8c2fc26cb2314da68e69976810d3"
   },
   {
    "path": "results/ib6830_core.csv",
@@ -581,14 +593,14 @@
   {
    "path": "results/ib6830_core.json",
    "source": "work/attenuation/results/ib6830_core.json",
-   "source_sha256": "23bbe8810810fdcb79402862c60095fc816476e5e48221c24e525a53a65c194a",
-   "sha256": "23bbe8810810fdcb79402862c60095fc816476e5e48221c24e525a53a65c194a"
+   "source_sha256": "55e6d7efb571513ca01c4d3dfcbcdf5ceaaabc5184c2c5d778f119811d042717",
+   "sha256": "55e6d7efb571513ca01c4d3dfcbcdf5ceaaabc5184c2c5d778f119811d042717"
   },
   {
    "path": "results/ib6830_lobe_marks.json",
    "source": "work/attenuation/results/ib6830_lobe_marks.json",
-   "source_sha256": "b01b4a2bb3fcdfd76b210c352542307695c0abf4b153c3551526dc1a8d5e5bbd",
-   "sha256": "b01b4a2bb3fcdfd76b210c352542307695c0abf4b153c3551526dc1a8d5e5bbd"
+   "source_sha256": "209e8cfc67ef7dd41c4b395084f0d9fa82b572eceef92bcea4a48ab8f68fc717",
+   "sha256": "209e8cfc67ef7dd41c4b395084f0d9fa82b572eceef92bcea4a48ab8f68fc717"
   },
   {
    "path": "results/ib6830_lobes.csv",
@@ -599,8 +611,14 @@
   {
    "path": "results/ib6830_lobes.json",
    "source": "work/attenuation/results/ib6830_lobes.json",
-   "source_sha256": "b6695b62c5b656e6ccdfdce7d73cdb41f3527659c34bab7e15eec168aa17ff58",
-   "sha256": "b6695b62c5b656e6ccdfdce7d73cdb41f3527659c34bab7e15eec168aa17ff58"
+   "source_sha256": "fcaaea62c83f1c2132df204c6217220659a14cf16977085b3cdf26b757ee5040",
+   "sha256": "fcaaea62c83f1c2132df204c6217220659a14cf16977085b3cdf26b757ee5040"
+  },
+  {
+   "path": "results/ib6830_sources.json",
+   "source": "work/attenuation/results/ib6830_sources.json",
+   "source_sha256": "2c891c46dcc340f7643505333af267d958de4c08c841136753221ad99cc01528",
+   "sha256": "2c891c46dcc340f7643505333af267d958de4c08c841136753221ad99cc01528"
   },
   {
    "path": "results/marik_figure.json",
@@ -623,20 +641,20 @@
   {
    "path": "results/paths.json",
    "source": "work/attenuation/results/paths.json",
-   "source_sha256": "42f87b51c67753a3d25cdc74cad628980a9bbdf4aa2edd9e9c023b4357102b8d",
-   "sha256": "42f87b51c67753a3d25cdc74cad628980a9bbdf4aa2edd9e9c023b4357102b8d"
+   "source_sha256": "eacd68745c68865a08bd986b105794863d6abcc8a7919d5adde0b4d6cb86c8b5",
+   "sha256": "eacd68745c68865a08bd986b105794863d6abcc8a7919d5adde0b4d6cb86c8b5"
   },
   {
    "path": "results/plume.json",
    "source": "work/attenuation/results/plume.json",
-   "source_sha256": "5cdac6d7c29f3eca29d6294ea3bfa3396465c8a3863bf9e6942e1bfdbcbe73dc",
-   "sha256": "5cdac6d7c29f3eca29d6294ea3bfa3396465c8a3863bf9e6942e1bfdbcbe73dc"
+   "source_sha256": "3ceff4c812831a12cf8c9150773cd4b681ef9d833acf28ca94ebc26764a9479b",
+   "sha256": "3ceff4c812831a12cf8c9150773cd4b681ef9d833acf28ca94ebc26764a9479b"
   },
   {
    "path": "results/soundings.json",
    "source": "work/attenuation/results/soundings.json",
-   "source_sha256": "0aab16927cb9cd68b68b7bee02e3f84feb67a66d44c4514ddfd639a97c5947b3",
-   "sha256": "0aab16927cb9cd68b68b7bee02e3f84feb67a66d44c4514ddfd639a97c5947b3"
+   "source_sha256": "aab9e611b0b57e7e509def232d518b873803b3dfb798323a196347eb3a603014",
+   "sha256": "aab9e611b0b57e7e509def232d518b873803b3dfb798323a196347eb3a603014"
   },
   {
    "path": "results/spectra.npz",
@@ -647,8 +665,14 @@
   {
    "path": "results/summary.json",
    "source": "work/attenuation/results/summary.json",
-   "source_sha256": "257708920acf26b3b5f300d2991778ddb80f7596a0b8c48073a77181baf332e3",
-   "sha256": "257708920acf26b3b5f300d2991778ddb80f7596a0b8c48073a77181baf332e3"
+   "source_sha256": "29b2682217a75fd538cf9514a01a84d3a7ecbcf50a7ae6206f89d168696a1a4a",
+   "sha256": "29b2682217a75fd538cf9514a01a84d3a7ecbcf50a7ae6206f89d168696a1a4a"
+  },
+  {
+   "path": "figures/Fig10_EngineFit.png",
+   "source": "work/attenuation/figures/Fig10_EngineFit.png",
+   "source_sha256": "03b7c85c50337da1595df7c5f28c7e475ac748339a75801bf480f1a6c2064821",
+   "sha256": "03b7c85c50337da1595df7c5f28c7e475ac748339a75801bf480f1a6c2064821"
   },
   {
    "path": "figures/Fig1_Paths.png",
@@ -689,8 +713,8 @@
   {
    "path": "figures/Fig7_Trail.png",
    "source": "work/attenuation/figures/Fig7_Trail.png",
-   "source_sha256": "6c4a688cf818459b4468a91574cd0da282d1456198c6a7877748a8e750144c6b",
-   "sha256": "6c4a688cf818459b4468a91574cd0da282d1456198c6a7877748a8e750144c6b"
+   "source_sha256": "2d67ee8e87a87d23a86d5fff05488a4c054f3458f585b681ace3cdf52629f156",
+   "sha256": "2d67ee8e87a87d23a86d5fff05488a4c054f3458f585b681ace3cdf52629f156"
   },
   {
    "path": "figures/Fig8_GlareTimeline.png",
@@ -1295,7 +1319,7 @@
   {
    "path": "README.md",
    "source": "public_src/README.template.md + results/summary.json",
-   "sha256": "e60b1b4a3a26cba6dd74e6c2200f71fab7fa1a47106a5b214a2f1e0817d59e57"
+   "sha256": "90f24e4cfbea6e84d12037743f7f593a220e9c2a31c948e7edb18622a1fd901d"
   }
  ]
 }

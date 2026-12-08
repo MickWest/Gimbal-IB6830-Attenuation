@@ -63,9 +63,18 @@ def main():
     for m in man["manual_inputs"]:
         L.append(f"- **{m['name']}**" + (f", SHA-256 `{m['sha256']}`" if m.get("sha256") else "") +
                  (f": {m['source']}" if m.get("source") else "") + f". {m['note']}.")
+    L += ["", "## Published values in the code", "",
+          "- A340-600 engines (`scripts/common.py`, `A340_ENGINES`): lateral stations 9.37 m (inner) and 19.27 m (outer) "
+          "from the centerline, and inlet stations 27.32 m and 33.95 m from the nose, from Airbus, \"A340-500/-600 "
+          "Aircraft Characteristics - Airport and Maintenance Planning\", July 2023, sections 2-2-0 and 2-12-0. The "
+          "outer engines' height above the inner ones (0.953 m) comes from Sitrec's 3D model of the aircraft: an estimate.",
+          "- Dilution of an engine plume (`scripts/clouds_contrails.py`, `DILUTION_N1`, `DILUTION_P`): N = 7000 (t / 1 s)^0.8 "
+          "kg of air per kg of fuel, Schumann et al. (1998), Atmospheric Environment 32, 3097-3103. Water emission index "
+          "1.25 kg per kg of fuel (`EI_H2O`), the value for kerosene (Schumann 1996)."]
     L += ["", "## Tools", "",
-          "- `SlantPathMwir.py` and `Era5RdaSubset.py`: Sitrec knowledge-base probes. Their SHA-256 at the time of each "
-          "run is in the `run` record of each result file (`results/*.json`).",
+          "- `SlantPathMwir.py`, `Era5RdaSubset.py`, `MieSpheres.py` and `MultiSourceGlareFit.py`: Sitrec knowledge-base "
+          "probes (copied to `tools/`). Their SHA-256 at the time of each run is in the `run` record of each result file "
+          "(`results/*.json`).",
           "- Python packages and versions: the `run` record of each result file.", ""]
     with open(os.path.join(WORK, "PROVENANCE.md"), "w") as fh:
         fh.write("\n".join(L))

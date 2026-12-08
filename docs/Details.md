@@ -65,13 +65,20 @@ g/m2 of ice in cloud fractions of at most 0.005, in air whose relative humidity 
 That is an inconsistency of ERA5, not a cloud. Spread evenly, that water would pass 0.05 of the signal, and the target
 was plainly visible; so the cloud fraction, not the spread-out water, is the measure here. Ice and liquid extinction by Mie theory (spheres, Warren and Brandt 2008 for
 ice, Hale and Querry 1973 for water, lognormal sizes with sigma_g 1.5). The Schmidt-Appleman contrail threshold
-(Schumann 1996) at the ERA5 humidity, for propulsion efficiency 0.3 and 0.4. The IB6830 trail: one trail for each engine pair (one
-lobe of the glare each, 31.8 m apart at the aircraft: the median of the earlier study's hand-set lobe spacings; the wing level and across the air velocity). Each point of age a
-is the engine pair's position at the time t - a, moved by the ERA5 wind (and 1.5 times it) times a and down by 1 m/s
-times a, sampled every 0.01 s to 5 s and every 0.05 s to 60 s. Ice (half of 10-25 g of water per metre for each pair)
-fills a cylinder of radius R from an age of 0.05, 0.5 or 1 s; the ice on the line to each lobe is the line's length in
-each cylinder times the ice density. The condensed fraction near the threshold is not modelled, so these values are
-upper limits and an order of magnitude. The IB6830 radar altitudes are Mode C pressure altitudes (100-ft steps): each
+(Schumann 1996) at the ERA5 humidity, for propulsion efficiency 0.3 and 0.4. The IB6830 trail: one trail for each of the four
+engines (`common.A340_ENGINES`: the published lateral stations of the A340-600, ±9.37 m and ±19.27 m, the outer
+engines 6.63 m farther aft, the difference of the published inlet stations, from the Airbus Aircraft Characteristics
+document of July 2023; the outer engines 0.953 m higher, from Sitrec's 3D model, an estimate; the wing level and across the air velocity). Each lobe of the glare is one pair:
+the left lobe the left outer and inner engines, the right lobe the right inner and outer ones. Each point of age a is
+the engine's position at the time t - a, moved by the ERA5 wind (and 1.5 times it) times a and down by 1 m/s times a,
+sampled every 0.002 s to 5 s and every 0.05 s to 60 s; the line to each engine is sampled every 1 m over its last
+15 km. Ice (a quarter of 10-25 g of water per meter for each engine) fills a round, uniform plume from an age of 0.05,
+0.5 or 1 s: of a fixed radius R (2-100 m), or of the radius and content of the dilution law of Schumann et al. (1998)
+for the age of the nearest trail point (N = 7000 (a / 1 s)^0.8 kg of air per kg of fuel, an emission index of 1.25 kg
+of water per kg of fuel, the air density of ERA5). The ice on the line to an engine is summed over the four trails.
+The signal of a lobe is the mean of the band transmissions of its two engines' lines (equal engines; Mie ice spheres
+of effective radius 0.5-5 um). The condensed fraction near the threshold is not modeled, so these values are upper
+limits and an order of magnitude. The IB6830 radar altitudes are Mode C pressure altitudes (100-ft steps): each
 becomes the geometric height of its ISA pressure in the ERA5 column (206-233 m higher at frames 10450-17600).
 
 **Glare.** E/I = transmission / range^2 in one band. IB6830 sizes: the half-height measurements of an earlier study
@@ -217,19 +224,43 @@ Table 8. Contrail threshold at the IB6830 aircraft, at the ERA5 humidity.
 | 17600 | 14:01:45 | -41.0 | 0.43 | 0.64 | -1.6 / -3.3 | 6.2 / 4.7 | 0.93 (RHi 1.39) |
 <!-- /table -->
 
-Table 9. The two IB6830 trails (one for each engine pair) and the lines of sight to the two lobes: ERA5 wind, sink 1
-m/s, trail radius 20 m, 10-25 g of water per meter of flight (half for each pair), all of it as ice from the age given.
-Upper limits: the condensed fraction is not modelled. The measured trail direction comes from the hand-set trail end
-points of the earlier study.
+Table 9. The four IB6830 engine trails and the lines of sight to the engines of each lobe: ERA5 wind, sink 1 m/s, the
+plume of the dilution law, 10-25 g of water per meter of flight (a quarter for each engine), all of it as ice from the
+age given. Each cell gives the line to the outer engine of the lobe, then that to the inner engine; a range covers 10
+and 25 g/m (the larger plume of 25 g/m can reach a line that the plume of 10 g/m misses); 0: no ice on the line. Upper
+limits: the condensed fraction is not modeled. The measured trail direction comes from the hand-set trail end points of the earlier study; the model
+direction is that of the mean of the two right-pair trails, seen from the right pair's center.
 
 <!-- table:trail -->
-| Frame | ERA5 wind at the aircraft (from) | Aspect from tail-on, ground / air (deg) | Ice on the left-lobe line, ice from 0.05 s (g/m2) | Right-lobe line, from 0.05 s | Left-lobe line, from 0.5 s | Right-lobe line, from 0.5 s | Right-lobe line, from 1 s | Trail direction above image-right, measured / model (deg) |
+| Frame | ERA5 wind at the aircraft (from) | Aspect from tail-on, ground / air (deg) | Ice on the lines to the left-lobe engines (outer / inner), ice from 0.05 s (g/m2) | Right-lobe engines (outer / inner), from 0.05 s | Left-lobe engines, from 0.5 s | Right-lobe engines, from 0.5 s | Right-lobe engines, from 1 s | Trail direction above image-right, measured / model (deg) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| 14200 | 260 deg, 22.9 m/s | 3.8 / 7.7 | 0.56-1.39 | 1.63-4.08 | 0.23-0.57 | 1.28-3.21 | 0.72-1.79 | - |
-| 15400 | 264 deg, 24.3 m/s | 3.8 / 7.9 | 0.59-1.47 | 1.65-4.13 | 0.12-0.30 | 1.07-2.69 | 0.48-1.19 | 12.2 / 15.1 |
-| 15800 | 265 deg, 24.7 m/s | 3.8 / 7.8 | 0.58-1.44 | 1.62-4.05 | 0.10-0.25 | 1.03-2.59 | 0.45-1.12 | 13.9 / 15.0 |
-| 17350 | 271 deg, 27.4 m/s | 3.9 / 8.6 | 0.57-1.42 | 1.67-4.18 | 0.00-0.00 | 0.93-2.31 | 0.37-0.92 | 4.3 / 7.4 |
-| 17600 | 272 deg, 27.7 m/s | 4.0 / 8.9 | 0.50-1.24 | 1.39-3.48 | 0.00-0.00 | 0.77-1.91 | 0.28-0.70 | 5.3 / 9.0 |
+| 14200 | 260 deg, 22.9 m/s | 3.8 / 7.7 | 0 / 0.00-4.99 | 5.52-13.11 / 0.00-5.08 | 0 / 0 | 0.00-5.14 / 0.00-5.08 | 0.00-3.36 / 0 | - |
+| 15400 | 264 deg, 24.3 m/s | 3.8 / 7.9 | 0 / 0 | 2.53-8.07 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 12.2 / 15.1 |
+| 15800 | 265 deg, 24.7 m/s | 3.8 / 7.8 | 0 / 0 | 2.79-8.09 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 13.9 / 15.0 |
+| 17350 | 271 deg, 27.4 m/s | 3.9 / 8.6 | 0 / 0.00-4.54 | 6.02-14.58 / 0.00-5.52 | 0 / 0 | 0.00-4.91 / 0.00-1.16 | 0 / 0 | 4.3 / 7.4 |
+| 17600 | 272 deg, 27.7 m/s | 4.0 / 8.9 | 0 / 0 | 1.92-6.99 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 5.3 / 9.0 |
+<!-- /table -->
+
+Which trails cross which line (the dilution-law plume, frames 14200-17600, both winds, every age of the ice;
+`trail_crossings_dilution` in `results/summary.json`): the line to the left outer engine crosses no trail; the line to
+the left inner engine crosses the left outer trail; the line to the right inner engine crosses the two left trails;
+and the line to the right outer engine crosses the two left trails and the right inner one. No line meets the young
+plume of its own engine. So the right lobe's lines cross more trails. A plume of fixed radius that starts at the
+engine meets its own line near the engine: that is a limit of the fixed-radius case.
+
+Table 9b. The signal of each lobe through the trails' ice, as a fraction of the clear-sky signal: the smallest value
+over frames 14200-17600, ERA5 wind and 1.5 times it, 10-25 g of water per meter, and crystals of 0.5-5 um (MX-15
+band). Columns: a fixed plume radius R, or the dilution law.
+
+<!-- table:lobe_signal -->
+| Ice from | Lobe | R 2 m | R 5 m | R 10 m | R 20 m | R 40 m | Dilution law |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0.05 s | left | 0.11 | 0.06 | 0.15 | 0.28 | 0.42 | 0.51 |
+| 0.05 s | right | 0.01 | 0.00 | 0.00 | 0.03 | 0.17 | 0.00 |
+| 0.5 s | left | 1.00 | 1.00 | 0.74 | 0.60 | 0.58 | 1.00 |
+| 0.5 s | right | 0.05 | 0.01 | 0.01 | 0.08 | 0.24 | 0.01 |
+| 1 s | left | 1.00 | 1.00 | 1.00 | 0.97 | 0.77 | 1.00 |
+| 1 s | right | 1.00 | 0.53 | 0.17 | 0.24 | 0.38 | 0.53 |
 <!-- /table -->
 
 Table 10. Ice water path on the IB6830 line that halves the signal (g/m2), by effective radius of the crystals.
@@ -244,9 +275,12 @@ Crystals in a trail seconds old are 0.5-5 um.
 | IB6830 frame 17350 | ATFLIR | 3.87 | 1.38 | 0.84 | 0.90 | 1.45 | 3.55 | 11.71 | 24.13 |
 <!-- /table -->
 
-![Ice that the trails can put on each lobe's line, against the ice that halves the signal](../figures/Fig7_Trail.png)
+![The ice that halves the signal, and the ice that the four engine trails can put on the lines](../figures/Fig7_Trail.png)
 
-*The ice that the two IB6830 trails can put on each lobe's line (bars, by age of the ice; they do not belong to the radius axis) against the ice that halves the signal (line, by effective radius).*
+*Left: the ice along a line of sight that halves the signal (Mie, MX-15 band), by effective radius; gray: crystals of
+a trail seconds old. Right: the ice that the four engine trails can put on the lines to the engines of each lobe, by
+the age from which the trail holds ice (bars: fixed radius 2-40 m; black lines: the dilution law). The two panels share
+the ice axis.*
 
 Table 11. Glare sizes at half height. IB6830 1200 is at 135 mm; 8500 is off-axis; 15400 and 17350 have a trail
 attached, and 17600 has a trail (Z-15r2). The IB6830 length is the long side of the hand box (the two lobes lie on one
@@ -271,6 +305,46 @@ image row, so the box is the length there); the Gimbal glare is tilted, so its l
 ![Glare size against received signal, and glare length at the target against range](../figures/Fig5_Glare.png)
 
 *a: IB6830 glare size against the received signal, with the slope n through the clean pair. b: the half-height length at the target against range, IB6830 and Gimbal (geometry, not optics).*
+
+**The IB6830 glare as four engines** (`scripts/ib6830_sources.py`, with the tool `MultiSourceGlareFit.py`).
+The glare is fitted as four sources at the engine places, as the camera sees them (`common.engine_image_offsets_mrad`:
+the engine stations above, the aircraft's direction from the camera, the wing level and across the air velocity), with
+one blur shared by all four: an elliptical Moffat or Gaussian kernel, one amplitude for each pair, a center, a roll of
+the layout in the picture, and a sky offset. The fit is censored: a pixel at the clip level says only that the signal
+reached it (residual min(model, clip) - min(data, clip)). Masks: the crosshair, display codes above 245, thin clipped
+lines (symbology), and in a frame with a trail the sector of the trail. The values are bounded, and a fit that ends on
+a bound of the center, the widths or the roll is left out of the run statistics (none of the 123 run frames). From the
+fitted kernel, closed forms give the half-height box of one engine alone and of the four engines at one place (the sum
+of the amplitudes). Each clean reference frame is the mean of the 41 frames around it (the frame-to-frame spread is
+the ±); the same fit with the layout's scale free gives a scale of 0.92-1.00, and with one amplitude for all four
+engines the sizes change by a few percent (`results/ib6830_sources.json`). A self-test plants a known glare
+(`MultiSourceGlareFit.py --selftest`: sizes back within 1.5 %, and a layout at half the true spacing is rejected).
+
+Table 11b. The IB6830 glare as four engines with one shared blur, at half height: the measured box, the model's box,
+one engine alone and the four engines at one place. Mean ± standard deviation over the 41 frames around each frame.
+
+<!-- table:engines -->
+| Frame | Focal (mm) | Kernel | Glare box at half height (m) | Model box (m) | One engine (m) | Four engines at one place (m) | Four at one place, long side (wingspans) | chi2 per pixel | Roll of the layout (deg) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 10450 | 675 | moffat | 65.2 x 39.5 | 63.8 x 37.6 | 24.1 x 28.7 | 37.8 x 45.1 | 0.71 +- 0.03 | 16.1 +- 6.5 | -2.8 +- 1.6 |
+|  |  | gaussian | 65.2 x 39.5 | 64.3 x 37.9 | 24.1 x 28.4 | 38.2 x 45.0 | 0.71 +- 0.03 | 16.7 +- 6.6 | -2.6 +- 1.6 |
+| 11000 | 1012 | moffat | 62.7 x 38.2 | 62.1 x 35.7 | 22.7 x 27.5 | 35.3 x 42.6 | 0.67 +- 0.03 | 6.7 +- 1.8 | -3.8 +- 1.4 |
+|  |  | gaussian | 62.7 x 38.2 | 62.2 x 36.2 | 22.8 x 27.3 | 35.9 x 42.8 | 0.68 +- 0.02 | 7.0 +- 1.9 | -3.7 +- 1.4 |
+| 14200 | 675 | moffat | 65.9 x 42.2 | 65.2 x 40.3 | 26.2 x 31.2 | 41.1 x 49.0 | 0.77 +- 0.04 | 9.6 +- 1.8 | -3.7 +- 1.7 |
+|  |  | gaussian | 65.9 x 42.2 | 65.2 x 40.4 | 26.2 x 31.0 | 41.6 x 49.1 | 0.77 +- 0.04 | 9.8 +- 1.7 | -3.6 +- 1.7 |
+<!-- /table -->
+
+![The IB6830 glare as four engines with one shared blur](../figures/Fig10_EngineFit.png)
+
+*The IB6830 glare as four engines with one shared blur, in frames 10450, 11000 and 14200: the frame, the model, and the
+frame minus the model in the fit disk (units of the clip level). Blue crosses: the engine places. Dashed ellipse: one
+engine alone at half height; solid ellipse: the four engines at one place.*
+
+So the four engines' layout is a part of the IB6830 glare's length: with the four engines at one place the glare
+would be a quarter to a third shorter (`layout_share_of_length` in `results/summary.json`), and one engine's glare is
+0.43-0.49 wingspans long (up and down: the glare of one engine is taller than wide). The frames with a trail (15400,
+15800, 17350, 17600), the oblique frame 1408 and the white-hot frame 10850 are fitted and kept in the result file, but
+the model has no trail and no bank, so their sizes are not used.
 
 ![IB6830 glare core, trail contact, sky noise and range, frame by frame](../figures/Fig8_GlareTimeline.png)
 
@@ -299,9 +373,10 @@ Table 12. Line-of-sight climatology, ERA5 3-D boxes, clear sky.
 
 Each figure is shown above, below its table, and with a longer caption beside its short answer in `README.md`. The files: `figures/Fig1_Paths.png` (the lines and the water along them), `Fig2_TransmissionRange.png` (transmission against
 range, one band), `Fig3_Spectra.png`, `Fig4_Irradiance.png` (transmission / range^2), `Fig5_Glare.png` (glare size
-against irradiance, and as a length at the target), `Fig6_Climatology.png`, `Fig7_Trail.png` (the trail's ice against
-the ice that halves the signal), `Fig8_GlareTimeline.png` (the IB6830 glare core frame by frame, with the trail
-contact, the sky noise and the range), `Fig9_LobeMarks.png` (the hand lobe marks against the clipped lobes).
+against irradiance, and as a length at the target), `Fig6_Climatology.png`, `Fig7_Trail.png` (the four engine trails' ice
+against the ice that halves the signal), `Fig8_GlareTimeline.png` (the IB6830 glare core frame by frame, with the trail
+contact, the sky noise and the range), `Fig9_LobeMarks.png` (the hand lobe marks against the clipped lobes), `Fig10_EngineFit.png` (the glare as four
+engines with one shared blur).
 
 ## Limits and open tests
 
@@ -313,8 +388,14 @@ contact, the sky noise and the range), `Fig9_LobeMarks.png` (the hand lobe marks
   this is a lower limit).
 - The Gimbal pixel scale (0.35 deg over 428 px) and the elevation (-2.01 deg) come from the case and are not identified.
 - The slope n of the glare response is an assumption; the glare factor in Table 4 is a function of it.
-- The trail model is an order of magnitude (water 10-25 g per meter; uniform round trails of one radius; no growth,
-  sublimation or condensed fraction; the lobe spacing from hand marks).
+- The trail model is an order of magnitude: water 10-25 g per meter; a round, uniform plume for each engine (a fixed
+  radius, or the dilution law); all the water as ice from a set age (when the ice forms is not known); no sublimation
+  or condensed fraction; no descent of the plumes into the two wake vortices, which carry them down and together in
+  the first tens of seconds; the lines of sight end at the engine exhausts; equal engines.
+- The four-engine fit holds the engine places fixed (the published lateral stations; the outer engines' height is an
+  estimate) and fits one blur shape that it chooses, not a measured response of the camera. The clipped core hides
+  the peak of each lobe, so the amplitude of a pair is poorly fixed in one frame (the right/left ratio moves from frame
+  to frame). The display law is taken as linear above the sky.
 - Open tests that would decide M5: is there cirrus along the IB6830 line in satellite imagery (GOES-13) at 17:00-17:02
   UTC? Did the camera's gain or level change across the EO and 135 mm intervals of 14:00:20-14:00:40 (a calibration
   frame, or the same scene before and after)? The trail shows that the ERA5 air is too warm or too dry at the aircraft
@@ -330,8 +411,12 @@ contact, the sky noise and the range), `Fig9_LobeMarks.png` (the hand lobe marks
 In `tools/`: `SlantPathMwir.py` (curved-Earth slant paths through ERA5 or a sounding, HITRAN line
 by line, MT_CKD, HITRAN N2 CIA, band transmission), `Era5RdaSubset.py` (ERA5 subsets from NCAR RDA by OPeNDAP, no login,
 with a manifest), `MieSpheres.py` (Mie extinction of spheres from tabulated refractive indices),
-`ReportNumberAudit.py` (typed numbers in a report that no result file holds), `XPostCapture.py` (X posts with media).
+`ReportNumberAudit.py` (typed numbers in a report that no result file holds), `XPostCapture.py` (X posts with media),
+`MultiSourceGlareFit.py` (a clipped glare as several sources at known places with one shared blur: censored fit,
+closed-form sizes at a level, a self-test with a planted glare).
 In this folder: `scripts/tables.py` (Markdown tables from a summary, between markers), `scripts/ib6830_core.py` (the
 clipped core of a glare frame by frame, with no symbology mask, with a trail contact and a sky-noise gain measure),
-`scripts/ib6830_lobe_marks.py` (hand marks against the clipped pixels), `scripts/inputs.py` (an input manifest with
+`scripts/ib6830_lobe_marks.py` (hand marks against the clipped pixels), `scripts/ib6830_sources.py` (the glare as
+four engines with one shared blur), `common.engine_image_offsets_mrad` (engine places in the picture from published
+stations and the line of sight), `scripts/inputs.py` (an input manifest with
 fetch and check; `.npz` tables compared by their arrays).

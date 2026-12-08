@@ -245,38 +245,53 @@ def fig_climatology(C):
 
 
 def fig_trail(K):
-    fig, ax = plt.subplots(figsize=(8.5, 4.6))
+    """Left: the ice path that halves the signal, by effective radius. Right: the ice that the four engine trails can put
+    on the lines of each lobe's two engines, by the age from which the trail holds ice (its own axis: the bars do not
+    belong to the radius axis)."""
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10, 4.6), sharey=True, gridspec_kw=dict(width_ratios=[1.5, 1], wspace=0.06))
     h = K["water_path_to_halve_g_m2"]["IB6830_f17350"]["ice_MX15"]
     r = np.array([float(k[1:-2]) for k in h])
     v = np.array(list(h.values()))
     ax.plot(r, v, "-o", color=INK, lw=1.8, ms=4)
-    label_end(ax, r[-2], v[-2], "ice path on the line that\nhalves the signal (Mie)", INK, dx=8, dy=-14)
-    geo = {g["frame"]: g for g in K["ib6830_contrail_geometry"]}
-    frames = (14200, 15400, 15800, 17350, 17600)
+    ax.annotate("ice path on the line that\nhalves the signal (Mie)", (r[-3], v[-3]), xytext=(-10, 26),
+                textcoords="offset points", color=INK, fontsize=8.5, ha="right", va="bottom")
+    ax.axvspan(0.5, 5, color=GRID, zorder=0)
+    ax.text(1.6, 45, "crystals of a trail\nseconds old", color=INK2, fontsize=8, ha="center", va="top")
     floor = 0.03
-    for k, (line, c) in enumerate((("right", ORANGE), ("left", INK2))):
-        for j, a0 in enumerate(("0.05", "0.5", "1")):
-            vals = [x for f in frames for w in ("era5", "era5x1.5") for R in ("R10", "R20", "R40")
-                    for x in geo[f]["cases"][f"{w}_sink1_ice{a0}s"][f"line_{line}"]["ice_g_m2"][R].values()]
-            x = 70 + 22 * j + 6 * k
-            lo, hi = max(min(vals), floor), max(max(vals), floor)
-            ax.plot([x, x], [lo, hi], color=c, lw=5, solid_capstyle="butt")
-            if k == 0:
-                ax.text(x + 3, floor * 0.62, f"{a0} s", color=INK2, fontsize=8, ha="center", va="top")
-    ax.text(74, 30, "right-lobe line", color=ORANGE, fontsize=9)
-    ax.text(74, 17, "left-lobe line", color=INK2, fontsize=9)
-    ax.text(110, floor * 0.35, "ice from age", color=INK2, fontsize=8, ha="center", va="top")
-    ax.set_ylim(floor * 0.45, 60)
-    ax.set_xlim(0.4, 160)
+    ax.set_ylim(floor * 0.6, 60)
+    ax.set_xlim(0.4, 80)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("effective radius of the ice crystals (um)")
     ax.set_ylabel("ice water path along the line (g/m2)")
-    ax.set_title("IB6830 trails: the ice they can put on each lobe's line, against the ice that halves the signal",
+    geo = {g["frame"]: g for g in K["ib6830_contrail_geometry"]}
+    frames = (14200, 15400, 15800, 17350, 17600)
+    pairs = {"left": ("left_outer", "left_inner"), "right": ("right_inner", "right_outer")}
+    radii = ("R2", "R5", "R10", "R20", "R40")
+    for j, a0 in enumerate(("0.05", "0.5", "1")):
+        for k, (lobe, c) in enumerate((("left", INK2), ("right", ORANGE))):
+            cases = [geo[f]["cases"][f"{w}_sink1_ice{a0}s"] for f in frames for w in ("era5", "era5x1.5")]
+            fixed = [cs[f"line_{e}"]["ice_g_m2"][R][mw] for cs in cases for e in pairs[lobe] for R in radii
+                     for mw in ("mw10", "mw25")]
+            dil = [cs[f"line_{e}"]["ice_g_m2"]["Rdil"][mw] for cs in cases for e in pairs[lobe] for mw in ("mw10", "mw25")]
+            x = j + (k - 0.5) * 0.28
+            lo, hi = max(min(fixed), floor), max(max(fixed), floor)
+            bx.plot([x, x], [lo, hi], color=c, lw=7, solid_capstyle="butt")
+            d_lo, d_hi = max(min(dil), floor), max(max(dil), floor)
+            bx.plot([x, x], [d_lo, d_hi], color=INK, lw=1.6)
+            bx.plot([x], [d_hi], "_", color=INK, ms=10, mew=1.6)
+    bx.set_xticks([0, 1, 2], ["0.05 s", "0.5 s", "1 s"])
+    bx.set_xlim(-0.6, 2.6)
+    bx.set_xlabel("age from which the trail holds ice")
+    bx.text(1.22, 40, "left-lobe engines", color=INK2, fontsize=9)
+    bx.text(1.22, 25, "right-lobe engines", color=ORANGE, fontsize=9)
+    bx.text(1.22, 16, "black: plume size by\nthe dilution law", color=INK, fontsize=8, va="top")
+    ax.set_title("IB6830: the ice that halves the signal, and the ice that the four engine trails can put on the lines",
                  loc="left", fontsize=11, color=INK)
-    fig.text(0.01, -0.06, "Bars: frames 14200-17600, ERA5 wind x1 and x1.5, sink 1 m/s, trail radius 10-40 m, half of 10-25 g "
-             "of water per meter for each engine pair; a bar that reaches the bottom includes zero. Crystals in a trail "
-             "seconds old are 0.5-5 um.", color=INK2, fontsize=8, wrap=True)
+    fig.text(0.01, -0.07, "Right: frames 14200-17600, ERA5 wind x1 and x1.5, sink 1 m/s, a quarter of 10-25 g of water per "
+             "meter for each engine. Wide bars: round trails of radius 2-40 m; black lines: the radius and content that the "
+             "dilution law of Schumann et al. (1998) gives for the age. A bar that reaches the bottom includes zero.",
+             color=INK2, fontsize=8, wrap=True)
     save(fig, "Fig7_Trail.png")
 
 

@@ -151,6 +151,39 @@ package versions and run times do not.
    view of 0.26-0.40 degree). Dotted: three wingspans for scale. The cameras differ, so panel b compares geometry, not
    optics.*
 
+   The IB6830 glare comes from four engines, and their layout is a part of its length. The A340-600 has two engines
+   under each wing: 9.9 m apart in a pair, and
+   38.5 m between the outer engines (0.61 of the
+   63.45 m wingspan; the published engine stations, see `PROVENANCE.md`). Each lobe of the
+   glare is one pair. A fit of four sources at the engine places, as the camera sees them, with one blur shared by all
+   four (`scripts/ib6830_sources.py`; figure below) takes the layout out. At half height, in the clean frames 10450,
+   11000 and 14200 (each the mean of 41 frames around it, with two shapes of blur):
+   - the glare of one engine is 27-31 m long
+     (0.43-0.49 wingspans);
+   - the four engines at one place would give 43-49 m
+     (0.67-0.77 wingspans);
+   - the measured glare is 63-66 m long; with the four engines at one place it would be
+     25-32 % shorter.
+
+   (The long side of the measured glare is across the aircraft; that of one engine's glare, and of four engines at one
+   place, is up and down.)
+
+   The two engines of an F/A-18E/F are side by side in its rear fuselage, a small part of its wingspan apart (this work
+   did not measure that spacing). So, per wingspan, the IB6830 glare without its layout is the smaller one: the Gimbal
+   glare at 32 nautical miles is 1.8-2.4 times as many F/A-18E/F
+   wingspans as the IB6830 glare is A340-600 wingspans. In meters it is the other way: the IB6830 glare without its
+   layout is 1.9-2.6 times as long as the Gimbal glare at 32 nautical miles.
+   Neither unit is a unit of glare. The size of a glare is set by the signal and the optics, and the cameras differ.
+
+   ![The IB6830 glare as four engines with one shared blur: data, model and residual in three clean frames](figures/Fig10_EngineFit.png)
+
+   *The IB6830 glare as four engines with one shared blur (`scripts/ib6830_sources.py`), in frames 10450, 11000 and
+   14200. Each row: the frame (contrast above the sky, clipped at the display limit; bar: 20 m at the aircraft), the
+   model, and the frame minus the model in the fit disk, all in units of the clip level. Blue crosses: the four engine
+   places, from the published engine stations and the aircraft's direction from the camera, with a fitted center and
+   roll. Orange: half of the clip level. At half height, dashed ellipse: one engine alone; solid ellipse: the four
+   engines at one place.*
+
 6. **More water vapor would lower the IB6830 signal by a limited factor.** Twice the vapor on the IB6830 lines leaves
    0.77 (frame 11000) and
    0.75 (frame 17350) of the signal; five times leaves
@@ -242,16 +275,29 @@ package versions and run times do not.
    4.7-5.3 K of cooling at
    frame 15400 and 3.7-4.6 K
    at frame 17350 for a contrail (propulsion efficiency 0.4-0.3). So ERA5 is too warm or too dry at the aircraft there.
-   A young trail can put enough ice on the line to halve the signal (figure below), but only while it
-   is in front of the glare.
+   The trail model has one trail for each of the four engines, carried by the ERA5 wind (and 1.5 times it). Its plume
+   grows by the dilution law of Schumann et al. (1998): a radius of 0.9-1.5 m at 0.05 s,
+   2.9-4.9 m at 1 s and 15-25 m at 60 s. In the air the camera
+   sees the aircraft 7.7-8.9 degrees from tail-on, so no line of sight meets the young plume of its
+   own engine. The line to each engine crosses only the trails of engines on the aircraft's left of it, so the lines to
+   the right lobe cross more trails than those to the left lobe (`docs/Details.md`, Table 9). When the ice forms is not
+   known here (0.05, 0.5 and 1 s are tested). With the dilution law and crystals of 0.5-5 um, the trails can leave as
+   little as 0.002 of the right lobe's signal with ice from 0.05 s and
+   0.009 with ice from 0.5 s; with ice only from 1 s they leave at
+   least 0.53. A trail of fixed radius 2-40 m with ice from 1 s can still
+   leave as little as 0.17. The left lobe keeps at least
+   0.51 with the dilution law. So a young trail can halve a lobe's
+   signal (figure below), but only while it is in front of the glare.
 
-   ![Ice that the IB6830 trails can put on each lobe's line, against the ice that halves the signal](figures/Fig7_Trail.png)
+   ![The ice that halves the signal, and the ice that the four IB6830 engine trails can put on the lines of sight](figures/Fig7_Trail.png)
 
-   *The ice that the two IB6830 trails can put on the line of sight to each lobe (bars), against the ice that halves
-   the signal (black line, Mie, by effective radius of the crystals). The bars do not belong to the radius axis: they
-   stand at the right, one pair for each age of the ice (0.05, 0.5 and 1 s). Orange: the right-lobe line. Gray: the
-   left-lobe line. A bar that reaches the bottom includes zero. Crystals in a trail seconds old are 0.5-5 um, where the
-   black line is lowest, so a young trail in front of the glare can halve the signal.*
+   *Left: the ice along a line of sight that halves the signal (Mie, MX-15 band), by the effective radius of the
+   crystals. Gray: the radii of crystals in a trail seconds old (0.5-5 um), where the line is lowest. Right: the ice
+   that the four engine trails can put on the lines of sight to the engines of each lobe, by the age from which the
+   trail holds ice (frames 14200-17600, ERA5 wind and 1.5 times it). Wide bars: round trails of fixed radius 2-40 m.
+   Black lines: the radius and content of the dilution law. Orange: the right-lobe engines. Gray: the left-lobe engines.
+   A bar that reaches the bottom includes zero. The two panels share the ice axis: a bar above the lowest point of the
+   left curve can halve the signal of a line.*
 9. **No contrail can form at the Gimbal far target.** At its height (about
    6.1 km) the air is 12.0-20.7 K too
    warm for a contrail even in saturated air (propulsion efficiency 0.4), over every site, evening and hour tested.
@@ -277,14 +323,14 @@ SHA-256 of each capture). A post is at `https://x.com/mvonren/status/<number>`. 
 | M6 | IB6830 "remained a consistently large blob for 8.5 minutes despite 'several' changes in gain" (1757922327092994472, 2024-02-15) | Partly supported | As a length at the aircraft the glare stayed near 0.8 wingspans | At 675 mm, area-equivalent diameter: 0.647 mrad (frame 1408, 13:52:42), 0.440 mrad (frame 10450) and 0.349 mrad (frame 14200) in angle, 46 % less; 45.6, 53.6 and 50.1 m at the aircraft. These frames span 7 min 9 s (13:52:42 to 13:59:51); the rest of the 8.5 minutes is not measured here. The gain changes are not tested |
 | M7 | "infrared 'glare' shrinks as the heat source ... gets further away. But 'Gimbal' grows" (1823336947462414411, 2024-08-13) | Not tested here | The first part agrees with the IB6830 frames | A half-height size cannot test growth without the history of the display level: it changes by 13.0 % at the polarity change alone |
 | M8 | "FLIR systems do not normally register engine exhaust 30+ miles away" (1757563895198429363); "There's no footage of a tail-on jet at 30 nautical miles because there's nothing to see" (1694760212195148137, 2023-08-24); "ATFLIR doesn't resolve engine exhaust beyond ~20 miles" (2071231448040845586, 2026-06-28) | Not tested (sensor). Not supported as a limit set by the air | Range does cut the signal, and the sensitivity of the ATFLIR at the aircrew's range is not known here | At 32 nautical miles the clear-sky ATFLIR transmission is 0.361-0.434, and the signal per unit intensity is 10.4-26.6 times that of IB6830 frames 11000 and 17350, where the MX-15 showed a clipped glare |
-| M9a | "Exhaust is never many times larger than the plane in IR" (1742319221533774212) | Supported for IB6830 at half height. For Gimbal, only if the object is a fighter at 32 nautical miles (an assumption) | At half height the IB6830 glare is about one A340-600 wingspan. The Gimbal glare is one to two F/A-18E/F wingspans if the object is such a jet at 32 nautical miles; the size of the Gimbal object is not known | IB6830: 1.00-1.13 A340-600 wingspans at 675 and 1012 mm in frames 10450, 11000 and 14200 (no trail; the two lobes lie on one image row, so the box is the length). Gimbal, Navy frames, largest caliper length (Feret) at half height, 0.35 degree field, 32 nautical miles: 18.6-22.3 m, 1.36-1.64 F/A-18E/F wingspans (1.01-1.87 for a field of 0.26-0.40 degree) |
+| M9a | "Exhaust is never many times larger than the plane in IR" (1742319221533774212) | Supported for IB6830 at half height. For Gimbal, only if the object is a fighter at 32 nautical miles (an assumption) | At half height the IB6830 glare is about one A340-600 wingspan, and with its four engines at one place it would be a quarter to a third shorter. The Gimbal glare is one to two F/A-18E/F wingspans if the object is such a jet at 32 nautical miles; the size of the Gimbal object is not known | IB6830: 1.00-1.13 A340-600 wingspans at 675 and 1012 mm in frames 10450, 11000 and 14200 (no trail; the two lobes lie on one image row, so the box is the length). With the four engines at one place the glare would be 25-32 % shorter, 0.67-0.77 wingspans, and one engine's glare is 0.43-0.49 (short answer 5). Gimbal, Navy frames, largest caliper length (Feret) at half height, 0.35 degree field, 32 nautical miles: 18.6-22.3 m, 1.36-1.64 F/A-18E/F wingspans (1.01-1.87 for a field of 0.26-0.40 degree) |
 | M9b | The Gimbal glare is "three-plus times longer than the wingspan of an F/A-18" at 30 nautical miles (1689394719980437504, 2023-08-09) | Not supported on the Navy frames; his figure is at another scale | - | Navy frames, white-hot, Feret, 30 nautical miles, 0.35 degree: 1.28 wingspans at half height and 1.47 at 10 % of the peak. His figure, same measure: 2.81 and 3.61 icon wingspans, which is 2.20 and 2.46 times the frames |
 | M10 | "LT Graves says no" (to exhaust at 30+ nautical miles) (1689784038771634176) | Not testable here | - | Testimony |
 | M11 | The two cameras differ (1733923222977212740) | Not tested here | The cameras differ in aperture, detector, gain and display | This work compares the air and the range only |
 | M12 | The aspect differs (1699436099775418467) | Not tested here | IB6830 was 3.8-4.0 degrees from tail-on (ground track, frames 14200-17600); the aspect of the Gimbal source is not known | - |
 | M13 | IB6830 is "the *only* example" (1742026501690970439) | One example is analyzed here; whether it is the only one is not tested. Dry air as the reason is not supported on the path (short answers 1-3) | Mick West says so too: "Chile is the only one we have at a long range" (1742288869855486228, 2024-01-02; also 1741875957483672042) | One case is one case |
-| M14 | The IB6830 exhaust "is, in fact, in line with all other examples" (1835795296850497756, 2024-09-16), and the IB6830 glare is "so small" (1836002515672055966, 2024-09-17); "you scaled it incorrectly" (1835795296850497756) | Supported for IB6830 at half height. "All other examples" is not tested here, and the scaling claim is not testable here | At half height the IB6830 glare is about one A340-600 wingspan | 1.00-1.13 wingspans in the clean frames 10450, 11000 and 14200 (M9a). The scale of his zoomed picture is not known here |
-| M15 | He agrees that the video shows IB6830; Gimbal would need a glare "multiple times larger than any aircraft" (1836188146821972281, 2024-09-17) | Not supported at half height | The video shows IB6830: this work uses that identification | At half height the Gimbal glare is 18.6-22.3 m at 32 nautical miles (M9a): one to two fighter wingspans, not "multiple times" a large aircraft. A glare is not the size of a body |
+| M14 | The IB6830 exhaust "is, in fact, in line with all other examples" (1835795296850497756, 2024-09-16), and the IB6830 glare is "so small" (1836002515672055966, 2024-09-17); "you scaled it incorrectly" (1835795296850497756) | Supported for IB6830 at half height. "All other examples" is not tested here, and the scaling claim is not testable here | At half height the IB6830 glare is about one A340-600 wingspan; with its four engines at one place it would be a quarter to a third shorter | 1.00-1.13 wingspans in the clean frames 10450, 11000 and 14200; 0.67-0.77 with the four engines at one place (M9a). The scale of his zoomed picture is not known here |
+| M15 | He agrees that the video shows IB6830; Gimbal would need a glare "multiple times larger than any aircraft" (1836188146821972281, 2024-09-17) | Not supported at half height | The video shows IB6830: this work uses that identification | At half height the Gimbal glare is 18.6-22.3 m at 32 nautical miles (M9a): one to two fighter wingspans, not "multiple times" a large aircraft. That is shorter than the glare of one IB6830 engine at half height, 27-31 m (another camera, range and engine; short answer 5). A glare is not the size of a body |
 | M16 | The IB6830 signature "shrinks with distance over ~7 min" (2030346453269585925, 2026-03-07; 2039204023576965525, 2026-04-01; the posts show IB6830 frames at 13:52:43 and 13:59:53) | Supported in angle | In angle the glare shrinks | Area-equivalent diameter at 675 mm: 0.647 mrad (frame 1408, 13:52:42) to 0.349 mrad (frame 14200). At the aircraft it does not shrink: 0.72, 0.84 and 0.79 A340-600 wingspans as an area-equivalent diameter at frames 1408, 10450 and 14200 (M6). Each statement fits one measure: they do not contradict each other |
 
 ## What this shows, and what it does not show
@@ -307,8 +353,15 @@ SHA-256 of each capture). A post is at `https://x.com/mvonren/status/<number>`. 
 - The Gimbal pixel scale (0.35 degree over 428 pixels) and the look-down angle (2.01 degrees) come from earlier work and
   are not measured here.
 - The slope n of the glare's response is an assumption; the glare factors are a function of it.
-- The trail model is an order of magnitude (10-25 g of water per meter of flight, a round trail of one radius, no
-  growth or loss of ice).
+- The trail model is an order of magnitude: 10-25 g of water per meter of flight, a round, uniform plume for each
+  engine (fixed radius, or the dilution law), all the water as ice from a set age, no loss of ice, and no descent of
+  the plumes into the wing's two wake vortices. The lines of sight end at the engine exhausts.
+- The four-engine fit uses the published lateral engine stations; the outer engines' height above the inner ones comes
+  from a 3D model (an estimate). It holds the engines' places fixed and fits one blur for all four, one amplitude for
+  each pair, a center and a roll; a fitted scale of the layout comes out at
+  0.92-1.00. The blur is a shape that the fit chooses (Moffat or Gaussian; they agree to
+  0.5 %), not a measured response of the camera. The clipped core hides
+  the peak of each lobe, so the amplitude of a pair is not well fixed in one frame.
 
 The full method, every table and every sensitivity are in [`docs/Details.md`](docs/Details.md).
 
@@ -331,13 +384,13 @@ exits with 0 when every number agrees to 0.1 %, 1 when a number differs by more,
 it lists the differences (at most 50 of each kind).
 
 How long. The first run fetches the inputs: 1-3 hours, set by the rate limit of the ERA5 server, with a pause after
-each request. A later run fetches nothing that `data/` holds (`SKIP_FETCH=1` skips the step). The computation took 10
+each request. A later run fetches nothing that `data/` holds (`SKIP_FETCH=1` skips the step). The computation took 15
 minutes on the author's Mac, with both videos.
 
 What it fetches. The inputs are listed in [`PROVENANCE.md`](PROVENANCE.md) with their source, fetch time and SHA-256.
 The repository holds the inputs that are free to copy (the measured geometry, the optical constants of ice and water, the extracted soundings). `python3 -I scripts/inputs.py fetch` downloads the rest from the public sources (ERA5 from NCAR RDA, HITRAN, MT_CKD, IGRA: no login) and checks each file against its SHA-256; the ERA5 server limits the request rate, so the fetch takes about 2-3 hours. The Gimbal video is a U.S. Navy release that a person downloads (`PROVENANCE.md` names the file
 and its SHA-256); without it, the glare-size step uses `results/gimbal_blob.csv` as it is. The frame-by-frame measures of
-the IB6830 glare (`scripts/ib6830_core.py`, `ib6830_lobe_marks.py`, `ib6830_lobes.py`) read the Chilean Navy video:
+the IB6830 glare (`scripts/ib6830_core.py`, `ib6830_lobe_marks.py`, `ib6830_lobes.py`, `ib6830_sources.py`) read the Chilean Navy video:
 give a copy as `IB6830_VIDEO=/path/to/video.mp4 bash replicate.sh`. The copy used here is the author's, with no public
 source (`PROVENANCE.md` gives its SHA-256); another copy can have other pixels. These steps also need OpenCV
 (`pip install opencv-python-headless`; 5.1.0 here) and are optional: without the video, `results/ib6830_*.json` and
@@ -363,6 +416,9 @@ is there a fault in the transmission code, in the glare code, and does each clai
 files? It gave 22 findings: 20 accepted and 2 partly accepted, each measured before it was accepted. No conclusion
 changed. The changes, with the numbers before and after, are in `docs/review/codex_r3/Responses_codex.md`.
 
+Draft 3 adds the four engines of the A340-600 (the four-engine glare fit, Fig 10 and Table 11b; the four engine trails,
+Fig 7 and Tables 9 and 9b). No reviewer has read that work yet. The changes are listed in `CHANGES.md`.
+
 ## Layout
 
 | Path | Holds |
@@ -371,7 +427,7 @@ changed. The changes, with the numbers before and after, are in `docs/review/cod
 | `PROVENANCE.md` | Every input: source, licence, fetch time, SHA-256 |
 | `replicate.sh` | One script that runs everything |
 | `scripts/` | The analysis (Python) |
-| `tools/` | General tools: `SlantPathMwir.py` (line-by-line infrared transmission on curved-Earth paths), `Era5RdaSubset.py` (ERA5 from NCAR RDA, no login), `MieSpheres.py` (Mie extinction), `ReportNumberAudit.py` (typed numbers that no result holds) |
+| `tools/` | General tools: `SlantPathMwir.py` (line-by-line infrared transmission on curved-Earth paths), `Era5RdaSubset.py` (ERA5 from NCAR RDA, no login), `MieSpheres.py` (Mie extinction), `ReportNumberAudit.py` (typed numbers that no result holds), `MultiSourceGlareFit.py` (a clipped glare as several sources at known places with one shared blur) |
 | `data/` | The inputs, or the scripts that fetch them |
 | `results/` | The results (JSON and CSV); `summary.json` holds every result number of the texts |
 | `figures/` | The figures (each is also shown in this file, beside the short answer that it supports) |

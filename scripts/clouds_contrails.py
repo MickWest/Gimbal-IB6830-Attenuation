@@ -25,11 +25,14 @@ Writes results/clouds_contrails.json and results/clouds_contrails.log.
    aircraft times a, and sunk by the wake-vortex descent (0, 1 or 2 m/s) times a. Wind cases: none (the earlier
    ground-track reading), ERA5 at the aircraft, and ERA5 with 1.5 times its speed (the Santo Domingo sonde at 300 hPa
    had 33 m/s). Aspect is given against the ground velocity and against the air velocity (ground minus wind); the
-   velocity is a least-squares line through the radar fixes within 80 s (the fixes are 37-61 s apart). A young
-   contrail is 20-300 m wide: the ice on the line is the emitted water (10-25 g per meter of flight) spread over a
-   cylinder of radius R = 20-200 m times the length of line inside it.
+   velocity is a least-squares line through the radar fixes within 80 s (the fixes are 37-61 s apart). Each of the
+   four engines (common.A340_ENGINES: published lateral stations) has its own trail and its own line of sight. The
+   ice on a line is the emitted water (10-25 g per meter of flight, a quarter for each engine) spread over a round
+   trail of fixed radius R = 2-100 m, or of the radius that the dilution law of Schumann et al. (1998) gives for the
+   age (about 1 m at 0.05 s, 3-5 m at 1 s, 16-25 m at 60 s), times the length of line inside it.
 4. The ice path that halves the signal, by Mie theory, for r_eff 0.5-60 um (young contrails hold 0.5-5 um crystals),
-   against the ice that the trail can put on the line.
+   against the ice that the trail can put on the line; and the signal of each lobe (the mean of its two engines)
+   through that ice.
 """
 import datetime
 import json
@@ -42,7 +45,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (CIA, DATA, ICE_NK, MTCKD, TABLE, GIMBAL_AZ_END, GIMBAL_AZ_START, cross_sections, GIMBAL_EL_DEG, GIMBAL_EVENINGS, GIMBAL_HEADING_DEG,  # noqa: E402
                     GIMBAL_PAPER_TIME, GIMBAL_PRESSURE_ALT_FT, GIMBAL_RANGES_NM, GIMBAL_SITES, IB_REF_FRAMES, NM, UTC,
-                    IB6830Geometry, gimbal_time_sweep, height_of_pressure, isa_pressure_hpa, run_record, sp, write_json)
+                    A340_ENGINES, A340_PAIRS, IB6830Geometry, aircraft_axes, engine_image_offsets_mrad, engine_points,
+                    gimbal_time_sweep, height_of_pressure, isa_pressure_hpa, run_record, sp, wind_ecef, write_json)
 
 import MieSpheres as mie  # noqa: E402  (in PROBES, which common puts on sys.path; main guard)
 
@@ -51,6 +55,7 @@ R_LIQ_UM, R_ICE_UM = 10.0, 30.0
 LIQ_NK = os.path.join(DATA, "ice", "Hale.yml")
 REFF_HALVE_UM = (0.5, 1.0, 2.0, 3.0, 5.0, 10.0, 30.0, 60.0)
 WINDS = {"none": 0.0, "era5": 1.0, "era5x1.5": 1.5}
+TRAIL_FRAMES = (14200, 15400, 15800, 17350, 17600)   # the frames of the trail results in the summary
 BANDS_UM = {"MX15": (3.0, 5.0), "ATFLIR": (3.7, 5.0)}
 
 
@@ -202,120 +207,119 @@ def camera_state(atm, when, lla):
     return dict(h_m=lla[2], p_hpa=p, T_C=T - 273.15, rh_water=rhw, rh_ice=rhi, vapor_g_m3=rho_v)
 
 
-def enu_basis(lat, lon):
-    la, lo = math.radians(lat), math.radians(lon)
-    e = np.array([-math.sin(lo), math.cos(lo), 0.0])
-    n = np.array([-math.sin(la) * math.cos(lo), -math.sin(la) * math.sin(lo), math.cos(la)])
-    u = np.array([math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la)])
-    return e, n, u
-
-
-def wind_ecef(atm, when, lla):
-    """ERA5 wind (m/s) at a point, as an ECEF vector, and its (from-direction, speed)."""
-    lat, lon, h = lla
-    u = float(atm.field_along("u", when, np.array([lat]), np.array([lon]), np.array([h]))[0])
-    v = float(atm.field_along("v", when, np.array([lat]), np.array([lon]), np.array([h]))[0])
-    e, n, _ = enu_basis(lat, lon)
-    return u * e + v * n, (math.degrees(math.atan2(-u, -v)) % 360.0, math.hypot(u, v))
-
-
-def track_velocity(geo, when, half_window_s=80.0):
-    """Least-squares straight line through the radar fixes within the window: ECEF velocity (m/s)."""
-    t, c = geo.tgt
-    ts = when.timestamp()
-    m = np.abs(t - ts) <= half_window_s
-    while m.sum() < 3:
-        half_window_s += 20.0
-        m = np.abs(t - ts) <= half_window_s
-    X = sp.lla_to_ecef(c[m, 1], c[m, 0], c[m, 2])
-    A = np.stack([t[m] - ts, np.ones(m.sum())], 1)
-    coef, *_ = np.linalg.lstsq(A, X, rcond=None)
-    return coef[0], int(m.sum())
-
-
-LOBE_SPACING_M = 31.8      # median of the hand-set lobe spacings in Measurements.json (28.1-36.8 m): one lobe per engine pair
 MEASUREMENTS = os.path.join(DATA, "geometry", "Measurements.json")
+EI_H2O = 1.25                    # kg of water per kg of fuel
+DILUTION_N1, DILUTION_P = 7000.0, 0.8   # Schumann et al. (1998): N = 7000 (t / 1 s)^0.8 kg of air per kg of fuel
 
 
-def contrail_geometry(geo, atm, frame, sinks=(0.0, 1.0, 2.0), radii=(10, 20, 40, 100), mw_g_m=(10, 25),
-                      ice_from_s=(0.05, 0.5, 1.0)):
-    """The trail of each engine pair (one lobe of the glare each), carried by the ERA5 wind, and the ice it puts on
-    the line of sight to each lobe. Review round 2 (M-12r2, W-13r2, Z-12r2): one trail from age 1 s sampled every
-    0.5 s missed the line between samples, and one trail cannot show two lobes. Here each pair emits half of 10-25 g
-    of water per metre as ice, from an age of 0.05, 0.5 or 1 s, in a uniform cylinder of radius R, sampled every
-    0.01 s (2.7 m of trail) to 5 s and every 0.05 s to 60 s; the wing is level and perpendicular to the air velocity."""
+def dilution(ages, mw_g_m, rho_air):
+    """The plume of ONE engine by the dilution law of Schumann et al. (1998), Atmos. Environ. 32, 3097-3103: radius (m)
+    of a round plume that holds the air mixed with the engine's fuel, and its water content (g/m3) if the aircraft
+    emits mw_g_m grams of water per meter of flight (a quarter for each engine). The content does not depend on
+    mw_g_m: it is EI_H2O rho_air / N."""
+    N = DILUTION_N1 * np.asarray(ages, float) ** DILUTION_P
+    fuel_kg_m = mw_g_m / 4.0 / EI_H2O / 1e3
+    radius = np.sqrt(N * fuel_kg_m / rho_air / math.pi)
+    return radius, EI_H2O * rho_air / N * 1e3
+
+
+def contrail_geometry(geo, atm, frame, sinks=(0.0, 1.0, 2.0), radii=(2, 5, 10, 20, 40, 100), mw_g_m=(10, 25),
+                      ice_from_s=(0.05, 0.5, 1.0), detail=True):
+    """The trail of each of the four engines, carried by the ERA5 wind, and the ice it puts on the line of sight to
+    each engine. Review round 2 (M-12r2, W-13r2, Z-12r2) asked for a trail for each lobe; from 2026-12-08 each lobe is
+    an engine pair, and each engine has its own trail and its own line of sight (common.A340_ENGINES: published lateral
+    stations). Each engine emits a quarter of 10-25 g of water per meter as ice, from an age of 0.05, 0.5 or 1 s,
+    in a uniform round trail: of a fixed radius R, or (case "Rdil") of the radius and content that the dilution law
+    gives for the age of the nearest trail point. Sampled every 0.002 s (0.5 m of trail) to 5 s and every 0.05 s to
+    60 s; the line every 1 m over its last 15 km. The wing is level and perpendicular to the air velocity."""
     from scipy.spatial import cKDTree
-    when, cam, tgt = geo.ends(frame)
-    C = sp.lla_to_ecef(*np.array(cam)[:, None]).ravel()
-    P = sp.lla_to_ecef(*np.array(tgt)[:, None]).ravel()
-    L = P - C
-    Lhat = L / np.linalg.norm(L)
-    _, _, up = enu_basis(*tgt[:2])
-    V, nfix = track_velocity(geo, when)
-    W0, (wdir, wspd) = wind_ecef(atm, when, tgt)
+    ax = aircraft_axes(geo, atm, frame)
+    when, tgt, C, P, L, Lhat, up = ax["when"], ax["tgt"], ax["C"], ax["P"], ax["L"], ax["Lhat"], ax["up"]
+    V, W0, right, upc = ax["V"], ax["W0"], ax["right"], ax["upc"]
     tgt4 = geo.at(geo.tgt, when - datetime.timedelta(seconds=4))
     V4 = (P - sp.lla_to_ecef(*np.array(tgt4)[:, None]).ravel()) / 4.0
+    T_air, p_air, _, _ = point_state(atm, when, tgt)
+    rho_air = p_air * 100.0 / (sp.RD * T_air)
 
     def aspect(vec):
         return math.degrees(math.acos(np.clip(np.dot(vec, Lhat) / np.linalg.norm(vec), -1, 1)))
 
+    eng = engine_points(ax)
+    pair_c = {lobe: 0.5 * (eng[a] + eng[b]) for lobe, (a, b) in A340_PAIRS.items()}
     res = dict(frame=frame, utc=when.isoformat(), range_km=float(np.linalg.norm(L) / 1e3), target_h_m=tgt[2],
                speed_ground_fit_m_s=float(np.linalg.norm(V)), speed_ground_4s_m_s=float(np.linalg.norm(V4)),
-               radar_fixes_in_fit=nfix, wind_from_deg=wdir, wind_m_s=wspd,
+               radar_fixes_in_fit=ax["nfix"], wind_from_deg=ax["wind_from_deg"], wind_m_s=ax["wind_m_s"],
                speed_air_m_s=float(np.linalg.norm(V - W0)), aspect_ground_deg=aspect(V),
-               aspect_ground_4s_deg=aspect(V4), aspect_air_deg=aspect(V - W0), lobe_spacing_m=LOBE_SPACING_M, cases={})
-    fwd = (V - W0) / np.linalg.norm(V - W0)
-    wing = np.cross(fwd, up)
-    wing /= np.linalg.norm(wing)
-    right = np.cross(Lhat, up)
-    right /= np.linalg.norm(right)
-    if wing @ right < 0:
-        wing = -wing                                  # +wing: the lobe on the image right
-    upc = np.cross(right, Lhat)                       # image up, across the line of sight
-    half = LOBE_SPACING_M / 2 / (wing @ right)
-    ages = np.concatenate([np.arange(min(ice_from_s), 5.0, 0.01), np.arange(5.0, 60.0001, 0.05)])
+               aspect_ground_4s_deg=aspect(V4), aspect_air_deg=aspect(V - W0), air_density_kg_m3=rho_air,
+               engines=A340_ENGINES, engine_image_offsets_mrad=engine_image_offsets_mrad(ax),
+               pair_separation_mrad=float(np.linalg.norm(
+                   (pair_c["right"] - C) / np.linalg.norm(pair_c["right"] - C)
+                   - (pair_c["left"] - C) / np.linalg.norm(pair_c["left"] - C)) * 1e3),
+               dilution={f"mw{mw}": dict(zip(("radius_m", "water_g_m3"), [dict(zip(
+                   (f"{a:g}s" for a in (0.05, 0.5, 1.0, 5.0, 60.0)), map(float, v)))
+                   for v in dilution(np.array([0.05, 0.5, 1.0, 5.0, 60.0]), mw, rho_air)])) for mw in mw_g_m},
+               cases={})
+    ages = np.concatenate([np.arange(min(ice_from_s), 5.0, 0.002), np.arange(5.0, 60.0001, 0.05)])
     src = [geo.at(geo.tgt, when - datetime.timedelta(seconds=float(a))) for a in ages]
     X0 = np.atleast_2d(sp.lla_to_ecef(*np.array(src).T))
-    k8 = np.arange(0, len(ages), 200)
+    k8 = np.arange(0, len(ages), 400)
     Ws = np.array([wind_ecef(atm, when, src[i])[0] for i in k8])
     Wsrc = np.array([np.interp(ages, ages[k8], Ws[:, k]) for k in range(3)]).T
     lines = {}
-    for j, lname in ((-1, "left"), (1, "right")):
-        Pj = P + j * half * wing
-        n = np.linalg.norm(Pj - C)
-        tt = np.linspace(max(n - 15000.0, 0), n, 6001)
-        lines[lname] = (C[None, :] + tt[:, None] * ((Pj - C) / n)[None, :], tt[1] - tt[0])
+    for name, E in eng.items():
+        n = np.linalg.norm(E - C)
+        tt = np.linspace(max(n - 15000.0, 0), n, 15001)
+        lines[name] = (C[None, :] + tt[:, None] * ((E - C) / n)[None, :], tt[1] - tt[0])
+    rkeys = [f"R{R}" for R in radii] + ["Rdil"]
     for wname, wscale in WINDS.items():
         for sink in sinks:
-            trails = {name: X0 + k * half * wing + wscale * Wsrc * ages[:, None] - np.outer(ages * sink, up)
-                      for k, name in ((-1, "left"), (1, "right"))}
+            drift = wscale * Wsrc * ages[:, None] - np.outer(ages * sink, up)
+            trails = {name: X0 + (E - P) + drift for name, E in eng.items()}
             for a0 in ice_from_s:
                 use = ages >= a0 - 1e-9
+                ages_u = ages[use]
                 trees = {name: cKDTree(T[use]) for name, T in trails.items()}
                 row = {}
                 for lname, (S, dS) in lines.items():
-                    cell = {}
+                    cell, per_trail = {}, {}
                     for tname, tree in trees.items():
                         d, idx = tree.query(S)
+                        a_near = ages_u[idx]
+                        sub = {}
                         for R in radii:
                             inside = d <= R
                             Lw = float(inside.sum() * dS)
-                            cell[f"trail_{tname}_R{R}"] = dict(
-                                length_m=Lw, ice_g_m2={f"mw{mw}": mw / 2 / (math.pi * R * R) * Lw for mw in mw_g_m},
-                                ages_s=[float(ages[use][idx[inside]].min()), float(ages[use][idx[inside]].max())]
-                                if inside.any() else None)
-                    cell["ice_g_m2"] = {f"R{R}": {f"mw{mw}": sum(cell[f"trail_{t}_R{R}"]["ice_g_m2"][f"mw{mw}"]
-                                                                 for t in trees) for mw in mw_g_m} for R in radii}
+                            sub[f"R{R}"] = dict(length_m=Lw, ice_g_m2={f"mw{mw}": mw / 4 / (math.pi * R * R) * Lw
+                                                                       for mw in mw_g_m},
+                                                ages_s=[float(a_near[inside].min()), float(a_near[inside].max())]
+                                                if inside.any() else None)
+                        dil = {}
+                        for mw in mw_g_m:
+                            rad, w = dilution(a_near, mw, rho_air)
+                            inside = d <= rad
+                            dil[f"mw{mw}"] = dict(length_m=float(inside.sum() * dS),
+                                                  ice_g_m2=float(np.sum(w[inside]) * dS),
+                                                  ages_s=[float(a_near[inside].min()), float(a_near[inside].max())]
+                                                  if inside.any() else None)
+                        sub["Rdil"] = dict(length_m={k: v["length_m"] for k, v in dil.items()},
+                                           ice_g_m2={k: v["ice_g_m2"] for k, v in dil.items()},
+                                           ages_s={k: v["ages_s"] for k, v in dil.items()})
+                        per_trail[tname] = sub
+                        if detail:                  # each trail's part: kept for the frames that the text uses
+                            cell[f"trail_{tname}"] = sub
+                    cell["ice_g_m2"] = {rk: {f"mw{mw}": sum(per_trail[t][rk]["ice_g_m2"][f"mw{mw}"] for t in trees)
+                                             for mw in mw_g_m} for rk in rkeys}
                     row[f"line_{lname}"] = cell
                 res["cases"][f"{wname}_sink{sink:.0f}_ice{a0:g}s"] = row
-            # the image direction of the trail, where it is as far from the glare as the end of the measured trail
+            # the image direction of the trail, where it is as far from the glare as the end of the measured trail:
+            # the mean of the two right-pair trails, from the right pair's centroid
             m = {q["frame"]: q for q in json.load(open(MEASUREMENTS))}.get(frame)
             if m and m.get("trail_endpoint_seed"):
                 lob = np.mean([lb["center_xy_px"] for lb in m["lobes"]], axis=0)
                 dx, dy = m["trail_endpoint_seed"][0] - lob[0], m["trail_endpoint_seed"][1] - lob[1]
                 meas_len = math.hypot(dx, dy) * m["optics"]["mrad_per_pixel"]
-                T = trails["right"]
-                dP = (P + half * wing - C) / np.linalg.norm(P + half * wing - C)
+                T = 0.5 * (trails["right_inner"] + trails["right_outer"])
+                dP = (pair_c["right"] - C) / np.linalg.norm(pair_c["right"] - C)
                 D = (T - C) / np.linalg.norm(T - C, axis=1)[:, None]
                 xr, yu = (D - dP) @ right * 1e3, (D - dP) @ upc * 1e3
                 i = int(np.argmin(np.abs(np.hypot(xr, yu) - meas_len)))
@@ -325,9 +329,36 @@ def contrail_geometry(geo, atm, frame, sinks=(0.0, 1.0, 2.0), radii=(10, 20, 40,
     return res
 
 
+def lobe_signal(K_geo, optics, gasT, w, nu, r_list=(0.5, 1.0, 2.0, 3.0, 5.0), band=(3.0, 5.0)):
+    """The signal of each lobe (an engine pair) through the trails' ice, as a fraction of the clear-sky signal: the
+    mean of the two engines' band transmissions (equal engines), Mie ice spheres of effective radius r. For every case
+    of contrail_geometry(), every trail radius and both water amounts. The band transmission of an ice path is
+    interpolated on a log grid of paths (0.001-300 g/m2, 81 values)."""
+    grid = np.logspace(-3, np.log10(300.0), 81)
+    tab = {r: np.array([optics.band(w, gasT, nu, optics.beta("ice", r) * g * 1e-3, band) for g in grid]) for r in r_list}
+
+    def trans(W, r):
+        return 1.0 if W <= grid[0] else float(np.interp(math.log(W), np.log(grid), tab[r]))
+
+    out = {}
+    for cname, row in K_geo["cases"].items():
+        if cname.endswith("_direction"):
+            continue
+        o = {}
+        for rk, by_mw in row["line_left_outer"]["ice_g_m2"].items():
+            for mwk in by_mw:
+                for r in r_list:
+                    o.setdefault(rk, {}).setdefault(mwk, {})[f"r{r:g}um"] = {
+                        lobe: 0.5 * sum(trans(row[f"line_{e}"]["ice_g_m2"][rk][mwk], r) for e in A340_PAIRS[lobe])
+                        for lobe in A340_PAIRS}
+        out[cname] = o
+    return out
+
+
 def main():
     out = {"constants": dict(R_LIQ_um=R_LIQ_UM, R_ICE_um=R_ICE_UM, sigma_g=1.5, ice_index=os.path.basename(ICE_NK),
-                             liquid_index=os.path.basename(LIQ_NK))}
+                             liquid_index=os.path.basename(LIQ_NK), EI_H2O=EI_H2O, dilution_N_at_1s=DILUTION_N1,
+                             dilution_exponent=DILUTION_P, engines=A340_ENGINES)}
     xs = cross_sections()
     optics = CondensateOptics()
     gim_ev = sp.Era5Atmosphere(os.path.join(DATA, "era5", "gimbal"), ["2015-01-20", "2015-01-21", "2015-01-22"])
@@ -392,14 +423,16 @@ def main():
     out["gimbal_background_cloud"] = bg
 
     # 3. IB6830 contrail geometry, with the wind
-    geo_rows = [contrail_geometry(geo, chile, f) for f in sorted(set(list(range(10450, 17851, 300)) + [14200, 15400, 15800, 17350, 17600]))]
+    geo_rows = [contrail_geometry(geo, chile, f, detail=f in TRAIL_FRAMES)
+                for f in sorted(set(list(range(10450, 17851, 300)) + list(TRAIL_FRAMES)))]
     for g in geo_rows:
-        c = g["cases"]["era5_sink1_ice0.5s"]
+        c = g["cases"]["era5_sink1_ice0.05s"]
+        ice = " ".join(f"{e} {c['line_' + e]['ice_g_m2']['Rdil']['mw10']:.2f}-{c['line_' + e]['ice_g_m2']['Rdil']['mw25']:.2f}"
+                       for e in A340_ENGINES)
         print(f"IB6830 f{g['frame']}: range {g['range_km']:.1f} km, wind from {g['wind_from_deg']:.0f} at {g['wind_m_s']:.1f} m/s, "
               f"speed ground {g['speed_ground_fit_m_s']:.0f} (4 s: {g['speed_ground_4s_m_s']:.0f}) air {g['speed_air_m_s']:.0f} m/s, "
-              f"aspect ground {g['aspect_ground_deg']:.1f} air {g['aspect_air_deg']:.1f} deg; ice from 0.5 s, R 20 m, ERA5 wind: "
-              f"left line {c['line_left']['ice_g_m2']['R20']['mw10']:.2f}-{c['line_left']['ice_g_m2']['R20']['mw25']:.2f}, "
-              f"right line {c['line_right']['ice_g_m2']['R20']['mw10']:.2f}-{c['line_right']['ice_g_m2']['R20']['mw25']:.2f} g/m2",
+              f"aspect ground {g['aspect_ground_deg']:.1f} air {g['aspect_air_deg']:.1f} deg, pair separation "
+              f"{g['pair_separation_mrad']:.4f} mrad; ice from 0.05 s, dilution-law plume, ERA5 wind, sink 1 m/s (g/m2): {ice}",
               flush=True)
     out["ib6830_contrail_geometry"] = geo_rows
 
@@ -419,6 +452,19 @@ def main():
         halve[f"G_{ev}_J200_far"] = {f"{ph}_{bn}": {f"r{r:g}um": optics.halve(w, gasT, xs.nu, ph, r, b) for r in REFF_HALVE_UM}
                                      for ph in ("ice", "liq") for bn, b in BANDS_UM.items()}
     out["water_path_to_halve_g_m2"] = halve
+    # the signal of each lobe through the trails (the mean of its two engines), on the gas-transmitted spectrum of the line
+    by_frame = {g["frame"]: g for g in geo_rows}
+    for f in TRAIL_FRAMES:
+        when, cam, tgt = geo.ends(f)
+        gasT = np.exp(-sp.transmission(sp.path_state(chile, when, cam, tgt), xs)["total"])
+        by_frame[f]["lobe_signal"] = lobe_signal(by_frame[f], optics, gasT, w, xs.nu)
+        ls = by_frame[f]["lobe_signal"]
+        lo = {a0: min(min(v.values()) for wn in ("era5", "era5x1.5") for rk in ("R2", "R5", "R10", "Rdil")
+                      for rr in ls[f"{wn}_sink1_ice{a0}s"][rk].values() for v in rr.values())
+              for a0 in ("0.05", "0.5", "1")}
+        print(f"IB6830 f{f}: smallest lobe signal through the trails (ERA5 wind x1 and x1.5, sink 1 m/s, R 2-10 m and the "
+              f"dilution law, r_eff 0.5-5 um), ice from 0.05 / 0.5 / 1 s: "
+              + " / ".join(f"{lo[a]:.3f}" for a in ("0.05", "0.5", "1")), flush=True)
     out["mass_extinction_m2_kg_at_4um"] = {ph: {f"r{r:g}um": float(np.interp(4.0, optics.lam, optics.beta(ph, r)))
                                                 for r in REFF_HALVE_UM} for ph in ("ice", "liq")}
     for k, v in halve.items():

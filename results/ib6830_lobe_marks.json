@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-08T02:53:37+00:00",
+ "utc": "2026-12-08T10:06:55+00:00",
  "python": "3.11.13",
  "numpy": "2.4.6",
  "scipy": "1.16.0",
@@ -7,29 +7,31 @@
  "probes": {
   "SlantPathMwir.py": "db9c70d9e816d7ad40b334a7bd6facfc2a364a07d30e26f83459abbce9a7f909",
   "Era5RdaSubset.py": "d6ca29595008a79296429bba7ec2937cafdcbb8201123e2d12ec8c188ddefa00",
-  "MieSpheres.py": "b7476c20ba925064eb4f354c1826316ab91ec8aed6a2fbcfca7128321908d361"
+  "MieSpheres.py": "b7476c20ba925064eb4f354c1826316ab91ec8aed6a2fbcfca7128321908d361",
+  "MultiSourceGlareFit.py": "7c6fddb5c3d6aadf6dc8eca99cd6fdc9630d802bf8fc24d542f8346a7a493c07"
  },
  "scripts": {
   "climatology.py": "02933b09b53c72e84e9f16474a01c46be8efc53b8dfd32052b909e63ed1bafb2",
-  "clouds_contrails.py": "85a67ac02ce439b7caddac7a0ea8559ae635e6836ead18a02d71b812b082712d",
-  "common.py": "e2e34af18bb4543d646806e18176383aa4b56119dfc012de9603de1344bc80b7",
+  "clouds_contrails.py": "d018ca38f311656799e5aaca2c60278771eeba61010fd2e1abf5d176c0f3ddf7",
+  "common.py": "7088628092d56acc7213b4912f8d9e79a11f5638d3acaa9866f1835393bb5eff",
   "compare_summary.py": "8dd841f7b9f667e76b0073ee2fd0ce45ddeeb4da82cbfe0d09b43a2b25a87861",
   "compute_paths.py": "115cdbc9332048ef824f166659b31908ff6755007f45162ede4dffb96b2c1d4e",
   "fetch_climatology3d.py": "792a68e14524efbe123b7a51d6db05843d8bd30589553140ba97a0aabab4a321",
-  "figures.py": "74c36d25d3f923dfbb75a202d19e9ad497b8eff3ed47cddb90ec9d5c79e43954",
+  "figures.py": "f2427a50f16fef106373d02c4802ca8057a0578c2a01e2f81671159192badcde",
   "frames_from_navair.py": "f4ff197b688d37d7c211fda1930bd0b0f62e111d0675ab3ad0b55feb78e71112",
   "gimbal_blob.py": "4efbdec773dd7d716bfe4c7517e306e7a18575f0240771d1a6ca6d0f6dcea3a8",
   "glare.py": "cf5c94c1767721089ea21597ea045e47c6b2a3ce80e97c1e58ddc549467d2910",
   "ib6830_core.py": "603471d7026f4fdd781b92122bc35097b363b7fb0dd1fedf68e155f679360c1c",
   "ib6830_lobe_marks.py": "80afe5dacae1cfcc4d9aa91a94a684f83a81e32f32507b47f9121f55ef9ba49f",
   "ib6830_lobes.py": "37b914756261c2295b98d2dc4f5e53cb713e7636329426697e856dce19d470cf",
-  "inputs.py": "da2eed0233c22be4ff7fb512f52a1786ef625c85e775dc378a851a6b4b57be30",
+  "ib6830_sources.py": "90a5ea980d55488f99e91086959891f3d24c800aa5c8415cb40c395ad26ddacf",
+  "inputs.py": "a93796b72f35991004b4c88dce3e90299bc77f91445fe677bd30127e126317d8",
   "marik_figure.py": "a1c37b4a90e77a56b32149ab16671b758cf31754259eb5f33801db2d1156509a",
   "plume.py": "d71ae918c7c0d9454e3bf7ea6a0503baa6bbd439bda95432f366d6afb9dc045d",
-  "provenance.py": "f136549a188298df272a5c4cdd373d665fbd6545d4bf9bf6525e4e00dd7e1120",
+  "provenance.py": "dcf7c06424db2a180cec98dc3f9c5ca3817d9316cf7123b07b1e17cfc8483633",
   "soundings.py": "925f0f6a9def33739fa033e5044df325734b9fffa9b6cb89dd1ad8c8953bee75",
-  "summary.py": "c3fcca230b6a6cfacab5e04d0f6079c1ca6e1b70afdfcd1c6b595a1f239a4757",
-  "tables.py": "bc5ee7c9dceba6658994c8c246cbdfb5479202036e9f6aa99226176f2c258212"
+  "summary.py": "3f8c84d03404febd3b92109e2643c19ed0aa520140349c217603cce99d1618dc",
+  "tables.py": "2a5007948a505058a6b8007dffc14196eaa1f6e17483aaa5457bd7e40a23d8b5"
  },
  "inputs": {
   "data/geometry/Measurements.json": "9b6e601bd4a350acc164a8dca1a23d2d061d65ca1a7c37eacb5252a38e5641a5"

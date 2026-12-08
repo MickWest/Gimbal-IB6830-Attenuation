@@ -1,5 +1,18 @@
 # Changes
 
+## Draft 3, four engines (not published)
+
+- IB6830 is an A340-600 with four engines, and each lobe of its glare is one engine pair. Two parts of the work now
+  use the published engine stations:
+  - The glare is fitted as four sources at the engine places with one shared blur (`scripts/ib6830_sources.py`, with
+    the new tool `tools/MultiSourceGlareFit.py`; Fig 10, Table 11b). With the four engines at one place the IB6830
+    glare would be a quarter to a third shorter; short answer 5 and claims M9a, M14 and M15 say so.
+  - The trail model has one trail for each engine, a plume that grows by the dilution law of Schumann et al. (1998)
+    as well as plumes of fixed radius, and a line of sight to each engine; a lobe's signal is the mean of its two
+    engines. Short answer 8, Fig 7 (redrawn), Table 9 and the new Table 9b. The conclusion of short answer 8 does not
+    change: a young trail can halve a lobe, but only while it is in front of the glare.
+- `PROVENANCE.md` names the published values in the code (engine stations, dilution law).
+
 ## Draft 2, figures in the text (not published)
 
 - The nine figures are now shown in `README.md`, each beside the short answer that it supports and with a caption,
