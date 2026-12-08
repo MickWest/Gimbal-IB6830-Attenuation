@@ -1,6 +1,6 @@
 # Changes
 
-## Draft 3, four engines (not published)
+## Draft 3, four engines (the first public version)
 
 - IB6830 is an A340-600 with four engines, and each lobe of its glare is one engine pair. Two parts of the work now
   use the published engine stations:

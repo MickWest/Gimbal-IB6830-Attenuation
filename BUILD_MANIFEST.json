@@ -17,8 +17,8 @@
   {
    "path": "CHANGES.md",
    "source": "work/attenuation/public_src/CHANGES.md",
-   "source_sha256": "a68e374d1aa2076e19cda2312072561b9f40a8933a5efd9e2895ad09e697e257",
-   "sha256": "a68e374d1aa2076e19cda2312072561b9f40a8933a5efd9e2895ad09e697e257"
+   "source_sha256": "0d8d829ec4690cd71360711c06eb4e5bd8cd5105362511189f98cdc204cd5853",
+   "sha256": "0d8d829ec4690cd71360711c06eb4e5bd8cd5105362511189f98cdc204cd5853"
   },
   {
    "path": ".gitignore",
@@ -1319,7 +1319,7 @@
   {
    "path": "README.md",
    "source": "public_src/README.template.md + results/summary.json",
-   "sha256": "65bdb2011834e6090ba0b0b979352660504e487c6f34c77fc0403be965064f08"
+   "sha256": "5cab35d13b372fcef4044216494b7b51ddcaf8cfc3cc3f29bb170c30ab0b9ebd"
   }
  ]
 }

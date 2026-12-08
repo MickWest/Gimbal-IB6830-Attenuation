@@ -8,7 +8,7 @@ so the air took little of the signal. This repository calculates how much of the
 line of sight, with the weather of each day, and what that means for the glare. Words used here are explained in the
 [Glossary](#glossary).
 
-**Author:** Mick West, Metabunk (https://www.metabunk.org). **Status:** draft, not published. **Who did the work:** AI
+**Author:** Mick West, Metabunk (https://www.metabunk.org). **Status:** draft 3, public; no reviewer has read its four-engine work yet. **Who did the work:** AI
 agents, directed by the author. Claude (Anthropic's AI) wrote the code, ran it and wrote the texts. Three AI reviewers
 (also Claude) checked it in two rounds: an atmospheric physicist, and two "proxy" reviewers that argue from the public
 positions of Marik von Rennenkampff and of a second critic of the author's Gimbal analysis. A proxy reviewer is not the
