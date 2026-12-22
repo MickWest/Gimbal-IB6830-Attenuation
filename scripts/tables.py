@@ -41,13 +41,26 @@ def table(head, rows, align=None):
     return "\n".join(out)
 
 
+def t_water_check():
+    """Compare the three single profiles with the full frame 11000 path."""
+    station = S["soundings"]["CIM00085586_2014-11-11_12Z.csv"]["paths"]
+    frame = S["ib6830"]["11000"]
+    utc = frame["utc"].split("T")[1][:8]
+    rows = [[label, f(station[key + "_f11000"]["water_mm"], 1)] for label, key in (
+        ("Santo Domingo sounding, 12 UTC", "sonde"),
+        ("ERA5 at Santo Domingo, 12 UTC", "era5_station_12Z"),
+        ("ERA5 at Santo Domingo, 15 UTC", "era5_station_15Z"))]
+    rows.append([f"ERA5 along the path, {utc} UTC", f(frame["water_mm"], 1)])
+    return table(["IB6830 frame 11000, November 11, 2014", "Water vapor (mm)"], rows, ["---", "---:"])
+
+
 def t_ib_frames():
     rows = []
     for fr in ("1200", "8500", "10450", "11000", "14200", "15400", "17350", "17600"):
         v = S["ib6830"][fr]
         c = S["clouds"][f"IB6830_f{fr}"]
         rows.append([fr, v["local_time"], f(v["range_km"], 1), f"{v['target_h_m']:.0f}", f(v["water_mm"], 1), f(v["tau_mx15"]),
-                     f(v["tau_atflir"]), f(c["cc_max"], 3), f(c["p_clear_10km"], 2)])
+                     f(v["tau_atflir"]), f(c["cc_max"], 3), f(c["p_clear_10km"], 3)])
     return table(["Frame", "Local time", "Range (km)", "Target height (m)", "Water (mm)", "MX-15 3-5 um", "ATFLIR 3.7-5 um",
                   "Largest cloud fraction", "Chance of a clear line"], rows)
 

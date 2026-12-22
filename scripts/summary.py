@@ -274,6 +274,13 @@ def main():
     for k, v in paths.items():
         if k.startswith("IB6830") or k.startswith("G_E2") or k.startswith("G_paper") or k.startswith("G_time"):
             s3, s4 = v["sac_target"]["eta0.3"], v["sac_target"]["eta0.4"]
+            ceiling = 1 - v["cc_max"]
+            if not 0 <= ceiling <= 1 or v["p_clear_max_overlap"] != ceiling:
+                raise ValueError(f"{k}: invalid maximum-overlap probability")
+            for km in (1, 3, 10, 30):
+                probability = v[f"p_clear_random_{km}km"]
+                if not 0 <= probability <= ceiling:
+                    raise ValueError(f"{k}: {km} km clear probability {probability} exceeds bounds [0, {ceiling}]")
             out["clouds"][k] = dict(cc_max=v["cc_max"], p_clear_1km=v["p_clear_random_1km"], p_clear_3km=v["p_clear_random_3km"],
                                     p_clear_10km=v["p_clear_random_10km"], p_clear_30km=v["p_clear_random_30km"],
                                     p_clear_max_overlap=v["p_clear_max_overlap"],

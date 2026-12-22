@@ -8,17 +8,17 @@ so the air took little of the signal. This repository calculates how much of the
 line of sight, with the weather of each day, and what that means for the glare. Words used here are explained in the
 [Glossary](#glossary).
 
-**Author:** Mick West, Metabunk (https://www.metabunk.org). **Status:** draft 3, public; no reviewer has read its four-engine work yet. **Who did the work:** AI
+**Author:** Mick West, Metabunk (https://www.metabunk.org). **Status:** revised after public draft 3. **Who did the work:** AI
 agents, directed by the author. Claude (Anthropic's AI) wrote the code, ran it and wrote the texts. Three AI reviewers
 (also Claude) checked it in two rounds: an atmospheric physicist, and two "proxy" reviewers that argue from the public
 positions of Marik von Rennenkampff and of a second critic of the author's Gimbal analysis. A proxy reviewer is not the
-person. In a third round Codex (OpenAI's AI) reviewed the code and the claims of draft 1. No person outside the work
-has checked it. Details: [Status](#status-who-made-this-and-who-checked-it).
+person. In a third round Codex (OpenAI's AI) reviewed the code and the claims of draft 1. Codex subsequently revised
+the cloud calculation and water comparison. See [Status](#status-who-made-this-and-who-checked-it).
 
 ## In five sentences
 
 1. Each IB6830 line of sight from the helicopter camera to the airliner held 73.5-96.2 mm of
-   water vapor (frames 10450-17600), more than any line tested for the Gimbal video
+   water vapor (frames 10450-17600), more than the Gimbal paths at 6, 19 and 32 nautical miles
    (4.0-37.1 mm for a far target at 32 nautical miles), because the IB6830 camera was
    at 1.4 km and looked up through the lower air, and the Gimbal camera was at
    7.9 km and looked down into dry air.
@@ -64,7 +64,7 @@ All numbers here are calculated, for clear sky and a 750 K gray-body source, unl
 number in this file comes from `results/summary.json` (the build fills it in); dates, times, frame and post numbers,
 package versions and run times do not.
 
-1. **The IB6830 lines of sight held more water vapor than any Gimbal line tested.** IB6830, frames 10450-17600
+1. **The IB6830 sightlines held more water vapor than the Gimbal paths at 6, 19 and 32 nautical miles.** IB6830, frames 10450-17600
    (122-168 km): 73.5-96.2 mm of precipitable water along the path.
    Gimbal, far target (32 nautical miles, 59 km slant), four sites, 21-03 UTC,
    both evenings (56 lines): 4.0-37.1 mm; eight bearings at
@@ -78,18 +78,23 @@ package versions and run times do not.
    points on it. Right: the water vapor along each line, added up from the camera. Most of the IB6830 water is near the
    start, where the line is low.*
 
-2. **So, in clear sky, every IB6830 line passed less of the signal than every Gimbal line, in each band.** IB6830,
+2. **So, in clear sky, each IB6830 reference path passed less signal in both bands than the Gimbal paths at 6, 19 and 32 nautical miles.** IB6830,
    frames 10450-17600: 0.153-0.186 (MX-15) or 0.127-0.157 (ATFLIR); all twelve
    reference frames, from frame 1200 at 70 km: at most 0.234 or
-   0.204; Gimbal far
+   0.204; Gimbal far, hourly,
    0.386-0.501 or 0.361-0.434; Gimbal near (6 nautical
-   miles) 0.671-0.710 or 0.621-0.640. The ERA5 weather model puts
-   thick cloud on some Gimbal lines of 20 January: no clear line at site J200 at 21-22 UTC or at site J300 at 21-00 UTC.
-   At J300 at 01 UTC the chance of a clear line is 0.00-0.57
-   (bearing 261 degrees) and 0.00-0.46
-   (bearing 322 degrees). It depends on the size of the cloud elements, which ERA5 does not give: the low end is for
-   elements of 1 km at random, the high end for one element along the whole line. The target is visible, so thick cloud on the real line is excluded; thin cirrus is not, and any
-   cloud would lower the Gimbal values.
+   miles) at 01 UTC 0.671-0.710 or 0.621-0.640.
+
+   Clouds can reduce the signal further. With independent 10 km segments, the model gives a low
+   chance of a clear 32 NM path at 261° at J200 from 21 to 22 UTC on January 20 and at J300
+   from 21 UTC that day to 00 UTC on January 21.
+
+   At J300 at 01 UTC on January 21 the modeled chance of a clear 32 NM path ranges from
+   0.00 to 0.57
+   at 261° and from 0.00 to 0.46
+   at 322°. The low estimates use independent 1 km segments. Both round to zero. The high
+   estimates assume maximum cloud overlap along the entire path. ERA5 cannot resolve the actual
+   arrangement of clouds. Thin cirrus could lie in front of a visible target.
 
    ![Clear-sky transmission against slant range in the ATFLIR band, Gimbal curves and IB6830 dots](figures/Fig2_TransmissionRange.png)
 
@@ -335,8 +340,10 @@ SHA-256 of each capture). A post is at `https://x.com/mvonren/status/<number>`. 
 
 ## What this shows, and what it does not show
 
-- It shows that, on the air alone, the IB6830 lines took more of the signal than any Gimbal line tested: the Gimbal far
-  lines pass 2.1-3.2 times as much (MX-15 band), and the range adds a
+- The IB6830 paths absorbed more of the signal in clear air than the Gimbal paths at 6, 19 and 32 nautical miles.
+  The comparison can reverse at greater distances, as it does in the downward-looking test at 120 nautical miles
+  on the evening of January 20.
+  At 32 nautical miles the Gimbal paths pass 2.1-3.2 times as much (MX-15 band), and the range adds a
   factor of 4.4-7.8.
 - The Gimbal video shows clouds behind the target. On the extended far line (bearing 261 degrees) ERA5 has cloud
   behind the far target at 3 site-hours of the 20 and 21 January evenings, and
@@ -366,6 +373,10 @@ SHA-256 of each capture). A post is at `https://x.com/mvonren/status/<number>`. 
 The full method, every table and every sensitivity are in [`docs/Details.md`](docs/Details.md).
 
 ## Run it
+
+Start with a fresh copy of this revision. The script saves the first summary in
+`results/summary_reference.json` for later comparisons. A copy used for an earlier revision
+can retain that older reference even after a Git update.
 
 Requirements: Python 3.10 or later, and the packages in `requirements.txt`. About 2 GB of disk.
 
@@ -417,7 +428,7 @@ files? It gave 22 findings: 20 accepted and 2 partly accepted, each measured bef
 changed. The changes, with the numbers before and after, are in `docs/review/codex_r3/Responses_codex.md`.
 
 Draft 3 adds the four engines of the A340-600 (the four-engine glare fit, Fig 10 and Table 11b; the four engine trails,
-Fig 7 and Tables 9 and 9b). No reviewer has read that work yet. The changes are listed in `CHANGES.md`.
+Fig 7 and Tables 9 and 9b). The [change log](CHANGES.md) describes the later corrections to cloud overlap and the water comparison.
 
 ## Layout
 

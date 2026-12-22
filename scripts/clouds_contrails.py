@@ -7,7 +7,7 @@ Writes results/clouds_contrails.json and results/clouds_contrails.log.
 1. ERA5 cloud water. ERA5 gives grid-box mean cloud fraction (cc), specific cloud liquid water (clwc) and ice water
    (ciwc), in kg per kg of moist air. Along each line of sight: the largest cc, the length weighted by cc, the path
    liquid and ice water (g/m2, integral of content x air density along the slant path), the same for the last 20 km
-   before the target, and the chance of a clear line (random overlap of 10 km and 30 km segments). Extinction from
+   before the target, and the chance of a clear line (independent 1, 3, 10 or 30 km segments). Extinction from
    Mie theory for spheres (MieSpheres.py), lognormal sizes (sigma_g 1.5): liquid r_eff 10 um (5-15), Hale and Querry
    (1973) index; ice r_eff 30 um (15-60), Warren and Brandt (2008) index; band mean of exp(-beta W) weighted by the
    gas-transmitted photon radiance of the line (750 K source). Light scattered by such particles leaves at angles
@@ -96,6 +96,26 @@ class CondensateOptics:
         return math.sqrt(lo * hi) * 1e3
 
 
+def clear_probabilities(s, cc):
+    """Treat each sampled cloud fraction as the chance of cloud at that point.
+
+    A segment shares one uniform draw U. A sample is cloudy if U < cc there.
+    The entire segment is clear if U >= max(cc) in it. Use independent draws
+    across segments. One draw for the whole path gives the upper bound.
+    """
+    clear = {"p_clear_max_overlap": float(1 - cc.max())}
+    for km in (1, 3, 10, 30):
+        length = km * 1000
+        # Start at the camera. An endpoint exactly on a boundary belongs to
+        # the last segment, so it does not create another independent draw.
+        count = max(1, math.ceil(s[-1] / length))
+        segment = np.minimum(np.floor(s / length).astype(int), count - 1)
+        peaks = np.zeros(count)
+        np.maximum.at(peaks, segment, cc)
+        clear[f"p_clear_random_{km}km"] = float(np.prod(1 - peaks))
+    return clear
+
+
 def condensate(atm, when, st, xs=None, optics=None):
     lat, lon, h = st["lat"], st["lon"], st["h"]
     cc = np.clip(atm.field_along("cc", when, lat, lon, h), 0, 1)
@@ -119,14 +139,7 @@ def condensate(atm, when, st, xs=None, optics=None):
             mie_rows[tag] = dict(r_liq_um=rl, r_ice_um=ri, cloud_band_transmission=optics.band(w, gasT, xs.nu, tau_lam),
                                  tau_at_4um=float(np.interp(4.0, optics.lam, tau_lam)))
         mie_rows["clear_band_MX15_750K"] = clear_band
-    clear = {}
-    # the chance of a clear line depends on the size of the cloud elements, which ERA5 does not give (W-17r2): random
-    # overlap between segments of length lc (P = prod(1 - mean cc)), for lc 1-30 km, and maximum overlap (1 - max cc)
-    clear["p_clear_max_overlap"] = float(1 - cc.max())
-    for lc_km in (1, 3, 10, 30):
-        seg = np.floor(st["s"] / (lc_km * 1e3)).astype(int)
-        clear[f"p_clear_random_{lc_km}km"] = float(np.prod([1 - np.average(cc[seg == k], weights=st["ds"][seg == k])
-                                                            for k in np.unique(seg) if st["ds"][seg == k].sum() > 0]))
+    clear = clear_probabilities(st["s"], cc)
     return dict(cc_max=float(cc.max()), cc_length_km=float(np.sum(cc * st["ds"]) / 1e3),
                 lwp_g_m2=lwp * 1e3, iwp_g_m2=iwp * 1e3, **clear, last20km=last20, grid_mean_mie=mie_rows)
 

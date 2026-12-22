@@ -42,6 +42,8 @@ python3 -I "$P/MieSpheres.py" --selftest
 python3 -I "$P/ReportNumberAudit.py" --selftest
 python3 -I "$P/MultiSourceGlareFit.py" --selftest
 
+python3 -I scripts/test_clouds.py
+
 log "cross-section tables (HITRAN line by line; a few minutes)"
 python3 -I "$P/SlantPathMwir.py" tables --hitran data/hitran --out data/xs_table_cut25.npz
 python3 -I "$P/SlantPathMwir.py" tables --hitran data/hitran --fixed-cut 5 --out data/xs_table_fixedcut5.npz

@@ -1,6 +1,6 @@
 # Attenuation: IB6830 against Gimbal
 
-Status: revised after review round 2, 2026-12-07. The reviewers are AI agents: AgentMarik and AgentZaine (each argues
+Revised December 22, 2026. The reviewers are AI agents: AgentMarik and AgentZaine (each argues
 from the public positions of a real person and is not that person) and Meteorologist (atmospheric physics). Their
 critiques and the responses are in `docs/review/`. The tables are filled by `scripts/tables.py` from `results/summary.json`;
 `ReportNumberAudit.py` lists any typed number in the text that no result file holds. Inputs and their hashes:
@@ -39,16 +39,31 @@ azimuth 54 deg left at frame 0) and 322 deg (7 deg right at the end), and eight 
 miles off Cape Canaveral.
 
 **Air.** ERA5 on pressure levels (z, t, q; cc, clwc, ciwc; u, v at IB6830), 0.25 deg, hourly, from NCAR RDA ds633.0.
-Linear in time, bilinear in latitude and longitude, linear in height for T, ln p and ln q; geometric height from
-geopotential. Gimbal at 01 UTC (sunset is near 22:30 UTC; the hour is not known), with a sweep over 21-03 UTC; the
-paper's date (the evening of 24 January) as a sensitivity. IB6830 at each frame time (16:52-17:02 UTC).
+We converted geopotential to geometric height. We interpolated temperature and log specific humidity
+linearly in time and bilinearly in latitude and longitude. We then interpolated temperature,
+log pressure and log specific humidity linearly in height. We used the frame times for IB6830 (16:52–17:02 UTC).
+For Gimbal we used 01 UTC and tested hourly values from 21 to 03 UTC because the hour is unknown.
+We also tested the evening of January 24 proposed in the paper.
 
 **Consistency check of the air.** Radiosondes (NOAA IGRA v2): Jacksonville 72206 at 00 UTC on 21, 22 and 25 January,
 and Santo Domingo, Chile, 85586 at 12 UTC on 11 November. ERA5 assimilates both stations, so agreement there checks the
 processing, not ERA5 offshore. Gimbal far line through the sonde column against ERA5 at the station: 8.8 against 8.6 mm
-(21 January), 12.3 against 13.9 mm (22 January). IB6830 frame 11000 through one column: sonde 88.7 mm, ERA5 at 12 UTC
-116.6 mm, ERA5 at 15 UTC 95.5 mm; the 3-D field at 17 UTC gives 77.3 mm. Any error of this kind can only make IB6830
-worse.
+(21 January), 12.3 against 13.9 mm (22 January).
+
+For IB6830 we used the same camera and target positions in all four calculations. The first three
+apply a single vertical profile at Santo Domingo, Chile (station 85586), along the entire sightline.
+The balloon for the 12 UTC sounding was released at 11:30 UTC. The last calculation uses
+local ERA5 profiles along the path at the frame time. Both time and location differ,
+so the station comparisons alone cannot tell us whether the full path estimate is high or low.
+
+<!-- table:water_check -->
+| IB6830 frame 11000, November 11, 2014 | Water vapor (mm) |
+|---|---:|
+| Santo Domingo sounding, 12 UTC | 85.7 |
+| ERA5 at Santo Domingo, 12 UTC | 112.8 |
+| ERA5 at Santo Domingo, 15 UTC | 92.4 |
+| ERA5 along the path, 16:58:03 UTC | 74.8 |
+<!-- /table -->
 
 **Absorption.** Line by line from HITRAN (H2O, CO2, N2O, CH4, CO), Voigt profile within 1 cm-1 of each line on a
 0.005 cm-1 grid, Lorentz wings to 25 cm-1, the 25 cm-1 pedestal removed for H2O (MT_CKD convention). Water continuum:
@@ -57,13 +72,25 @@ tabulated sets. Cross-section tables on 10 pressures by 8 temperatures, with the
 with bilinear weights in (ln p, T). Band values weighted by the photon radiance of a gray body at 500, 750 and 1000
 K. The Meteorologist's own line-by-line code agreed with this code to 0.04-0.4 % on four paths (without the N2 band).
 
-**Condensed water.** The largest ERA5 cloud fraction on each line and the chance of a clear line. The chance depends on
-the size of the cloud elements, which ERA5 does not give: random overlap of 1-, 3-, 10- and 30-km segments, and maximum
-overlap (one element along the whole line). The tables give the 10-km value; the text gives the range. ERA5 cloud water is a
-grid-box mean, and it can sit in a very small cloud fraction: on the IB6830 frame 11000 line, 8 g/m2 of liquid and 25
-g/m2 of ice in cloud fractions of at most 0.005, in air whose relative humidity (to water) is at most 0.27 on the line.
-That is an inconsistency of ERA5, not a cloud. Spread evenly, that water would pass 0.05 of the signal, and the target
-was plainly visible; so the cloud fraction, not the spread-out water, is the measure here. Ice and liquid extinction by Mie theory (spheres, Warren and Brandt 2008 for
+**Clouds.** We use the interpolated ERA5 cloud fraction at each sample as its probability of cloud.
+A clear sightline requires every sample to be clear. Its probability therefore cannot exceed
+`1 − max(cc)`, where `cc` is the cloud fraction along the path. Maximum overlap gives this upper limit.
+
+We divide the path into segments of 1, 3, 10 or 30 km starting at the camera. Within each segment
+we assume maximum overlap. For example, if two samples have cloud fractions of 0.2 and 0.6, all
+cloudy cases at the first sample also have cloud at the second. The chance of a clear segment is
+then 0.4. We treat different segments as independent and multiply their clear probabilities,
+including the last partial segment. Tables 1 and 2 use 10 km segments. Moving a boundary can
+put two peaks in different segments and change the estimate. These are sensitivity tests.
+ERA5 cannot tell us how clouds were arranged within a grid cell. The clear-sky transmission
+calculation uses none of these probabilities.
+
+**Condensed water.** For IB6830 frame 11000, integrating the grid means gives 8 g/m² of liquid and
+25 g/m² of ice. The maximum cloud fraction is only 0.005 and relative humidity with respect to water
+reaches 0.27. Spreading all that condensed water uniformly over the path would leave a transmitted
+fraction of 0.05. We report this hypothetical loss separately from the chance of a clear path.
+
+Ice and liquid extinction by Mie theory (spheres, Warren and Brandt 2008 for
 ice, Hale and Querry 1973 for water, lognormal sizes with sigma_g 1.5). The Schmidt-Appleman contrail threshold
 (Schumann 1996) at the ERA5 humidity, for propulsion efficiency 0.3 and 0.4. The IB6830 trail: one trail for each of the four
 engines (`common.A340_ENGINES`: the published lateral stations of the A340-600, ±9.37 m and ±19.27 m, the outer
@@ -95,19 +122,19 @@ water at each event hour; and the same line-of-sight code on ERA5 3-D boxes arou
 
 ## Results
 
-Table 1. IB6830, 750 K gray source.
+Table 1. IB6830, 750 K gray source. A clear probability rounded to 1.000 can still include a small chance of cloud.
 
 <!-- table:ib_frames -->
 | Frame | Local time | Range (km) | Target height (m) | Water (mm) | MX-15 3-5 um | ATFLIR 3.7-5 um | Largest cloud fraction | Chance of a clear line |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1200 | 13:52:35 | 69.8 | 5143 | 56.5 | 0.234 | 0.204 | 0.000 | 1.00 |
-| 8500 | 13:56:39 | 110.2 | 7169 | 68.5 | 0.196 | 0.166 | 0.001 | 1.00 |
-| 10450 | 13:57:45 | 121.7 | 7577 | 73.5 | 0.186 | 0.157 | 0.003 | 1.00 |
-| 11000 | 13:58:03 | 125.0 | 7687 | 74.8 | 0.183 | 0.154 | 0.005 | 1.00 |
-| 14200 | 13:59:51 | 143.6 | 8302 | 83.2 | 0.169 | 0.141 | 0.018 | 0.98 |
-| 15400 | 14:00:31 | 151.4 | 8521 | 87.8 | 0.163 | 0.136 | 0.071 | 0.90 |
-| 17350 | 14:01:37 | 165.8 | 9055 | 95.1 | 0.154 | 0.128 | 0.123 | 0.77 |
-| 17600 | 14:01:45 | 167.6 | 9116 | 96.2 | 0.153 | 0.127 | 0.125 | 0.77 |
+| 1200 | 13:52:35 | 69.8 | 5143 | 56.5 | 0.234 | 0.204 | 0.000 | 1.000 |
+| 8500 | 13:56:39 | 110.2 | 7169 | 68.5 | 0.196 | 0.166 | 0.001 | 0.997 |
+| 10450 | 13:57:45 | 121.7 | 7577 | 73.5 | 0.186 | 0.157 | 0.003 | 0.994 |
+| 11000 | 13:58:03 | 125.0 | 7687 | 74.8 | 0.183 | 0.154 | 0.005 | 0.992 |
+| 14200 | 13:59:51 | 143.6 | 8302 | 83.2 | 0.169 | 0.141 | 0.018 | 0.966 |
+| 15400 | 14:00:31 | 151.4 | 8521 | 87.8 | 0.163 | 0.136 | 0.071 | 0.864 |
+| 17350 | 14:01:37 | 165.8 | 9055 | 95.1 | 0.154 | 0.128 | 0.123 | 0.722 |
+| 17600 | 14:01:45 | 167.6 | 9116 | 96.2 | 0.153 | 0.127 | 0.125 | 0.718 |
 <!-- /table -->
 
 Table 2. Gimbal at 01 UTC, bearing 261 deg (the start of the video). Bearing 322 deg changes a transmission by at most
@@ -117,8 +144,8 @@ Table 2. Gimbal at 01 UTC, bearing 261 deg (the start of the video). Bearing 322
 | Evening | Site | Near, 6 NM: water mm / ATFLIR | Middle, 19 NM | Far, 32 NM | Far, MX-15 | Far: chance of a clear line, bearing 261 / 322 |
 |---|---|---:|---:|---:|---:|---:|
 | 20 Jan | J100 | 1.1 / 0.633 | 4.2 / 0.503 | 8.1 / 0.419 | 0.474 | 1.00 / 1.00 |
-| 20 Jan | J200 | 1.3 / 0.631 | 5.7 / 0.497 | 14.4 / 0.401 | 0.445 | 0.86 / 0.88 |
-| 20 Jan | J300 | 2.8 / 0.621 | 12.6 / 0.475 | 28.7 / 0.374 | 0.404 | 0.14 / 0.06 |
+| 20 Jan | J200 | 1.3 / 0.631 | 5.7 / 0.497 | 14.4 / 0.401 | 0.445 | 0.83 / 0.85 |
+| 20 Jan | J300 | 2.8 / 0.621 | 12.6 / 0.475 | 28.7 / 0.374 | 0.404 | 0.09 / 0.03 |
 | 20 Jan | C150 | 0.4 / 0.640 | 2.0 / 0.515 | 5.4 / 0.428 | 0.489 | 1.00 / 1.00 |
 | 21 Jan | J100 | 1.6 / 0.629 | 6.3 / 0.495 | 13.2 / 0.405 | 0.451 | 1.00 / 1.00 |
 | 21 Jan | J200 | 1.5 / 0.630 | 5.8 / 0.497 | 11.7 / 0.409 | 0.456 | 1.00 / 1.00 |

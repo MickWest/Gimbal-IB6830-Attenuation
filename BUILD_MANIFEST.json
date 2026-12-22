@@ -17,8 +17,8 @@
   {
    "path": "CHANGES.md",
    "source": "work/attenuation/public_src/CHANGES.md",
-   "source_sha256": "0d8d829ec4690cd71360711c06eb4e5bd8cd5105362511189f98cdc204cd5853",
-   "sha256": "0d8d829ec4690cd71360711c06eb4e5bd8cd5105362511189f98cdc204cd5853"
+   "source_sha256": "1c924393a61a3ddb44046d4cc2d0a71b4835a28e590f26ee718fce365c7060ab",
+   "sha256": "1c924393a61a3ddb44046d4cc2d0a71b4835a28e590f26ee718fce365c7060ab"
   },
   {
    "path": ".gitignore",
@@ -35,8 +35,8 @@
   {
    "path": "replicate.sh",
    "source": "work/attenuation/replicate.sh",
-   "source_sha256": "c49559e6b214e9e5dec8ac070785d09c587281dd4be9e02270c9b625a9610ed6",
-   "sha256": "c49559e6b214e9e5dec8ac070785d09c587281dd4be9e02270c9b625a9610ed6"
+   "source_sha256": "5e1e07be8983af6a44c4f7a2e3a735f7cffe0b36120a7161217516d3d6ee0440",
+   "sha256": "5e1e07be8983af6a44c4f7a2e3a735f7cffe0b36120a7161217516d3d6ee0440"
   },
   {
    "path": "PROVENANCE.md",
@@ -89,8 +89,8 @@
   {
    "path": "scripts/clouds_contrails.py",
    "source": "work/attenuation/scripts/clouds_contrails.py",
-   "source_sha256": "3295214615852f56a7dead4018bc658b40ddb4c51a293b8e88092c816cd6e99e",
-   "sha256": "3295214615852f56a7dead4018bc658b40ddb4c51a293b8e88092c816cd6e99e"
+   "source_sha256": "576ec8aa5eb2e64b5bfbdca88b902db0deda7c7206ed2be8d1b300233d4f8193",
+   "sha256": "576ec8aa5eb2e64b5bfbdca88b902db0deda7c7206ed2be8d1b300233d4f8193"
   },
   {
    "path": "scripts/frames_from_navair.py",
@@ -123,6 +123,12 @@
    "sha256": "d71ae918c7c0d9454e3bf7ea6a0503baa6bbd439bda95432f366d6afb9dc045d"
   },
   {
+   "path": "scripts/test_clouds.py",
+   "source": "work/attenuation/scripts/test_clouds.py",
+   "source_sha256": "f23d48beddd7025667a8bac1c8deda2ff47ee1019a830965ac58b0afc5686fba",
+   "sha256": "f23d48beddd7025667a8bac1c8deda2ff47ee1019a830965ac58b0afc5686fba"
+  },
+  {
    "path": "scripts/fetch_climatology3d.py",
    "source": "work/attenuation/scripts/fetch_climatology3d.py",
    "source_sha256": "792a68e14524efbe123b7a51d6db05843d8bd30589553140ba97a0aabab4a321",
@@ -137,14 +143,14 @@
   {
    "path": "scripts/summary.py",
    "source": "work/attenuation/scripts/summary.py",
-   "source_sha256": "3f8c84d03404febd3b92109e2643c19ed0aa520140349c217603cce99d1618dc",
-   "sha256": "3f8c84d03404febd3b92109e2643c19ed0aa520140349c217603cce99d1618dc"
+   "source_sha256": "7142bc2bf1e995a9758f80692ceb65e8154dfa2bbfe2c8aadc097977bd2156f5",
+   "sha256": "7142bc2bf1e995a9758f80692ceb65e8154dfa2bbfe2c8aadc097977bd2156f5"
   },
   {
    "path": "scripts/tables.py",
    "source": "work/attenuation/scripts/tables.py",
-   "source_sha256": "2a5007948a505058a6b8007dffc14196eaa1f6e17483aaa5457bd7e40a23d8b5",
-   "sha256": "2a5007948a505058a6b8007dffc14196eaa1f6e17483aaa5457bd7e40a23d8b5"
+   "source_sha256": "2f917bee33eba2dd87b920b122e9ba1cae2f6975225b25e5cde828657bef8d31",
+   "sha256": "2f917bee33eba2dd87b920b122e9ba1cae2f6975225b25e5cde828657bef8d31"
   },
   {
    "path": "scripts/figures.py",
@@ -215,8 +221,8 @@
   {
    "path": "docs/Details.md",
    "source": "work/attenuation/NOTES.md",
-   "source_sha256": "143e6900857e55ba5f62f7944fb55d447781040c4ce4716fe1407718642b7fa8",
-   "sha256": "c180dd425d08cb5d7ec7d88617703816545d1925fb46b02737706f7e77bdc45b"
+   "source_sha256": "507cf86485939f985750ba6b8995e4a59f3109b73eee2b8f0ec593f772817cc4",
+   "sha256": "22fcc752cedae408250769473a25622454a36a576858da2a2e9ce159f8a4c909"
   },
   {
    "path": "docs/review/Responses_r1.md",
@@ -563,8 +569,8 @@
   {
    "path": "results/clouds_contrails.json",
    "source": "work/attenuation/results/clouds_contrails.json",
-   "source_sha256": "1a3cd7683dc498fc4cc4ecda71163e8a92c2870c78fea297366877c951a72fc3",
-   "sha256": "1a3cd7683dc498fc4cc4ecda71163e8a92c2870c78fea297366877c951a72fc3"
+   "source_sha256": "a94d5520662978037c1e1914a2222e1627da746bb5d2574f008fae4f56042cfa",
+   "sha256": "a94d5520662978037c1e1914a2222e1627da746bb5d2574f008fae4f56042cfa"
   },
   {
    "path": "results/gimbal_blob.csv",
@@ -665,8 +671,8 @@
   {
    "path": "results/summary.json",
    "source": "work/attenuation/results/summary.json",
-   "source_sha256": "29b2682217a75fd538cf9514a01a84d3a7ecbcf50a7ae6206f89d168696a1a4a",
-   "sha256": "29b2682217a75fd538cf9514a01a84d3a7ecbcf50a7ae6206f89d168696a1a4a"
+   "source_sha256": "51b3cc8d245c89763c43c30e7db5dcfd82156076bbcb0d670c8b7d6292d4131b",
+   "sha256": "51b3cc8d245c89763c43c30e7db5dcfd82156076bbcb0d670c8b7d6292d4131b"
   },
   {
    "path": "figures/Fig10_EngineFit.png",
@@ -1319,7 +1325,7 @@
   {
    "path": "README.md",
    "source": "public_src/README.template.md + results/summary.json",
-   "sha256": "5cab35d13b372fcef4044216494b7b51ddcaf8cfc3cc3f29bb170c30ab0b9ebd"
+   "sha256": "a670b31ae5dd151e804801dfb46d43e629d2bf4320d63b21f2568ae4d8a26166"
   }
  ]
 }

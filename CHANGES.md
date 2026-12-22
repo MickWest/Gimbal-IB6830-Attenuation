@@ -1,5 +1,21 @@
 # Changes
 
+## December 22, 2026 · Cloud overlap and the frame 11000 water comparison
+
+- The earlier calculation averaged cloud fractions within each segment. In 35 of 176 result rows,
+  at least one estimate exceeded the probability of a clear view through the cloudiest sample.
+  Some hourly cases repeat the 01 UTC cases. Counting each time and pair of endpoints once gives
+  33 of 160 distinct sightlines with this problem.
+  The model now assumes maximum overlap within each segment and independence between segments.
+  This changed 54 rows. At J300 on January 21 at 01 UTC, looking 32 nautical miles along 261°,
+  the 30 km estimate fell from 0.518 to 0.350. A cap alone would have left it unchanged because
+  both values fall below the whole-path maximum of 0.568.
+  The [methods and tables](docs/Details.md) give the revised estimates. The two ranges at J300
+  in the [short answer](README.md#short-answer) are unchanged at two decimal places.
+- The comparison with the Santo Domingo sounding still quoted values from before the correction
+  to the aircraft height. The table now reads all four water totals from the saved results.
+  The clear-sky transmission and water vapor calculations are unchanged.
+
 ## Draft 3, four engines (the first public version)
 
 - IB6830 is an A340-600 with four engines, and each lobe of its glare is one engine pair. Two parts of the work now
